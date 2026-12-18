@@ -1,0 +1,927 @@
+{
+ "migrated": {
+  "Company": 2,
+  "Account": 14,
+  "AccountRelation": 4,
+  "AccountAlias": 4,
+  "BillingAccount": 4,
+  "Account_BillingAccount": 12,
+  "AccountAdmin": 3,
+  "Acct_AcctAdmin": 5,
+  "Account_Member": 7,
+  "Customer": 13,
+  "CustomerRelation": 8,
+  "CommissionBeneficiary": 3,
+  "Associate": 14,
+  "AssocRelation": 2,
+  "WritingNumber": 15,
+  "ManagerContract": 15,
+  "SalesHierarchy": 9,
+  "Account_Associate": 6,
+  "ProductionCredit": 11,
+  "ProductPlan": 6,
+  "Contract": 6,
+  "ContractBenefit": 9,
+  "ContractPremium": 11,
+  "ContractingPartyInRole": 17,
+  "BenefitForBenefitingParty": 15,
+  "Premium_MgmtContract": 11,
+  "License (new, O3a)": 15
+ },
+ "fk_violations": 0,
+ "type_fit": [],
+ "fd_checks": [
+  {
+   "rule": "R7",
+   "table": "Account",
+   "fd": "LocationZip -> LocationCity, LocationState",
+   "groups": 11,
+   "violations": 0
+  },
+  {
+   "rule": "R7",
+   "table": "BillingAccount",
+   "fd": "BillingZip -> BillingCity, BillingState",
+   "groups": 2,
+   "violations": 0
+  },
+  {
+   "rule": "A1",
+   "table": "Account_BillingAccount",
+   "fd": "AccountID, LineOfBusiness, EmployeeClass, StartDate -> BillingAccountID",
+   "groups": 12,
+   "violations": 0
+  },
+  {
+   "rule": "R3",
+   "table": "Customer",
+   "fd": "PartyType -> SSNType",
+   "groups": 2,
+   "violations": 0
+  },
+  {
+   "rule": "R4",
+   "table": "CommissionBeneficiary",
+   "fd": "AssociateID, StartDate -> Reason",
+   "groups": 2,
+   "violations": 0
+  },
+  {
+   "rule": "R8",
+   "table": "SalesHierarchy",
+   "fd": "ParentUnitID -> UnitLevel",
+   "groups": 7,
+   "violations": 0
+  },
+  {
+   "rule": "R5",
+   "table": "Account_Associate",
+   "fd": "AccountID, CompanyCode, WritingNumber, SitCode -> LastServiceDate",
+   "groups": 6,
+   "violations": 0
+  },
+  {
+   "rule": "DD",
+   "table": "ProductionCredit",
+   "fd": "ContractNumber, BenefitSeq, AssociateID -> HierUnitID",
+   "groups": 9,
+   "violations": 0
+  },
+  {
+   "rule": "R1",
+   "table": "ProductPlan",
+   "fd": "SeriesName -> LineOfBusiness",
+   "groups": 3,
+   "violations": 0
+  },
+  {
+   "rule": "R1",
+   "table": "Contract",
+   "fd": "SeriesName -> LineOfBusiness",
+   "groups": 3,
+   "violations": 0
+  },
+  {
+   "rule": "R1",
+   "table": "ContractBenefit",
+   "fd": "SeriesName -> LineOfBusiness",
+   "groups": 3,
+   "violations": 0
+  },
+  {
+   "rule": "R6",
+   "table": "ContractPremium",
+   "fd": "ContractNumber -> BillingMode",
+   "groups": 6,
+   "violations": 0
+  },
+  {
+   "rule": "R9",
+   "table": "Premium_MgmtContract",
+   "fd": "ContractNumber, BenefitSeq, CompanyCode, WritingNumber, SitCode -> CommissionRate, CommissionSplitPct",
+   "groups": 9,
+   "violations": 0
+  }
+ ],
+ "regression": [
+  {
+   "id": "A1",
+   "rel": "Account (n..n) BillingAccount",
+   "rows": 6,
+   "identical": true
+  },
+  {
+   "id": "A2",
+   "rel": "Account (n..n) BillingAccount",
+   "rows": 1,
+   "identical": true
+  },
+  {
+   "id": "A3",
+   "rel": "Account (n..n) Account",
+   "rows": 4,
+   "identical": true
+  },
+  {
+   "id": "A4",
+   "rel": "Account (n..n) AccountAdmin",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "A5",
+   "rel": "Account (1..n) AccountMember",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "A6",
+   "rel": "AccountAlias",
+   "rows": 4,
+   "identical": true
+  },
+  {
+   "id": "A7",
+   "rel": "Account (CompanyCode in the logical key)",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "S1",
+   "rel": "Account (n..n) ManagerContract",
+   "rows": 6,
+   "identical": true
+  },
+  {
+   "id": "S2",
+   "rel": "Associate (1..n) ManagerContract",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "S3",
+   "rel": "Commissions vs. Production Credit",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "S4",
+   "rel": "Associate (n..n) Associate",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "K1",
+   "rel": "Contract (1..n, 1..n) ContractPremium",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "U1",
+   "rel": "Customer (n..n) Customer",
+   "rows": 4,
+   "identical": true
+  },
+  {
+   "id": "U2",
+   "rel": "Customer (n..n) Contract",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "U3",
+   "rel": "Customer (n..n) ContractBenefit",
+   "rows": 3,
+   "identical": true
+  },
+  {
+   "id": "U4",
+   "rel": "Customer (n..n) Account",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "U5",
+   "rel": "Customer (n..n) Associate",
+   "rows": 3,
+   "identical": true
+  }
+ ],
+ "hybrid": [
+  {
+   "id": "H1",
+   "title": "Customer 360: own health history (from documents) next to the residence county's prevalence",
+   "purpose": "Relates a policyholder (structured, Part I) to unstructured physician statements (NLP output) and to external county data (CDC PLACES).",
+   "sql": "SELECT c.CustFirstName||' '||c.CustLastName AS customer, g.CountyName||', '||g.StateCode AS county, cc.ConditionCode AS condition_from_aps,\n (SELECT ROUND(AVG(cm.MeasureValue),1) FROM CountyMeasure cm JOIN Measure m USING (MeasureCode) WHERE cm.CountyFIPS=g.CountyFIPS AND m.ConditionCode=cc.ConditionCode) AS county_prev_pct,\n (SELECT ROUND(AVG(cm.MeasureValue),1) FROM CountyMeasure cm JOIN Measure m USING (MeasureCode) JOIN GeoCounty g2 USING (CountyFIPS) WHERE g2.StateCode=g.StateCode AND m.ConditionCode=cc.ConditionCode) AS state_avg_pct,\n d.StorageURI AS evidence_document\nFROM Customer c JOIN v_customer_county vc USING (CustomerID) JOIN GeoCounty g ON g.CountyFIPS=vc.CountyFIPS\nJOIN CustomerCondition cc USING (CustomerID) JOIN Document d ON d.DocumentID=cc.EvidenceDocumentID\nORDER BY c.CustomerID, cc.ConditionCode",
+   "cols": [
+    "customer",
+    "county",
+    "condition_from_aps",
+    "county_prev_pct",
+    "state_avg_pct",
+    "evidence_document"
+   ],
+   "rows": [
+    [
+     "Shannon Lee",
+     "Muscogee, GA",
+     "CHRONIC_RESP",
+     9.0,
+     9.7,
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/uw_c1_2020.txt"
+    ],
+    [
+     "Keith Miller",
+     "Muscogee, GA",
+     "DIABETES",
+     15.0,
+     15.6,
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/aps_c2_2024.txt"
+    ],
+    [
+     "Keith Miller",
+     "Muscogee, GA",
+     "HYPERLIPIDEMIA",
+     35.8,
+     39.3,
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/aps_c2_2024.txt"
+    ],
+    [
+     "Keith Miller",
+     "Muscogee, GA",
+     "OBESITY",
+     40.3,
+     38.5,
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/aps_c2_2024.txt"
+    ],
+    [
+     "James Warbucks",
+     "Hudson, NJ",
+     "CARDIOVASCULAR",
+     3.7,
+     4.5,
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/aps_c7_2023.txt"
+    ],
+    [
+     "James Warbucks",
+     "Hudson, NJ",
+     "DIABETES",
+     10.5,
+     11.0,
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/aps_c7_2023.txt"
+    ]
+   ]
+  },
+  {
+   "id": "H2",
+   "title": "Group exposure: employer accounts, their members, and the chronic-risk index where they are located",
+   "purpose": "Joins Account / Account_Member (Part I) through ZIP-county to model output (CountyRiskScore) - the kind of insight that feeds group underwriting.",
+   "sql": "SELECT a.AccountName||' ['||a.CompanyCode||']' AS account, g.CountyName||', '||g.StateCode AS county, COUNT(DISTINCT m.CustomerID) AS current_members,\n MAX(CASE WHEN r.ConditionCode='DIABETES' THEN ROUND(r.PercentileRank*100) END) AS diabetes_pctile,\n MAX(CASE WHEN r.ConditionCode='CARDIOVASCULAR' THEN ROUND(r.PercentileRank*100) END) AS cardio_pctile\nFROM Account a JOIN ZipCounty z ON z.Zip=substr(a.LocationZip,1,5) JOIN GeoCounty g ON g.CountyFIPS=z.CountyFIPS\nLEFT JOIN Account_Member m ON m.AccountID=a.AccountID AND m.EndDate IS NULL\nJOIN CountyRiskScore r ON r.CountyFIPS=g.CountyFIPS AND r.ModelID=1\nGROUP BY a.AccountID ORDER BY diabetes_pctile DESC, account",
+   "cols": [
+    "account",
+    "county",
+    "current_members",
+    "diabetes_pctile",
+    "cardio_pctile"
+   ],
+   "rows": [
+    [
+     "Dana's Dry Cleaning [COL]",
+     "Muscogee, GA",
+     1,
+     59.0,
+     34.0
+    ],
+    [
+     "Gary's Trucking Co. [COL]",
+     "Muscogee, GA",
+     1,
+     59.0,
+     34.0
+    ],
+    [
+     "Keith's Garage [COL]",
+     "Muscogee, GA",
+     1,
+     59.0,
+     34.0
+    ],
+    [
+     "Walmart Stores - Columbus [COL]",
+     "Muscogee, GA",
+     0,
+     59.0,
+     34.0
+    ],
+    [
+     "St. Jude's Church [COL]",
+     "Orange, FL",
+     0,
+     19.0,
+     6.0
+    ],
+    [
+     "Gene's Auto Parts [COL]",
+     "Middlesex, NJ",
+     0,
+     14.0,
+     3.0
+    ],
+    [
+     "XYZ Corp. [COL]",
+     "Schenectady, NY",
+     0,
+     8.0,
+     15.0
+    ],
+    [
+     "XYZ Corp. [NYC]",
+     "Schenectady, NY",
+     0,
+     8.0,
+     15.0
+    ],
+    [
+     "Pepsi Co. [COL]",
+     "Westchester, NY",
+     0,
+     6.0,
+     6.0
+    ]
+   ]
+  },
+  {
+   "id": "H3",
+   "title": "Explain a quote end to end (DIKW lineage): quote -> rate factor -> model -> lake assets -> public source",
+   "purpose": "Shows how an insight in the lake becomes a decision in the transactional system and can be traced back for audit and fairness review.",
+   "sql": "SELECT q.QuoteID, COALESCE(c.CustFirstName,'(prospect)') AS customer, g.CountyName||', '||g.StateCode AS county, q.BaseModalPremium, ra.Factor, q.QuotedModalPremium,\n mv.ModelName||' v'||mv.Version AS model, ra.ApprovedBy, ta.Zone||':'||substr(ta.StorageURI, instr(ta.StorageURI,'/risk')+1) AS training_asset,\n (SELECT GROUP_CONCAT(DISTINCT ds.SourceCode) FROM AssetLineage l JOIN DataAsset s ON s.AssetID=l.InputAssetID JOIN AssetLineage l2 ON l2.OutputAssetID=s.AssetID\n   JOIN DataAsset b ON b.AssetID=l2.InputAssetID JOIN DataSource ds ON ds.SourceCode=b.SourceCode WHERE l.OutputAssetID=ta.AssetID) AS public_sources\nFROM Quote q LEFT JOIN Customer c USING (CustomerID) JOIN GeoCounty g ON g.CountyFIPS=q.CountyFIPS JOIN RateAdjustment ra USING (RateAdjID)\nJOIN ModelVersion mv ON mv.ModelID=ra.ModelID JOIN DataAsset ta ON ta.AssetID=mv.TrainingAssetID ORDER BY q.QuotedModalPremium DESC",
+   "cols": [
+    "QuoteID",
+    "customer",
+    "county",
+    "BaseModalPremium",
+    "Factor",
+    "QuotedModalPremium",
+    "model",
+    "ApprovedBy",
+    "training_asset",
+    "public_sources"
+   ],
+   "rows": [
+    [
+     6,
+     "(prospect)",
+     "Greene, AL",
+     150,
+     1.0988,
+     164.82,
+     "county_chronic_risk_index v1.0",
+     "J. Rivera, FSA",
+     "GOLD:risk/county_features_wide.csv",
+     "CDC_PLACES,CHR"
+    ],
+    [
+     4,
+     "Sam",
+     "Jefferson, AL",
+     150,
+     0.9863,
+     147.94,
+     "county_chronic_risk_index v1.0",
+     "J. Rivera, FSA",
+     "GOLD:risk/county_features_wide.csv",
+     "CDC_PLACES,CHR"
+    ],
+    [
+     1,
+     "Keith",
+     "Muscogee, GA",
+     150,
+     0.9801,
+     147.01,
+     "county_chronic_risk_index v1.0",
+     "J. Rivera, FSA",
+     "GOLD:risk/county_features_wide.csv",
+     "CDC_PLACES,CHR"
+    ],
+    [
+     5,
+     "(prospect)",
+     "Westchester, NY",
+     150,
+     0.9497,
+     142.45,
+     "county_chronic_risk_index v1.0",
+     "J. Rivera, FSA",
+     "GOLD:risk/county_features_wide.csv",
+     "CDC_PLACES,CHR"
+    ],
+    [
+     3,
+     "Oliver",
+     "Orange, FL",
+     150,
+     0.9459,
+     141.88,
+     "county_chronic_risk_index v1.0",
+     "J. Rivera, FSA",
+     "GOLD:risk/county_features_wide.csv",
+     "CDC_PLACES,CHR"
+    ],
+    [
+     2,
+     "James",
+     "Hudson, NJ",
+     150,
+     0.9303,
+     139.55,
+     "county_chronic_risk_index v1.0",
+     "J. Rivera, FSA",
+     "GOLD:risk/county_features_wide.csv",
+     "CDC_PLACES,CHR"
+    ]
+   ]
+  },
+  {
+   "id": "H4",
+   "title": "Unstructured document retrieval with NLP tags (bytes stay in the lake; the database holds URI + metadata)",
+   "purpose": "Underwriter workbench: list a customer's documents, where they are stored, their classification, and the conditions extracted from them.",
+   "sql": "SELECT c.CustFirstName AS customer, d.DocType, d.DocumentDate, d.Classification, substr(d.StorageURI,1,60)||'...' AS lake_uri,\n COALESCE((SELECT GROUP_CONCAT(dc.ConditionCode||CASE dc.Negated WHEN 1 THEN '(neg)' ELSE '' END, ', ') FROM DocumentCondition dc WHERE dc.DocumentID=d.DocumentID),'-') AS nlp_tags\nFROM CustomerDocument cd JOIN Customer c USING (CustomerID) JOIN Document d USING (DocumentID) ORDER BY c.CustomerID, d.DocumentDate",
+   "cols": [
+    "customer",
+    "DocType",
+    "DocumentDate",
+    "Classification",
+    "lake_uri",
+    "nlp_tags"
+   ],
+   "rows": [
+    [
+     "Shannon",
+     "UW_NOTE",
+     "2020-08-10",
+     "PHI",
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/inge...",
+     "CARDIOVASCULAR(neg), CHRONIC_RESP, DIABETES(neg)"
+    ],
+    [
+     "Shannon",
+     "WEARABLE",
+     "2026-09-07",
+     "PHI",
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_well/ing...",
+     "-"
+    ],
+    [
+     "Keith",
+     "APS",
+     "2024-03-02",
+     "PHI",
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/inge...",
+     "CANCER(neg), CARDIOVASCULAR(neg), CHRONIC_RESP(neg), DIABETES, HYPERLIPIDEMIA, OBESITY"
+    ],
+    [
+     "Keith",
+     "WEARABLE",
+     "2026-09-07",
+     "PHI",
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_well/ing...",
+     "-"
+    ],
+    [
+     "James",
+     "APS",
+     "2023-01-20",
+     "PHI",
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/inge...",
+     "CANCER(neg), CARDIOVASCULAR, CHRONIC_RESP(neg), DIABETES"
+    ],
+    [
+     "Sam",
+     "APS",
+     "2026-03-05",
+     "PHI",
+     "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/inge...",
+     "DIABETES(neg), HYPERLIPIDEMIA(neg)"
+    ]
+   ]
+  },
+  {
+   "id": "H5",
+   "title": "Research evidence base per chronic condition (semi-structured literature metadata via the promoted JSON column)",
+   "purpose": "Literature is stored as JSON metadata; PMID is promoted to an indexed generated column (O1) and MeSH tags drive the condition link.",
+   "sql": "SELECT dc.ConditionCode, COUNT(*) AS articles, MIN(substr(d.DocumentDate,1,4))||'-'||MAX(substr(d.DocumentDate,1,4)) AS years,\n (SELECT d2.PMID FROM Document d2 JOIN DocumentCondition x ON x.DocumentID=d2.DocumentID WHERE x.ConditionCode=dc.ConditionCode AND x.Method='MESH' ORDER BY d2.DocumentDate DESC LIMIT 1) AS latest_pmid\nFROM DocumentCondition dc JOIN Document d USING (DocumentID) WHERE dc.Method='MESH' GROUP BY dc.ConditionCode ORDER BY dc.ConditionCode",
+   "cols": [
+    "ConditionCode",
+    "articles",
+    "years",
+    "latest_pmid"
+   ],
+   "rows": [
+    [
+     "CANCER",
+     5,
+     "2020-2024",
+     "37940410"
+    ],
+    [
+     "CARDIOVASCULAR",
+     5,
+     "2023-2025",
+     "40988017"
+    ],
+    [
+     "CHRONIC_RESP",
+     5,
+     "2020-2025",
+     "41124163"
+    ],
+    [
+     "DIABETES",
+     5,
+     "2020-2025",
+     "40397766"
+    ],
+    [
+     "HYPERLIPIDEMIA",
+     5,
+     "2021-2025",
+     "41064875"
+    ],
+    [
+     "OBESITY",
+     5,
+     "2020-2025",
+     "39881352"
+    ]
+   ]
+  },
+  {
+   "id": "H6",
+   "title": "Individual changeable factors from a consented wearable feed vs. the county baseline",
+   "purpose": "Semi-structured JSON (daily) -> weekly structured observations; compares Keith's short sleep with the share of short sleepers in his county.",
+   "sql": "SELECT c.CustFirstName AS customer, o.ObservedWeek, o.FactorCode, o.ObservedValue,\n CASE o.FactorCode WHEN 'SHORT_SLEEP' THEN (SELECT cm.MeasureValue||'% adults <7h' FROM CountyMeasure cm WHERE cm.CountyFIPS=vc.CountyFIPS AND cm.MeasureCode='PLACES_SLEEP')\n   ELSE (SELECT cm.MeasureValue||'% inactive' FROM CountyMeasure cm WHERE cm.CountyFIPS=vc.CountyFIPS AND cm.MeasureCode='PLACES_LPA') END AS county_baseline\nFROM CustomerFactorObservation o JOIN Customer c USING (CustomerID) JOIN v_customer_county vc USING (CustomerID) ORDER BY c.CustomerID, o.FactorCode, o.ObservedWeek",
+   "cols": [
+    "customer",
+    "ObservedWeek",
+    "FactorCode",
+    "ObservedValue",
+    "county_baseline"
+   ],
+   "rows": [
+    [
+     "Shannon",
+     "2026-09-07",
+     "PHYS_INACTIVITY",
+     8067,
+     "29.8% inactive"
+    ],
+    [
+     "Shannon",
+     "2026-09-14",
+     "PHYS_INACTIVITY",
+     8194,
+     "29.8% inactive"
+    ],
+    [
+     "Shannon",
+     "2026-09-07",
+     "SHORT_SLEEP",
+     7.34,
+     "43.9% adults <7h"
+    ],
+    [
+     "Shannon",
+     "2026-09-14",
+     "SHORT_SLEEP",
+     7.01,
+     "43.9% adults <7h"
+    ],
+    [
+     "Keith",
+     "2026-09-07",
+     "PHYS_INACTIVITY",
+     5338,
+     "29.8% inactive"
+    ],
+    [
+     "Keith",
+     "2026-09-14",
+     "PHYS_INACTIVITY",
+     5058,
+     "29.8% inactive"
+    ],
+    [
+     "Keith",
+     "2026-09-21",
+     "PHYS_INACTIVITY",
+     5673,
+     "29.8% inactive"
+    ],
+    [
+     "Keith",
+     "2026-09-28",
+     "PHYS_INACTIVITY",
+     5129,
+     "29.8% inactive"
+    ],
+    [
+     "Keith",
+     "2026-09-07",
+     "SHORT_SLEEP",
+     5.57,
+     "43.9% adults <7h"
+    ],
+    [
+     "Keith",
+     "2026-09-14",
+     "SHORT_SLEEP",
+     5.31,
+     "43.9% adults <7h"
+    ],
+    [
+     "Keith",
+     "2026-09-21",
+     "SHORT_SLEEP",
+     5.57,
+     "43.9% adults <7h"
+    ],
+    [
+     "Keith",
+     "2026-09-28",
+     "SHORT_SLEEP",
+     5.69,
+     "43.9% adults <7h"
+    ]
+   ]
+  },
+  {
+   "id": "H7",
+   "title": "Governance dashboard: assets by zone and classification, data-quality findings, consent coverage",
+   "purpose": "Metadata management and data quality are first-class tables, so governance is queryable (spec: DIKW governance).",
+   "sql": "SELECT ds.Classification, a.Zone, COUNT(*) AS assets, SUM(a.RecordCount) AS records,\n SUM((SELECT COUNT(*) FROM DataQualityResult q WHERE q.AssetID=a.AssetID)) AS dq_checks,\n SUM((SELECT COUNT(*) FROM DataQualityResult q WHERE q.AssetID=a.AssetID AND q.Passed=0)) AS dq_findings\nFROM DataAsset a JOIN DataSource ds USING (SourceCode) GROUP BY ds.Classification, a.Zone ORDER BY ds.Classification, a.Zone",
+   "cols": [
+    "Classification",
+    "Zone",
+    "assets",
+    "records",
+    "dq_checks",
+    "dq_findings"
+   ],
+   "rows": [
+    [
+     "PHI",
+     "BRONZE",
+     2,
+     6,
+     0,
+     0
+    ],
+    [
+     "PHI",
+     "SILVER",
+     2,
+     31,
+     0,
+     0
+    ],
+    [
+     "PUBLIC",
+     "BRONZE",
+     4,
+     791,
+     9,
+     1
+    ],
+    [
+     "PUBLIC",
+     "GOLD",
+     3,
+     3008,
+     1,
+     0
+    ],
+    [
+     "PUBLIC",
+     "SILVER",
+     3,
+     9410,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "H8",
+   "title": "Views that replaced derived attributes and redundant columns (O3b, O3c)",
+   "purpose": "Derived premium and commission figures and the inherited StateCode are computed, not stored.",
+   "sql": "SELECT 'v_account_portfolio' AS view_name, AccountName AS item, TotalPolicyCount||' policies, $'||AnnualizedPremium||'/yr' AS value FROM v_account_portfolio WHERE TotalPolicyCount>0\nUNION ALL SELECT 'v_commission', ContractNumber||'/'||BenefitSeq||'/'||PremiumCode, '$'||CommissionAmount FROM v_commission WHERE ContractNumber='K-1001'\nUNION ALL SELECT 'v_sales_hierarchy', UnitName||' ('||UnitLevel||')', StateCode FROM v_sales_hierarchy WHERE UnitLevel='DISTRICT'",
+   "cols": [
+    "view_name",
+    "item",
+    "value"
+   ],
+   "rows": [
+    [
+     "v_account_portfolio",
+     "Gary's Trucking Co.",
+     "1 policies, $663.0/yr"
+    ],
+    [
+     "v_commission",
+     "K-1001/1/P01",
+     "$6.5"
+    ],
+    [
+     "v_commission",
+     "K-1001/1/P02",
+     "$6.82"
+    ],
+    [
+     "v_commission",
+     "K-1001/2/P01",
+     "$3.0"
+    ],
+    [
+     "v_commission",
+     "K-1001/3/P01",
+     "$1.0"
+    ],
+    [
+     "v_commission",
+     "K-1001/3/P02",
+     "$1.0"
+    ],
+    [
+     "v_sales_hierarchy",
+     "Atlanta Metro (DISTRICT)",
+     "GA"
+    ],
+    [
+     "v_sales_hierarchy",
+     "Birmingham Metro (DISTRICT)",
+     "AL"
+    ]
+   ]
+  }
+ ],
+ "neg": [
+  {
+   "id": "N1",
+   "rule": "Wellness data cannot be stored after consent is revoked (governance trigger)",
+   "ok": true,
+   "outcome": "Rejected - No active WELLNESS_DATA consent for this customer"
+  },
+  {
+   "id": "N2",
+   "rule": "Health history needs HEALTH_HISTORY consent (Oliver Warbucks has none)",
+   "ok": true,
+   "outcome": "Rejected - No active HEALTH_HISTORY consent for this customer"
+  },
+  {
+   "id": "N3",
+   "rule": "Base benefit plan must equal the contract plan (O6 controlled redundancy)",
+   "ok": true,
+   "outcome": "Rejected - Base benefit plan must equal the contract plan (O6)"
+  },
+  {
+   "id": "N4",
+   "rule": "An APPROVED rate factor needs a named approver (human-in-the-loop)",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: Status <> 'APPROVED' OR ApprovedBy IS NOT NULL"
+  },
+  {
+   "id": "N5",
+   "rule": "Rate factors are bounded (0.80-1.25) so a model error cannot reprice the book",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: Factor BETWEEN 0.80 AND 1.25"
+  },
+  {
+   "id": "N6",
+   "rule": "A measure quantifies either a condition or a factor, not both",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: ConditionCode IS NULL OR FactorCode IS NULL"
+  },
+  {
+   "id": "N7",
+   "rule": "County measures must reference a known county (conformed geography)",
+   "ok": true,
+   "outcome": "Rejected - FOREIGN KEY constraint failed"
+  },
+  {
+   "id": "N8",
+   "rule": "StateCode only on STATEOP rows (O3c)",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: (UnitLevel = 'STATEOP' AND StateCode IS NOT NULL) OR (UnitLevel <> 'STATEOP' AND StateCode IS NULL)"
+  },
+  {
+   "id": "N9",
+   "rule": "A license number belongs to one license (O3a alternate key)",
+   "ok": true,
+   "outcome": "Rejected - UNIQUE constraint failed: License.LicenseNumber"
+  },
+  {
+   "id": "N10",
+   "rule": "Document metadata must be valid JSON",
+   "ok": true,
+   "outcome": "Rejected - malformed JSON"
+  }
+ ],
+ "blocked": [
+  [
+   1,
+   "2026-09-21",
+   "SHORT_SLEEP",
+   "No active WELLNESS_DATA consent for this customer"
+  ],
+  [
+   1,
+   "2026-09-21",
+   "PHYS_INACTIVITY",
+   "No active WELLNESS_DATA consent for this customer"
+  ],
+  [
+   1,
+   "2026-09-28",
+   "SHORT_SLEEP",
+   "No active WELLNESS_DATA consent for this customer"
+  ],
+  [
+   1,
+   "2026-09-28",
+   "PHYS_INACTIVITY",
+   "No active WELLNESS_DATA consent for this customer"
+  ]
+ ],
+ "counts": {
+  "Account": 14,
+  "AccountAdmin": 3,
+  "AccountAlias": 4,
+  "AccountRelation": 4,
+  "Account_Associate": 6,
+  "Account_BillingAccount": 12,
+  "Account_Member": 7,
+  "Acct_AcctAdmin": 5,
+  "AssetLineage": 9,
+  "AssocRelation": 2,
+  "Associate": 14,
+  "BenefitForBenefitingParty": 15,
+  "BillingAccount": 4,
+  "ChronicCondition": 6,
+  "CommissionBeneficiary": 3,
+  "Company": 2,
+  "ConditionRiskFactor": 24,
+  "Contract": 6,
+  "ContractBenefit": 9,
+  "ContractPremium": 11,
+  "ContractingPartyInRole": 17,
+  "CountyMeasure": 9004,
+  "CountyRiskScore": 2256,
+  "Customer": 13,
+  "CustomerCondition": 6,
+  "CustomerConsent": 6,
+  "CustomerDocument": 6,
+  "CustomerFactorObservation": 12,
+  "CustomerRelation": 8,
+  "DataAsset": 14,
+  "DataQualityResult": 11,
+  "DataSource": 6,
+  "Document": 36,
+  "DocumentCondition": 45,
+  "GeoCounty": 376,
+  "GeoZip": 9,
+  "License": 15,
+  "ManagerContract": 15,
+  "Measure": 24,
+  "ModelVersion": 1,
+  "Premium_MgmtContract": 11,
+  "ProductPlan": 6,
+  "ProductionCredit": 11,
+  "Quote": 6,
+  "RateAdjustment": 376,
+  "RiskFactor": 16,
+  "SalesHierarchy": 9,
+  "WritingNumber": 15,
+  "ZipCounty": 9
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "n_plus_one_quote_list": {
+  "naive": {
+   "ms": 88.61,
+   "statements": 187
+  },
+  "select_related": {
+   "ms": 5.32,
+   "statements": 1
+  }
+ },
+ "insert_release_rows": {
+  "rows": 1123,
+  "save_loop": {
+   "ms": 197.66,
+   "statements": 1124
+  },
+  "bulk_create": {
+   "ms": 42.26,
+   "statements": 3
+  }
+ },
+ "approve_376_factors": {
+  "per_row_save": {
+   "ms": 149.06,
+   "statements": 377
+  },
+  "set_based_update": {
+   "ms": 1.25,
+   "statements": 1
+  }
+ },
+ "read_8k_measure_values": {
+  "model_instances": {
+   "ms": 55.04,
+   "statements": 1
+  },
+  "values_list": {
+   "ms": 22.81,
+   "statements": 1
+  }
+ },
+ "explain_rate_lookup": [
+  {
+   "id": 1,
+   "select_type": "SIMPLE",
+   "table": "RateAdjustment",
+   "type": "range",
+   "possible_keys": "fk_RateAdjustment_0,ix_rate_lookup",
+   "key": "ix_rate_lookup",
+   "key_len": "269",
+   "ref": null,
+   "rows": "1",
+   "Extra": "Using where"
+  }
+ ],
+ "explain_rate_lookup_without_index": [
+  {
+   "id": 1,
+   "select_type": "SIMPLE",
+   "table": "RateAdjustment",
+   "type": "ALL",
+   "possible_keys": null,
+   "key": null,
+   "key_len": null,
+   "ref": null,
+   "rows": "1128",
+   "Extra": "Using where; Using filesort"
+  }
+ ],
+ "explain_ratebook_lookup": [
+  {
+   "id": 1,
+   "select_type": "SIMPLE",
+   "table": "RatebookRate",
+   "type": "range",
+   "possible_keys": "ak_ratebook_cell,ix_ratebook_lookup",
+   "key": "ix_ratebook_lookup",
+   "key_len": "211",
+   "ref": null,
+   "rows": "4",
+   "Extra": "Using index condition; Using where"
+  }
+ ],
+ "quote_create_statements": {
+  "ms": 8.92,
+  "statements": 14
+ },
+ "county_profile": {
+  "pivot_countymeasure": {
+   "ms": 0.75,
+   "statements": 1
+  },
+  "summary_table": {
+   "ms": 0.33,
+   "statements": 1
+  }
+ },
+ "connections_20_requests": {
+  "new_connection_each": {
+   "ms": 144.44,
+   "statements": 40
+  },
+  "persistent": {
+   "ms": 14.27,
+   "statements": 20
+  }
+ }
+}

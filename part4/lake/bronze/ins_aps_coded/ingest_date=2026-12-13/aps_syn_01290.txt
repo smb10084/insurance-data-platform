@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01290, age 24. Reason for visit: insurance medical examination.
+ECG consistent with normal sinus rhythm. HbA1c 9.2% on empagliflozin. Lungs clear, no shortness of breath. LDL 183 mg/dL on last panel. Lungs clear to auscultation.
+Plan: follow up in 12 months.

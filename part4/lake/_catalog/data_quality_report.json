@@ -1,0 +1,79 @@
+[
+ {
+  "AssetID": 1,
+  "RuleName": "fips_5_digit",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 1,
+  "RuleName": "unique_fips",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 1,
+  "RuleName": "prevalence_range_0_100",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 1,
+  "RuleName": "completeness_prevalence",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 2,
+  "RuleName": "fips_5_digit",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 2,
+  "RuleName": "join_coverage_with_places",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 2,
+  "RuleName": "completeness_measures",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 0,
+  "FailedRecords": 20
+ },
+ {
+  "AssetID": 3,
+  "RuleName": "pmid_present",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 3,
+  "RuleName": "no_abstract_text_stored",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 7,
+  "RuleName": "no_duplicate_county_measure_year",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ },
+ {
+  "AssetID": 14,
+  "RuleName": "factor_within_bounds_0_90_1_10",
+  "CheckedAt": "2026-11-18T21:30:00",
+  "Passed": 1,
+  "FailedRecords": 0
+ }
+]

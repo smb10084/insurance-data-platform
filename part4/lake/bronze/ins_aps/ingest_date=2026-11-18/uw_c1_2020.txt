@@ -1,0 +1,5 @@
+SYNTHETIC SAMPLE - NOT REAL PATIENT DATA
+Underwriting note - Shannon Lee, application P-3001
+Applicant declares current smoker, 10 cigarettes/day. Occasional asthma as a child, no current inhaler use.
+No diabetes. No heart disease. Weight within normal range.
+Decision: accept at smoker rates.

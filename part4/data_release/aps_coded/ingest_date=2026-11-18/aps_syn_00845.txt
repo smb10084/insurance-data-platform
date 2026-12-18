@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00845, age 35. Reason for visit: insurance medical examination.
+Sister has obesity. Remains on tamoxifen after breast surgery. Non-smoker. ECG consistent with normal sinus rhythm. Denies asthma or inhaler use. Stent not indicated at this time.
+Plan: follow up in 12 months.

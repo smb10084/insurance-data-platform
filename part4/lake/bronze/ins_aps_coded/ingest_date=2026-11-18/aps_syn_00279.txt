@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00279, age 61. Reason for visit: insurance medical examination.
+Diabetic peripheral neuropathy noted on exam. Not on statin therapy. Angina on exertion, managed with nitroglycerin. ECG consistent with normal sinus rhythm. Exercises three times weekly. Biopsy negative for malignancy.
+Plan: follow up in 12 months.

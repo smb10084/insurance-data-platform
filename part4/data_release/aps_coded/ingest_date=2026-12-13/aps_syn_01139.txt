@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01139, age 37. Reason for visit: insurance medical examination.
+Receiving pembrolizumab (Keytruda) for lung adenocarcinoma. Stent not indicated at this time. Reports occasional low back pain. Non-smoker. Mild seasonal allergies.
+Plan: follow up in 12 months.

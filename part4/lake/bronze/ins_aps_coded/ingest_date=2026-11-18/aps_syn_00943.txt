@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00943, age 59. Reason for visit: insurance medical examination.
+Fasting glucose normal, not diabetic. Obesity with BMI of 31. Reports occasional low back pain. Asthma, uses albuterol inhaler as needed.
+Plan: follow up in 12 months.

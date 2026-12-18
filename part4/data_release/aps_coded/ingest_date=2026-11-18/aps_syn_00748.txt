@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00748, age 26. Reason for visit: insurance medical examination.
+Prior myocardial infarction in 2014. Mild seasonal allergies. Mixed dyslipidemia managed with diet and statin. No obesity. ECG consistent with normal sinus rhythm.
+Plan: follow up in 12 months.

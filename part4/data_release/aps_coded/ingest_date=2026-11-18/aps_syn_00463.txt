@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00463, age 64. Reason for visit: insurance medical examination.
+Elevated cholesterol, started rosuvastatin. Lungs clear to auscultation. Family history of type 2 diabetes. Prostate cancer under active surveillance. Denies chest pain or palpitations. A1c 7.4% at last visit. Exercises three times weekly. Mild seasonal allergies.
+Plan: follow up in 12 months.

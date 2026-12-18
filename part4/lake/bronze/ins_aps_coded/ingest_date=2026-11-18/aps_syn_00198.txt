@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00198, age 34. Reason for visit: insurance medical examination.
+Reports occasional low back pain. No history of coronary disease. Non-smoker. A1c 8.1% at last visit. ECG consistent with normal sinus rhythm. Elevated cholesterol, started rosuvastatin.
+Plan: follow up in 12 months.

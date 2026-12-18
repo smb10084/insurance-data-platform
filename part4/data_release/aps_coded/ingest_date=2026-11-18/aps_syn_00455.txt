@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00455, age 54. Reason for visit: insurance medical examination.
+LDL 168 mg/dL on last panel. Fasting glucose normal, not diabetic. Mild seasonal allergies.
+Plan: follow up in 12 months.

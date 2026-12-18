@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00715, age 30. Reason for visit: insurance medical examination.
+No history of coronary disease. Biopsy negative for malignancy. Exercises three times weekly. Diabetes managed with glipizide. Father had a myocardial infarction at 55. Hyperlipidemia on atorvastatin 40 mg.
+Plan: follow up in 12 months.

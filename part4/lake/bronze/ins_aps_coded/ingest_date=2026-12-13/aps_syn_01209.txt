@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01209, age 57. Reason for visit: insurance medical examination.
+Angina on exertion, managed with nitroglycerin. Blood pressure 118/76. Takes a daily multivitamin. Cholesterol within normal limits. Non-smoker.
+Plan: follow up in 12 months.

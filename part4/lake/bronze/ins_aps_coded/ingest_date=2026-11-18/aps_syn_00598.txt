@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00598, age 29. Reason for visit: insurance medical examination.
+Not on statin therapy. ECG consistent with normal sinus rhythm. Father had a myocardial infarction at 53. Obesity with BMI of 39. Type 2 diabetes mellitus on metformin 1000 mg twice daily.
+Plan: follow up in 12 months.

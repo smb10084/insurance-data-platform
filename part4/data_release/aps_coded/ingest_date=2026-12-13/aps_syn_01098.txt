@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01098, age 64. Reason for visit: insurance medical examination.
+Mild seasonal allergies. Non-smoker. Father had a myocardial infarction at 68. On evolocumab (Repatha) for familial hypercholesterolemia. Blood pressure 118/76.
+Plan: follow up in 12 months.

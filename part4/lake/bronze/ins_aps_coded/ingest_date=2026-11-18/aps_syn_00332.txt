@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00332, age 42. Reason for visit: insurance medical examination.
+No obesity. Denies diabetes or insulin use. ECG consistent with normal sinus rhythm. Takes a daily multivitamin. Mixed dyslipidemia managed with diet and statin.
+Plan: follow up in 12 months.

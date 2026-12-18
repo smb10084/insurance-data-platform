@@ -1,0 +1,8 @@
+SYNTHETIC SAMPLE - NOT REAL PATIENT DATA
+Attending Physician Statement
+Patient: Elena Park, DOB 1979-03-18
+History: 47-year-old female, non-smoker. Hyperlipidemia diagnosed 2022, LDL controlled on atorvastatin (statin).
+Family history: mother with breast cancer at 61.
+Denies chest pain. No history of diabetes. Lungs clear; no asthma.
+BMI 24.1. Blood pressure 118/76.
+Assessment: mixed hyperlipidemia, well controlled. Otherwise healthy.

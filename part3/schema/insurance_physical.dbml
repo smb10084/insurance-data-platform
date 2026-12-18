@@ -1,0 +1,793 @@
+// Project Part III - final normalized schema. Paste into dbdiagram.io to view or edit.
+
+Table Company [headercolor: #1C8DA3] {
+  CompanyCode char(3) [pk, not null, note: 'COL = Columbus company, NYC = New York company.']
+  CompanyName varchar(60) [not null, note: 'Legal name.']
+  LegacyCompanyNo varchar(10) [note: 'Company number in legacy systems.']
+  Note: 'An underwriting company of the group (Columbus-based or New York-based). Part of the logical key of Account.'
+}
+
+Table Account [headercolor: #1C8DA3] {
+  AccountID integer [pk, not null, note: 'Surrogate key (amendment A1); the blueprints logical key is kept as the alternate key.']
+  CompanyCode char(3) [not null, note: 'Company the group belongs to - part of the logical key.']
+  AccountName varchar(60) [not null, note: 'Account name (part of the logical key).']
+  AccountName2 varchar(60) [note: 'Second name line.']
+  LocationAddress1 varchar(60) [not null, note: 'Location street (part of the logical key).']
+  LocationAddress2 varchar(60) [note: 'Suite / unit.']
+  LocationCity varchar(40) [not null, note: 'City (part of the logical key).']
+  LocationState char(2) [not null, note: 'State (part of the logical key).']
+  LocationZip varchar(10) [not null, note: 'ZIP (part of the logical key).']
+  TaxIDNumber varchar(12) [note: 'Employer FEIN.']
+  GroupNumber varchar(12) [note: 'Group number.']
+  NumberOfEmployees integer [note: 'Head count.']
+  ActivityStatus varchar(10) [not null, note: 'ACTIVE, INACTIVE, PROSPECT.']
+  AccountEstablishedDate date [note: 'Date the group was established.']
+  PlanYearStartDate date [note: 'Plan year start.']
+  DataConfidenceLevel varchar(6) [note: 'HIGH / MEDIUM / LOW - set by the ETL survivorship tree.']
+  Note: 'An employer group (payroll account) that offers the companys products to its employees. Consolidated from GroupMaster Columbus, GroupMaster New York and Flex.'
+}
+
+Table AccountRelation [headercolor: #1C8DA3] {
+  AccountID integer [not null, note: 'Member / child account.']
+  RelatedAccountID integer [not null, note: 'Master / related account.']
+  RelationshipType varchar(12) [not null, note: 'GM_MASTER, FLEX_MASTER, PARTICIPANT.']
+  StartDate date [not null, note: 'Relationship start (RelationTypeDate).']
+  EndDate date [note: 'Relationship end.']
+  indexes { (AccountID, RelatedAccountID, RelationshipType, StartDate) [pk] }
+  Note: 'Recursive Account n..n Account relationship (member-of a GroupMaster master, Flex master, fellow participant).'
+}
+
+Table AccountAlias [headercolor: #1C8DA3] {
+  AliasSource varchar(8) [not null, note: 'GM_COL, GM_NY, FLEX.']
+  AliasID varchar(12) [not null, note: 'Record key in the source system.']
+  AccountID integer [not null, note: 'Consolidated account.']
+  AliasName varchar(60) [not null, note: 'Name as in source.']
+  AliasAddress1 varchar(60) [note: 'Address as in source.']
+  AliasCity varchar(40) [note: 'City as in source.']
+  AliasState char(2) [note: 'State as in source.']
+  AliasZip varchar(10) [note: 'ZIP as in source.']
+  MatchRule varchar(12) [not null, note: 'Survival-tree rule applied: TAXID, NAME_ADDR, DUPLICATE.']
+  ReviewStatus varchar(10) [not null, note: 'PENDING, CONFIRMED, REJECTED (APB review).']
+  indexes { (AliasSource, AliasID) [pk] }
+  Note: 'Original legacy account record, in its original state, kept after consolidation for manual review in the APB system.'
+}
+
+Table BillingAccount [headercolor: #1C8DA3] {
+  BillingAccountID integer [pk, not null, note: 'Surrogate key (A1).']
+  BAcctName varchar(60) [not null, note: 'Bill-to name.']
+  BillingAddress1 varchar(60) [not null, note: 'Bill-to address / PO box.']
+  BillingCity varchar(40) [not null, note: 'City.']
+  BillingState char(2) [not null, note: 'State.']
+  BillingZip varchar(10) [not null, note: 'ZIP.']
+  BillingFrequency varchar(10) [not null, note: 'MONTHLY, SEMIMONTHLY, WEEKLY.']
+  OnlineBillingFlag boolean [not null, note: 'Invoices delivered online.']
+  Note: 'A bill-to name and address (PO box, payroll office or third-party administrator) that receives invoices.'
+}
+
+Table Account_BillingAccount [headercolor: #1C8DA3] {
+  AccountID integer [not null, note: 'Account.']
+  BillingAccountID integer [not null, note: 'Bill-to.']
+  LineOfBusiness varchar(4) [not null, note: 'FSA, LIFE, AH (amendment A3).']
+  EmployeeClass varchar(8) [not null, note: 'ALL, SALARIED, HOURLY (amendment A3).']
+  StartDate date [not null, note: 'Effective from.']
+  EndDate date [note: 'Effective to.']
+  indexes { (AccountID, BillingAccountID, LineOfBusiness, EmployeeClass) [pk] }
+  Note: 'Resolves Account n..n BillingAccount: which address is billed for which line of business and employee class.'
+}
+
+Table AccountAdmin [headercolor: #1C8DA3] {
+  AdminID integer [pk, not null, note: 'Surrogate key (A1).']
+  AdminLastName varchar(40) [not null, note: 'Last name.']
+  AdminFirstName varchar(40) [not null, note: 'First name.']
+  Phone varchar(20) [note: 'Phone.']
+  EMailAddress varchar(80) [note: 'E-mail.']
+  Specialty varchar(10) [note: 'FSA, LIFE, AH, GENERAL.']
+  Note: 'A benefits administrator (employee of a group or third party) who services one or more accounts.'
+}
+
+Table Acct_AcctAdmin [headercolor: #1C8DA3] {
+  AccountID integer [not null, note: 'Account.']
+  AdminID integer [not null, note: 'Administrator.']
+  AdminRole varchar(6) [not null, note: 'FSA, LIFE, AH, ALL.']
+  StartDate date [not null, note: 'Start.']
+  EndDate date [note: 'End.']
+  indexes { (AccountID, AdminID, AdminRole) [pk] }
+  Note: 'Resolves Account n..n AccountAdmin with the administrators role on that account.'
+}
+
+Table Account_Member [headercolor: #1C8DA3] {
+  AccountID integer [not null, note: 'Employer account.']
+  CustomerID integer [not null, note: 'Employee (customer).']
+  StartDate date [not null, note: 'Employment start.']
+  EndDate date [note: 'Employment end.']
+  EmploymentType varchar(10) [not null, note: 'PRIMARY or SECONDARY (moonlighting).']
+  EmployeeClass varchar(8) [not null, note: 'SALARIED or HOURLY.']
+  indexes { (AccountID, CustomerID, StartDate) [pk] }
+  Note: 'Resolves Customer n..n Account: employment of a customer at a group, with history (13-month retention after EndDate).'
+}
+
+Table Customer [headercolor: #B03A72] {
+  CustomerID integer [pk, not null, note: 'Surrogate key (A1); replaces Last/First/MI/Suffix/DOB.']
+  PartyType varchar(6) [not null, note: 'PERSON, TRUST, ORG (amendment A2).']
+  CustLastName varchar(40) [note: 'Persons.']
+  CustFirstName varchar(40) [note: 'Persons.']
+  CustMiddleInitial char(1) [note: 'Persons.']
+  CustSuffix varchar(4) [note: 'Jr., Sr., III.']
+  CustDOB date [note: 'Persons; NULL for trusts/organizations.']
+  PartyName varchar(80) [note: 'Trusts / organizations.']
+  Gender char(1) [note: 'Persons.']
+  SSN_TIN_Token varchar(40) [note: 'Tokenized SSN or TIN (never stored in clear).']
+  SSNType varchar(3) [note: 'SSN or TIN.']
+  CusteMailAddress varchar(80) [note: 'E-mail.']
+  PreferredLanguage varchar(10) [note: 'EN, ES ...']
+  CustomerLegacyID varchar(20) [note: 'Key in the legacy system.']
+  ResidenceZip char(5) [note: 'Residence ZIP (5-digit); county is derived through ZipCounty, not stored.']
+  Note: 'Any party that owns, pays for, is covered by or benefits from a contract: a person, a trust or an organization.'
+}
+
+Table CustomerRelation [headercolor: #B03A72] {
+  CustomerID integer [not null, note: 'From party.']
+  RelatedCustomerID integer [not null, note: 'To party.']
+  RelationToCustomer varchar(10) [not null, note: 'SPOUSE, PARENT_OF, GRANTOR_OF (trust).']
+  StartDate date [not null, note: 'Start.']
+  EndDate date [note: 'End.']
+  indexes { (CustomerID, RelatedCustomerID, RelationToCustomer) [pk] }
+  Note: 'Recursive Customer n..n Customer relationship.'
+}
+
+Table CommissionBeneficiary [headercolor: #B03A72] {
+  AssociateID integer [not null, note: 'Associate whose commissions are bequeathed.']
+  CustomerID integer [not null, note: 'Heir (a customer).']
+  StartDate date [not null, note: 'Effective date (date of death / probate).']
+  SharePct decimal(5,2) [not null, note: 'Share of commissions; per associate and date totals 100.']
+  indexes { (AssociateID, CustomerID, StartDate) [pk] }
+  Note: 'NEW (amendment A4). Resolves Customer n..n Associate: customers who inherit an associates commissions.'
+}
+
+Table Associate [headercolor: #A88B00] {
+  AssociateID integer [pk, not null, note: 'Surrogate key (A1); replaces Last/First/MI/Suffix/DOB.']
+  AssocLastName varchar(40) [not null, note: 'Last name.']
+  AssocFirstName varchar(40) [not null, note: 'First name.']
+  AssocDOB date [note: 'Date of birth.']
+  NationalInsuranceID varchar(12) [note: 'National Producer Number.']
+  AssocStatus varchar(10) [not null, note: 'ACTIVE, TERMINATED, DECEASED.']
+  StatusDate date [note: 'Date of last status change.']
+  TenureDate date [note: 'Start of tenure.']
+  Note: 'A sales associate (agent), coordinator or broker who sells and services business.'
+}
+
+Table AssocRelation [headercolor: #A88B00] {
+  AssociateID integer [not null, note: 'Associate.']
+  RelatedAssociateID integer [not null, note: 'Related associate.']
+  RelationType varchar(12) [not null, note: 'RECRUITED_BY, BROKER_FOR.']
+  RelationTypeDate date [not null, note: 'Start.']
+  RelationTypeStopDate date [note: 'End.']
+  indexes { (AssociateID, RelatedAssociateID, RelationType) [pk] }
+  Note: 'Recursive Associate n..n Associate (broker, recruiter).'
+}
+
+Table WritingNumber [headercolor: #A88B00] {
+  CompanyCode char(3) [not null, note: 'Company.']
+  WritingNumber varchar(10) [not null, note: 'Writing number.']
+  AssociateID integer [not null, note: 'Associate who holds it.']
+  LicenseState char(2) [not null, note: 'State license under which the writing number was granted.']
+  IssueDate date [not null, note: 'Issued.']
+  indexes { (CompanyCode, WritingNumber) [pk] }
+  Note: 'Authority to write business for a company, granted through an insurance license from a US state DOI.'
+}
+
+Table ManagerContract [headercolor: #A88B00] {
+  CompanyCode char(3) [not null, note: 'Company.']
+  WritingNumber varchar(10) [not null, note: 'Writing number.']
+  SitCode varchar(2) [not null, note: '0 = formal chain; A, B ... = side deals.']
+  Level varchar(3) [not null, note: 'AS (associate), DSC, RSC, SSC, TD.']
+  ParentCompanyCode char(3) [note: 'Upline SitCode (recursive).']
+  ParentWritingNumber varchar(10) [note: 'Upline SitCode (recursive).']
+  ParentSitCode varchar(2) [note: 'Upline SitCode (recursive).']
+  HierUnitID integer [not null, note: 'Geographic unit the contract belongs to.']
+  IssueDate date [not null, note: 'Issued.']
+  CommissionCode varchar(6) [note: 'Commission schedule.']
+  indexes { (CompanyCode, WritingNumber, SitCode) [pk] }
+  Note: 'A SitCode: a contract under a writing number that places the associate in an upline chain. SitCode 0 is the formal reporting chain; other SitCodes are side deals.'
+}
+
+Table SalesHierarchy [headercolor: #A88B00] {
+  HierUnitID integer [pk, not null, note: 'Surrogate key.']
+  UnitLevel varchar(10) [not null, note: 'TERRITORY, STATEOP, DIVISION, REGION, DISTRICT.']
+  UnitName varchar(40) [not null, note: 'e.g. Southeast, Georgia, North GA, Atlanta Metro.']
+  ParentUnitID integer [note: 'Parent unit (NULL for territories).']
+  StateCode char(2) [note: 'Only on STATEOP rows; descendants inherit it through v_sales_hierarchy (recursive CTE).']
+  CoordinatorID integer [note: 'Associate who coordinates the unit (DSC, RSC, SSC, TD).']
+  StartDate date [not null, note: 'Effective from.']
+  EndDate date [note: 'Effective to.']
+  Note: 'Geographic sales hierarchy Territory > State Operation > Division > Region > District, as one recursive entity (amendment A7).'
+}
+
+Table Account_Associate [headercolor: #A88B00] {
+  AccountID integer [not null, note: 'Account.']
+  CompanyCode char(3) [not null, note: 'SitCode company.']
+  WritingNumber varchar(10) [not null, note: 'SitCode writing number.']
+  SitCode varchar(2) [not null, note: 'SitCode.']
+  AssociateRole varchar(10) [not null, note: 'ORIG_SERV, SERVICING, ASSISTING, BROKER.']
+  StartDate date [not null, note: 'Start.']
+  EndDate date [note: 'End.']
+  indexes { (AccountID, CompanyCode, WritingNumber, SitCode, AssociateRole) [pk] }
+  Note: 'Resolves Account n..n ManagerContract: which associate (via which SitCode) services an account, in which role.'
+}
+
+Table ProductionCredit [headercolor: #A88B00] {
+  ContractNumber varchar(12) [not null, note: 'Premiums contract.']
+  BenefitSeq integer [not null, note: 'Premiums benefit.']
+  PremiumCode varchar(4) [not null, note: 'Premium.']
+  AssociateID integer [not null, note: 'Associate credited.']
+  ProductionCreditSplitPercentage decimal(5,2) [not null, note: 'Split; per premium totals 100.']
+  indexes { (ContractNumber, BenefitSeq, PremiumCode, AssociateID) [pk] }
+  Note: 'Production credit for contests: premium credited to the writing associates geographical hierarchy unit.'
+}
+
+Table ProductPlan [headercolor: #5446A8] {
+  SeriesName varchar(20) [not null, note: 'Product series.']
+  PlanName varchar(30) [not null, note: 'Plan or rider name.']
+  PlanKind varchar(5) [not null, note: 'BASE or RIDER.']
+  Description varchar(80) [note: 'Description.']
+  RatebookLocationCode varchar(6) [note: 'Rate table.']
+  indexes { (SeriesName, PlanName) [pk] }
+  Note: 'Ratebook entry: a plan (base policy or rider) within a series and line of business.'
+}
+
+Table Contract [headercolor: #C0631A] {
+  ContractNumber varchar(12) [pk, not null, note: 'Policy number.']
+  LineOfBusiness varchar(4) [not null, note: 'Discriminator of the Life / A&H / Flex specialization; must equal the series line of business (trigger, N1).']
+  SeriesName varchar(20) [not null, note: 'Base plan.']
+  PlanName varchar(30) [not null, note: 'Base plan.']
+  AccountID integer [note: 'Payroll account (NULL for direct-billed policies).']
+  AppSignDate date [not null, note: 'Application signed.']
+  IssueDate date [not null, note: 'Issued.']
+  ActivityStatus varchar(10) [not null, note: 'INFORCE, LAPSED, TERMINATED.']
+  BillingMethod varchar(10) [not null, note: 'PAYROLL, DIRECT, BANKDRAFT.']
+  PaymentToken varchar(40) [note: 'Gateway token for card/bank draft (A6: replaces CreditCardNo, BankingAccountNumber).']
+  BillingMode varchar(10) [not null, note: 'MONTHLY, SEMIMONTH, WEEKLY: one premium mode per contract (rule R6, N2).']
+  Note: 'An insurance policy or Flex agreement.'
+}
+
+Table ContractBenefit [headercolor: #C0631A] {
+  ContractNumber varchar(12) [not null, note: 'Contract.']
+  BenefitSeq integer [not null, note: 'Sequence within contract (A5).']
+  SeriesName varchar(20) [not null, note: 'Plan or rider.']
+  PlanName varchar(30) [not null, note: 'Plan or rider.']
+  WritingCompanyCode char(3) [not null, note: 'SitCode that sold the benefit (A5).']
+  WritingNumber varchar(10) [not null, note: 'SitCode that sold the benefit (A5).']
+  WritingSitCode varchar(2) [not null, note: 'SitCode that sold the benefit (A5).']
+  AddedDate date [not null, note: 'Date the benefit was added.']
+  BenefitStatus varchar(10) [not null, note: 'ACTIVE, TERMINATED.']
+  indexes { (ContractNumber, BenefitSeq) [pk] }
+  Note: 'A benefit on a contract (the base plan or a rider), each added at a point in time by the associate who sold it.'
+}
+
+Table ContractPremium [headercolor: #C0631A] {
+  ContractNumber varchar(12) [not null, note: 'Contract.']
+  BenefitSeq integer [not null, note: 'Benefit.']
+  PremiumCode varchar(4) [not null, note: 'Premium code.']
+  ModalPremium decimal(12,2) [not null, note: 'Premium per billing mode.']
+  StartDate date [not null, note: 'Effective.']
+  EndDate date [note: 'End.']
+  indexes { (ContractNumber, BenefitSeq, PremiumCode) [pk] }
+  Note: 'A premium charged for a benefit; one benefit can carry several premiums.'
+}
+
+Table ContractingPartyInRole [headercolor: #C0631A] {
+  ContractNumber varchar(12) [not null, note: 'Contract.']
+  CustomerID integer [not null, note: 'Party.']
+  ContractingRole varchar(8) [not null, note: 'OWNER, PAYER, INSURED.']
+  StartDate date [not null, note: 'Start.']
+  EndDate date [note: 'End.']
+  indexes { (ContractNumber, CustomerID, ContractingRole) [pk] }
+  Note: 'Resolves Customer n..n Contract with the partys role on the contract.'
+}
+
+Table BenefitForBenefitingParty [headercolor: #C0631A] {
+  ContractNumber varchar(12) [not null, note: 'Contract.']
+  BenefitSeq integer [not null, note: 'Benefit.']
+  CustomerID integer [not null, note: 'Party.']
+  PartyRole varchar(11) [not null, note: 'COVERED or BENEFICIARY.']
+  StartDate date [not null, note: 'Start.']
+  indexes { (ContractNumber, BenefitSeq, CustomerID, PartyRole) [pk] }
+  Note: 'Resolves Customer n..n ContractBenefit: who is covered by (or is beneficiary of) each benefit.'
+}
+
+Table Premium_MgmtContract [headercolor: #C0631A] {
+  ContractNumber varchar(12) [not null, note: 'Premiums contract.']
+  BenefitSeq integer [not null, note: 'Premiums benefit.']
+  PremiumCode varchar(4) [not null, note: 'Premium.']
+  CompanyCode char(3) [not null, note: 'Writing SitCode.']
+  WritingNumber varchar(10) [not null, note: 'Writing SitCode.']
+  SitCode varchar(2) [not null, note: 'Writing SitCode.']
+  indexes { (ContractNumber, BenefitSeq, PremiumCode, CompanyCode, WritingNumber, SitCode) [pk] }
+  Note: 'Commission accounting: links each premium to the writing SitCode. Upline overrides follow the SitCode chain.'
+}
+
+Table License [headercolor: #A88B00] {
+  AssociateID integer [not null, note: 'Licensed associate.']
+  LicenseState char(2) [not null, note: 'State DOI that issued the license.']
+  LicenseNumber varchar(20) [not null, note: 'State license number.']
+  LicenseIssueDate date [not null, note: 'License issued.']
+  ExpirationDate date [note: 'License expires.']
+  indexes { (AssociateID, LicenseState) [pk] }
+  Note: 'A state insurance license held by an associate (split out of WritingNumber to remove a transitive dependency).'
+}
+
+Table GeoCounty [headercolor: #2E7D32] {
+  CountyFIPS char(5) [pk, not null, note: '5-digit state+county FIPS code.']
+  StateCode char(2) [not null, note: 'USPS state code.']
+  CountyName varchar(60) [not null, note: 'County name.']
+  Population integer [note: 'Total population (CDC PLACES).']
+  Note: 'US county (FIPS) - the join key between internal data and public health datasets.'
+}
+
+Table GeoZip [headercolor: #2E7D32] {
+  Zip char(5) [pk, not null, note: 'ZIP code.']
+  PrimaryCity varchar(40) [not null, note: 'USPS preferred city.']
+  StateCode char(2) [not null, note: 'State.']
+  Note: '5-digit ZIP code reference.'
+}
+
+Table ZipCounty [headercolor: #2E7D32] {
+  Zip char(5) [not null, note: 'ZIP.']
+  CountyFIPS char(5) [not null, note: 'County.']
+  ResidentialRatio decimal(6,4) [not null, note: 'Share of the ZIPs residential addresses in the county (sums to 1 per ZIP).']
+  indexes { (Zip, CountyFIPS) [pk] }
+  Note: 'M:N ZIP-to-county crosswalk with the share of residential addresses (HUD USPS crosswalk).'
+}
+
+Table ChronicCondition [headercolor: #C2410C] {
+  ConditionCode varchar(14) [pk, not null, note: 'CARDIOVASCULAR, DIABETES, CANCER, HYPERLIPIDEMIA, OBESITY, CHRONIC_RESP.']
+  ConditionName varchar(60) [not null, note: 'Display name.']
+  ICD10Range varchar(20) [note: 'Indicative ICD-10 range.']
+  Note: 'Chronic disease the insurer forecasts (the spec diagrams typical chronic diseases).'
+}
+
+Table RiskFactor [headercolor: #C2410C] {
+  FactorCode varchar(16) [pk, not null, note: 'e.g. SMOKING, PHYS_INACTIVITY, SHORT_SLEEP, AGE65, RURAL, PM25.']
+  FactorName varchar(60) [not null, note: 'Display name.']
+  FactorClass varchar(16) [not null, note: 'CHANGEABLE, UNCHANGEABLE, HARD_TO_CHANGE, SOCIAL_ENVIRON.']
+  Note: 'Factor that drives chronic disease, classified as in the spec diagram.'
+}
+
+Table ConditionRiskFactor [headercolor: #C2410C] {
+  ConditionCode varchar(14) [not null, note: 'Condition.']
+  FactorCode varchar(16) [not null, note: 'Factor.']
+  Direction smallint [not null, note: '+1 raises risk, -1 lowers risk.']
+  Weight decimal(4,2) [not null, note: 'Relative weight in the baseline index (0-1).']
+  indexes { (ConditionCode, FactorCode) [pk] }
+  Note: 'Resolves ChronicCondition n..n RiskFactor: which factors drive which condition, and how strongly (used by the risk model).'
+}
+
+Table Measure [headercolor: #C2410C] {
+  MeasureCode varchar(24) [pk, not null, note: 'e.g. PLACES_DIABETES, CHR_PCT_AGE65.']
+  MeasureName varchar(80) [not null, note: 'Display name.']
+  Unit varchar(16) [not null, note: 'PERCENT, USD, UG_M3, YEARS, INDEX.']
+  ConditionCode varchar(14) [note: 'Set when the measure is a condition prevalence.']
+  FactorCode varchar(16) [note: 'Set when the measure quantifies a risk factor.']
+  SourceCode varchar(12) [not null, note: 'Publishing data source.']
+  Note: 'Catalog of observable indicators in the lake (a prevalence of a condition, or the level of a factor).'
+}
+
+Table CountyMeasure [headercolor: #C2410C] {
+  CountyFIPS char(5) [not null, note: 'County.']
+  MeasureCode varchar(24) [not null, note: 'Measure.']
+  PeriodYear smallint [not null, note: 'Data year (survey year).']
+  MeasureValue decimal(12,4) [not null, note: 'Value in the measures unit.']
+  AssetID integer [not null, note: 'Lake asset the value was loaded from (lineage).']
+  indexes { (CountyFIPS, MeasureCode, PeriodYear) [pk] }
+  Note: 'Value of a measure for a county and period, loaded from the gold zone of the lake.'
+}
+
+Table DataSource [headercolor: #3949AB] {
+  SourceCode varchar(12) [pk, not null, note: 'CDC_PLACES, CHR, PUBMED, INS_APS, INS_WELL.']
+  SourceName varchar(80) [not null, note: 'Dataset name.']
+  Publisher varchar(80) [not null, note: 'Publishing organization.']
+  AccessURL varchar(255) [not null, note: 'Download / API endpoint.']
+  License varchar(60) [not null, note: 'Usage terms.']
+  RefreshCadence varchar(10) [not null, note: 'ANNUAL, MONTHLY, DAILY, STREAM.']
+  Classification varchar(12) [not null, note: 'PUBLIC, CONFIDENTIAL, PHI.']
+  DataSteward varchar(60) [not null, note: 'Accountable owner (governance).']
+  Note: 'External or internal producer of data in the lake (data catalog entry).'
+}
+
+Table DataAsset [headercolor: #3949AB] {
+  AssetID integer [pk, not null, note: 'Surrogate key.']
+  SourceCode varchar(12) [not null, note: 'Producer.']
+  Zone varchar(6) [not null, note: 'BRONZE (raw), SILVER (conformed), GOLD (curated).']
+  StorageURI varchar(255) [not null, note: 'abfss://<zone>@<account>.dfs.core.windows.net/... path.']
+  FileFormat varchar(8) [not null, note: 'CSV, JSONL, TXT, JSON, PARQUET.']
+  IngestedAt timestamp [not null, note: 'Load time.']
+  RecordCount integer [note: 'Rows / documents.']
+  ByteSize integer [note: 'Size.']
+  ContentSHA256 char(64) [not null, note: 'Integrity hash.']
+  SchemaJSON json [note: 'Inferred schema (schema-on-read).']
+  Note: 'A physical object in the data lake (file or folder) in a given zone.'
+}
+
+Table AssetLineage [headercolor: #3949AB] {
+  InputAssetID integer [not null, note: 'Asset read.']
+  OutputAssetID integer [not null, note: 'Asset written.']
+  TransformName varchar(40) [not null, note: 'Pipeline step (e.g. bronze_to_silver_places).']
+  indexes { (InputAssetID, OutputAssetID) [pk] }
+  Note: 'Recursive DataAsset n..n DataAsset: which assets a transformation read and wrote.'
+}
+
+Table DataQualityResult [headercolor: #3949AB] {
+  AssetID integer [not null, note: 'Asset checked.']
+  RuleName varchar(40) [not null, note: 'e.g. completeness_fips, range_prevalence_0_100.']
+  CheckedAt timestamp [not null, note: 'Run time.']
+  Passed boolean [not null, note: 'Result.']
+  FailedRecords integer [not null, note: 'Records violating the rule.']
+  indexes { (AssetID, RuleName, CheckedAt) [pk] }
+  Note: 'Outcome of a data-quality rule run against an asset.'
+}
+
+Table Document [headercolor: #7B1FA2] {
+  DocumentID integer [pk, not null, note: 'Surrogate key.']
+  DocType varchar(12) [not null, note: 'APS (physician statement), UW_NOTE, LITERATURE, WEARABLE.']
+  AssetID integer [not null, note: 'Lake asset that holds the document.']
+  StorageURI varchar(255) [not null, note: 'Object path in the lake.']
+  MimeType varchar(40) [not null, note: 'text/plain, application/json, application/pdf.']
+  ContentSHA256 char(64) [not null, note: 'Integrity hash.']
+  DocumentDate date [not null, note: 'Date written / collected.']
+  Classification varchar(12) [not null, note: 'PUBLIC, CONFIDENTIAL, PHI.']
+  MetadataJSON json [note: 'Source-specific metadata (e.g. PMID, MeSH terms, device id).']
+  Note: 'Unstructured or semi-structured object stored in the lake (the bytes stay in ADLS; the database keeps metadata and the URI).'
+}
+
+Table CustomerDocument [headercolor: #7B1FA2] {
+  CustomerID integer [not null, note: 'Customer.']
+  DocumentID integer [not null, note: 'Document.']
+  LinkRole varchar(12) [not null, note: 'UNDERWRITING, CLAIM, WELLNESS.']
+  indexes { (CustomerID, DocumentID) [pk] }
+  Note: 'Resolves Customer n..n Document (a document can concern several parties).'
+}
+
+Table DocumentCondition [headercolor: #7B1FA2] {
+  DocumentID integer [not null, note: 'Document.']
+  ConditionCode varchar(14) [not null, note: 'Condition mentioned.']
+  Method varchar(8) [not null, note: 'KEYWORD, NLP, MESH, MANUAL.']
+  Negated boolean [not null, note: 'TRUE for denies diabetes.']
+  Confidence decimal(4,3) [not null, note: '0-1.']
+  indexes { (DocumentID, ConditionCode, Method) [pk] }
+  Note: 'Resolves Document n..n ChronicCondition: conditions mentioned in a document, as extracted by NLP or tagged manually.'
+}
+
+Table CustomerConsent [headercolor: #7B1FA2] {
+  CustomerID integer [not null, note: 'Customer.']
+  ConsentType varchar(14) [not null, note: 'HEALTH_HISTORY, WELLNESS_DATA.']
+  GrantedAt timestamp [not null, note: 'When granted.']
+  RevokedAt timestamp [note: 'When revoked.']
+  indexes { (CustomerID, ConsentType, GrantedAt) [pk] }
+  Note: 'Consent a customer gave (or revoked) for using health or wellness data (HIPAA / state privacy law).'
+}
+
+Table CustomerCondition [headercolor: #7B1FA2] {
+  CustomerID integer [not null, note: 'Customer.']
+  ConditionCode varchar(14) [not null, note: 'Condition.']
+  Source varchar(10) [not null, note: 'DECLARED, APS.']
+  FirstRecorded date [not null, note: 'Date first recorded.']
+  EvidenceDocumentID integer [note: 'Supporting document.']
+  indexes { (CustomerID, ConditionCode, Source) [pk] }
+  Note: 'Customer n..n ChronicCondition: the customers own health history (declared on the application or confirmed from an APS).'
+}
+
+Table CustomerFactorObservation [headercolor: #7B1FA2] {
+  CustomerID integer [not null, note: 'Customer.']
+  FactorCode varchar(16) [not null, note: 'Factor.']
+  ObservedWeek date [not null, note: 'Week start.']
+  ObservedValue decimal(10,2) [not null, note: 'Weekly average.']
+  SourceDocumentID integer [not null, note: 'Wearable feed document.']
+  indexes { (CustomerID, FactorCode, ObservedWeek) [pk] }
+  Note: 'Individual-level observation of a changeable risk factor (e.g. weekly average sleep or steps from a consented wellness feed).'
+}
+
+Table ModelVersion [headercolor: #00838F] {
+  ModelID integer [pk, not null, note: 'Surrogate key.']
+  ModelName varchar(40) [not null, note: 'e.g. county_chronic_risk_index.']
+  Version varchar(10) [not null, note: 'Semantic version.']
+  Algorithm varchar(80) [not null, note: 'e.g. weighted z-score index (baseline), LightGBM.']
+  TrainingAssetID integer [not null, note: 'Gold asset used to build the model (lineage).']
+  TrainedAt timestamp [not null, note: 'Build time.']
+  Status varchar(10) [not null, note: 'CANDIDATE, APPROVED, RETIRED.']
+  MetricsJSON json [note: 'Validation metrics, fairness checks.']
+  Note: 'A registered version of a risk model (model registry; supports explainability and audit).'
+}
+
+Table CountyRiskScore [headercolor: #00838F] {
+  CountyFIPS char(5) [not null, note: 'County.']
+  ConditionCode varchar(14) [not null, note: 'Condition.']
+  ModelID integer [not null, note: 'Model version.']
+  AsOfDate date [not null, note: 'Scoring date.']
+  RiskIndex decimal(8,4) [not null, note: 'Standardized index (0 = average of counties in scope).']
+  PercentileRank decimal(5,4) [not null, note: '0-1 rank among counties.']
+  ObservedValue decimal(8,4) [note: 'Observed prevalence (%) the model was compared with (NULL for index-only models).']
+  PredictedValue decimal(8,4) [note: 'Model-predicted prevalence (%) from the countys risk factors (Part III model).']
+  ResidualValue decimal(8,4) [note: 'Observed minus predicted: burden not explained by the risk factors (care-management signal).']
+  indexes { (CountyFIPS, ConditionCode, ModelID, AsOfDate) [pk] }
+  Note: 'Model output: chronic-condition risk index for a county (GeoCounty n..n ChronicCondition n..n ModelVersion).'
+}
+
+Table RateAdjustment [headercolor: #00838F] {
+  RateAdjID integer [pk, not null, note: 'Surrogate key.']
+  SeriesName varchar(20) [not null, note: 'Ratebook plan.']
+  PlanName varchar(30) [not null, note: 'Ratebook plan.']
+  CountyFIPS char(5) [not null, note: 'Rating area.']
+  EffectiveDate date [not null, note: 'Effective from.']
+  Factor decimal(6,4) [not null, note: 'Multiplier on the base rate (e.g. 1.0300).']
+  ModelID integer [not null, note: 'Model that proposed it.']
+  Status varchar(10) [not null, note: 'PROPOSED, APPROVED, REJECTED.']
+  ApprovedBy varchar(40) [note: 'Actuary who approved (human-in-the-loop).']
+  Note: 'Proposed or approved geographic rating factor for a ratebook plan (the point where analytics updates the transactional system).'
+}
+
+Table Quote [headercolor: #00838F] {
+  QuoteID integer [pk, not null, note: 'Surrogate key.']
+  CustomerID integer [note: 'Customer (NULL for an anonymous prospect).']
+  SeriesName varchar(20) [not null, note: 'Plan quoted.']
+  PlanName varchar(30) [not null, note: 'Plan quoted.']
+  CountyFIPS char(5) [not null, note: 'Rating area.']
+  QuotedAt timestamp [not null, note: 'Quote time.']
+  BaseModalPremium decimal(12,2) [not null, note: 'Ratebook base premium.']
+  RateAdjID integer [note: 'Geographic factor applied.']
+  QuotedModalPremium decimal(12,2) [not null, note: 'Base x factor (stored: the quote is a legal offer at that time).']
+  Status varchar(10) [not null, note: 'OFFERED, ACCEPTED, EXPIRED.']
+  Note: 'A premium quote produced for a prospect or customer (Part IV request a quote use case).'
+}
+
+Table ProductSeries [headercolor: #5446A8] {
+  SeriesName varchar(20) [pk, not null, note: 'Series name.']
+  LineOfBusiness varchar(4) [not null, note: 'FSA, LIFE or AH. Rule R1: a series belongs to exactly one line of business.']
+  SeriesDescription varchar(80) [note: 'Description.']
+  Note: 'A product series (e.g. HEALTH, TERM20) and the single line of business it belongs to (blueprint Product-h level, restored by N1).'
+}
+
+Table BenefitProductionUnit [headercolor: #C0631A] {
+  ContractNumber varchar(12) [not null, note: 'Contract.']
+  BenefitSeq integer [not null, note: 'Benefit.']
+  AssociateID integer [not null, note: 'Selling associate.']
+  HierUnitID integer [not null, note: 'District the associate belonged to when the benefit was sold.']
+  indexes { (ContractNumber, BenefitSeq, AssociateID) [pk] }
+  Note: 'Sales district credited for a benefit, fixed when the benefit is sold (split out of ProductionCredit by N3).'
+}
+
+Table BenefitCommission [headercolor: #C0631A] {
+  ContractNumber varchar(12) [not null, note: 'Contract.']
+  BenefitSeq integer [not null, note: 'Benefit.']
+  CompanyCode char(3) [not null, note: 'Writing company.']
+  WritingNumber varchar(10) [not null, note: 'Writing number.']
+  SitCode varchar(2) [not null, note: 'SitCode paid.']
+  CommissionRate decimal(5,2) [not null, note: 'Rate paid at the time of sale (point-in-time snapshot of the schedule).']
+  CommissionSplitPct decimal(5,2) [not null, note: 'Share of the commission for this SitCode.']
+  indexes { (ContractNumber, BenefitSeq, CompanyCode, WritingNumber, SitCode) [pk] }
+  Note: 'Commission rate and split agreed for a writing SitCode when a benefit is sold (split out of Premium_MgmtContract by N4).'
+}
+
+Table CommissionTransfer [headercolor: #A88B00] {
+  AssociateID integer [not null, note: 'Associate whose commissions are transferred.']
+  StartDate date [not null, note: 'Effective date of the transfer.']
+  Reason varchar(10) [not null, note: 'BEQUEST or ASSIGNMENT.']
+  indexes { (AssociateID, StartDate) [pk] }
+  Note: 'A transfer of an associates future commissions on a date: one bequest or assignment covering all heirs (split out of CommissionBeneficiary by N5).'
+}
+
+Table AccountService [headercolor: #A88B00] {
+  AccountID integer [not null, note: 'Account.']
+  CompanyCode char(3) [not null, note: 'Company.']
+  WritingNumber varchar(10) [not null, note: 'Writing number.']
+  SitCode varchar(2) [not null, note: 'SitCode.']
+  LastServiceDate date [note: 'Last service call by this SitCode on the account, whatever roles it holds.']
+  indexes { (AccountID, CompanyCode, WritingNumber, SitCode) [pk] }
+  Note: 'Service relationship between an account and a SitCode, with the last service visit (split out of Account_Associate by N6).'
+}
+
+Table ModelFeature [headercolor: #B26A00] {
+  ModelID integer [not null, note: 'Model version.']
+  MeasureCode varchar(24) [not null, note: 'Lake measure.']
+  FeatureRole varchar(8) [not null, note: 'TARGET, FEATURE, DROPPED, EXCLUDED.']
+  SelectionReason varchar(120) [not null, note: 'Why it was kept, dropped or excluded (collinearity, PCA loading, fairness, leakage).']
+  Importance decimal(8,5) [note: 'Mean permutation importance (drop in R2) across targets; NULL when not used.']
+  indexes { (ModelID, MeasureCode) [pk] }
+  Note: 'Which lake measures a model version uses, how they were selected and how much each matters (feature selection, explainability).'
+}
+
+Table ModelFairnessResult [headercolor: #B26A00] {
+  ModelID integer [not null, note: 'Model version.']
+  GroupAttribute varchar(20) [not null, note: 'INCOME_QUARTILE or RURALITY.']
+  GroupValue varchar(12) [not null, note: 'e.g. Q1 (lowest income), RURAL, URBAN.']
+  ConditionCode varchar(14) [not null, note: 'Condition.']
+  Counties integer [not null, note: 'Counties in the group.']
+  MeanResidual decimal(8,4) [not null, note: 'Mean observed - predicted (bias: positive = model under-predicts).']
+  MAE decimal(8,4) [not null, note: 'Mean absolute error in percentage points.']
+  MeanRateFactor decimal(6,4) [note: 'Average proposed rate factor in the group.']
+  indexes { (ModelID, GroupAttribute, GroupValue, ConditionCode) [pk] }
+  Note: 'Fairness audit of a model version: error and rate impact by county group (governance: fairness, accountability, transparency).'
+}
+
+Ref: Account.CompanyCode > Company.CompanyCode
+Ref: AccountRelation.AccountID > Account.AccountID
+Ref: AccountRelation.RelatedAccountID > Account.AccountID
+Ref: AccountAlias.AccountID > Account.AccountID
+Ref: Account_BillingAccount.AccountID > Account.AccountID
+Ref: Account_BillingAccount.BillingAccountID > BillingAccount.BillingAccountID
+Ref: Acct_AcctAdmin.AccountID > Account.AccountID
+Ref: Acct_AcctAdmin.AdminID > AccountAdmin.AdminID
+Ref: Account_Member.AccountID > Account.AccountID
+Ref: Account_Member.CustomerID > Customer.CustomerID
+Ref: CustomerRelation.CustomerID > Customer.CustomerID
+Ref: CustomerRelation.RelatedCustomerID > Customer.CustomerID
+Ref: CommissionBeneficiary.AssociateID > Associate.AssociateID
+Ref: CommissionBeneficiary.CustomerID > Customer.CustomerID
+Ref: AssocRelation.AssociateID > Associate.AssociateID
+Ref: AssocRelation.RelatedAssociateID > Associate.AssociateID
+Ref: WritingNumber.CompanyCode > Company.CompanyCode
+Ref: WritingNumber.AssociateID > Associate.AssociateID
+Ref: ManagerContract.(CompanyCode, WritingNumber) > WritingNumber.(CompanyCode, WritingNumber)
+Ref: ManagerContract.(ParentCompanyCode, ParentWritingNumber, ParentSitCode) > ManagerContract.(CompanyCode, WritingNumber, SitCode)
+Ref: ManagerContract.HierUnitID > SalesHierarchy.HierUnitID
+Ref: SalesHierarchy.ParentUnitID > SalesHierarchy.HierUnitID
+Ref: SalesHierarchy.CoordinatorID > Associate.AssociateID
+Ref: ProductionCredit.(ContractNumber, BenefitSeq, PremiumCode) > ContractPremium.(ContractNumber, BenefitSeq, PremiumCode)
+Ref: ProductionCredit.AssociateID > Associate.AssociateID
+Ref: Contract.AccountID > Account.AccountID
+Ref: ContractBenefit.ContractNumber > Contract.ContractNumber
+Ref: ContractBenefit.(WritingCompanyCode, WritingNumber, WritingSitCode) > ManagerContract.(CompanyCode, WritingNumber, SitCode)
+Ref: ContractPremium.(ContractNumber, BenefitSeq) > ContractBenefit.(ContractNumber, BenefitSeq)
+Ref: ContractingPartyInRole.ContractNumber > Contract.ContractNumber
+Ref: ContractingPartyInRole.CustomerID > Customer.CustomerID
+Ref: BenefitForBenefitingParty.(ContractNumber, BenefitSeq) > ContractBenefit.(ContractNumber, BenefitSeq)
+Ref: BenefitForBenefitingParty.CustomerID > Customer.CustomerID
+Ref: Premium_MgmtContract.(ContractNumber, BenefitSeq, PremiumCode) > ContractPremium.(ContractNumber, BenefitSeq, PremiumCode)
+Ref: Premium_MgmtContract.(CompanyCode, WritingNumber, SitCode) > ManagerContract.(CompanyCode, WritingNumber, SitCode)
+Ref: License.AssociateID > Associate.AssociateID
+Ref: WritingNumber.(AssociateID, LicenseState) > License.(AssociateID, LicenseState)
+Ref: ZipCounty.Zip > GeoZip.Zip
+Ref: ZipCounty.CountyFIPS > GeoCounty.CountyFIPS
+Ref: Customer.ResidenceZip > GeoZip.Zip
+Ref: ConditionRiskFactor.ConditionCode > ChronicCondition.ConditionCode
+Ref: ConditionRiskFactor.FactorCode > RiskFactor.FactorCode
+Ref: Measure.ConditionCode > ChronicCondition.ConditionCode
+Ref: Measure.FactorCode > RiskFactor.FactorCode
+Ref: CountyMeasure.CountyFIPS > GeoCounty.CountyFIPS
+Ref: CountyMeasure.MeasureCode > Measure.MeasureCode
+Ref: DataAsset.SourceCode > DataSource.SourceCode
+Ref: AssetLineage.InputAssetID > DataAsset.AssetID
+Ref: AssetLineage.OutputAssetID > DataAsset.AssetID
+Ref: DataQualityResult.AssetID > DataAsset.AssetID
+Ref: Measure.SourceCode > DataSource.SourceCode
+Ref: CountyMeasure.AssetID > DataAsset.AssetID
+Ref: Document.AssetID > DataAsset.AssetID
+Ref: CustomerDocument.CustomerID > Customer.CustomerID
+Ref: CustomerDocument.DocumentID > Document.DocumentID
+Ref: DocumentCondition.DocumentID > Document.DocumentID
+Ref: DocumentCondition.ConditionCode > ChronicCondition.ConditionCode
+Ref: CustomerConsent.CustomerID > Customer.CustomerID
+Ref: CustomerCondition.CustomerID > Customer.CustomerID
+Ref: CustomerCondition.ConditionCode > ChronicCondition.ConditionCode
+Ref: CustomerCondition.EvidenceDocumentID > Document.DocumentID
+Ref: CustomerFactorObservation.CustomerID > Customer.CustomerID
+Ref: CustomerFactorObservation.FactorCode > RiskFactor.FactorCode
+Ref: CustomerFactorObservation.SourceDocumentID > Document.DocumentID
+Ref: ModelVersion.TrainingAssetID > DataAsset.AssetID
+Ref: CountyRiskScore.CountyFIPS > GeoCounty.CountyFIPS
+Ref: CountyRiskScore.ConditionCode > ChronicCondition.ConditionCode
+Ref: CountyRiskScore.ModelID > ModelVersion.ModelID
+Ref: RateAdjustment.CountyFIPS > GeoCounty.CountyFIPS
+Ref: RateAdjustment.ModelID > ModelVersion.ModelID
+Ref: Quote.CustomerID > Customer.CustomerID
+Ref: Quote.CountyFIPS > GeoCounty.CountyFIPS
+Ref: Quote.RateAdjID > RateAdjustment.RateAdjID
+Ref: ProductPlan.SeriesName > ProductSeries.SeriesName
+Ref: Contract.(SeriesName, PlanName) > ProductPlan.(SeriesName, PlanName)
+Ref: ContractBenefit.(SeriesName, PlanName) > ProductPlan.(SeriesName, PlanName)
+Ref: RateAdjustment.(SeriesName, PlanName) > ProductPlan.(SeriesName, PlanName)
+Ref: Quote.(SeriesName, PlanName) > ProductPlan.(SeriesName, PlanName)
+Ref: BenefitProductionUnit.(ContractNumber, BenefitSeq) > ContractBenefit.(ContractNumber, BenefitSeq)
+Ref: BenefitProductionUnit.AssociateID > Associate.AssociateID
+Ref: BenefitProductionUnit.HierUnitID > SalesHierarchy.HierUnitID
+Ref: ProductionCredit.(ContractNumber, BenefitSeq, AssociateID) > BenefitProductionUnit.(ContractNumber, BenefitSeq, AssociateID)
+Ref: BenefitCommission.(ContractNumber, BenefitSeq) > ContractBenefit.(ContractNumber, BenefitSeq)
+Ref: BenefitCommission.(CompanyCode, WritingNumber, SitCode) > ManagerContract.(CompanyCode, WritingNumber, SitCode)
+Ref: Premium_MgmtContract.(ContractNumber, BenefitSeq, CompanyCode, WritingNumber, SitCode) > BenefitCommission.(ContractNumber, BenefitSeq, CompanyCode, WritingNumber, SitCode)
+Ref: CommissionTransfer.AssociateID > Associate.AssociateID
+Ref: CommissionBeneficiary.(AssociateID, StartDate) > CommissionTransfer.(AssociateID, StartDate)
+Ref: AccountService.AccountID > Account.AccountID
+Ref: AccountService.(CompanyCode, WritingNumber, SitCode) > ManagerContract.(CompanyCode, WritingNumber, SitCode)
+Ref: Account_Associate.(AccountID, CompanyCode, WritingNumber, SitCode) > AccountService.(AccountID, CompanyCode, WritingNumber, SitCode)
+Ref: ModelFeature.ModelID > ModelVersion.ModelID
+Ref: ModelFeature.MeasureCode > Measure.MeasureCode
+Ref: ModelFairnessResult.ModelID > ModelVersion.ModelID
+Ref: ModelFairnessResult.ConditionCode > ChronicCondition.ConditionCode
+
+TableGroup ACC {
+  Company
+  Account
+  AccountRelation
+  AccountAlias
+  BillingAccount
+  Account_BillingAccount
+  AccountAdmin
+  Acct_AcctAdmin
+  Account_Member
+}
+
+TableGroup CUS {
+  Customer
+  CustomerRelation
+  CommissionBeneficiary
+}
+
+TableGroup ASC {
+  Associate
+  AssocRelation
+  WritingNumber
+  ManagerContract
+  SalesHierarchy
+  Account_Associate
+  ProductionCredit
+  License
+  CommissionTransfer
+  AccountService
+}
+
+TableGroup RTB {
+  ProductPlan
+  ProductSeries
+}
+
+TableGroup CON {
+  Contract
+  ContractBenefit
+  ContractPremium
+  ContractingPartyInRole
+  BenefitForBenefitingParty
+  Premium_MgmtContract
+  BenefitProductionUnit
+  BenefitCommission
+}
+
+TableGroup GEO {
+  GeoCounty
+  GeoZip
+  ZipCounty
+}
+
+TableGroup HLT {
+  ChronicCondition
+  RiskFactor
+  ConditionRiskFactor
+  Measure
+  CountyMeasure
+}
+
+TableGroup LAK {
+  DataSource
+  DataAsset
+  AssetLineage
+  DataQualityResult
+}
+
+TableGroup DOC {
+  Document
+  CustomerDocument
+  DocumentCondition
+  CustomerConsent
+  CustomerCondition
+  CustomerFactorObservation
+}
+
+TableGroup ANL {
+  ModelVersion
+  CountyRiskScore
+  RateAdjustment
+  Quote
+}
+
+TableGroup MLA {
+  ModelFeature
+  ModelFairnessResult
+}

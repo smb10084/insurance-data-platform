@@ -1,0 +1,7 @@
+SYNTHETIC SAMPLE - NOT REAL PATIENT DATA
+Attending Physician Statement
+Patient: Keith Miller (insured, policy K-1001)
+History: 34-year-old male. Non-smoker. BMI 31.4, consistent with obesity. Reports short sleep (5-6 h) due to shift work.
+Labs: fasting glucose 108 mg/dL (prediabetic range); LDL 162 mg/dL, hyperlipidemia noted, diet counselling given.
+Patient denies chest pain. No history of cancer. No COPD.
+Plan: lifestyle modification, recheck lipids in 6 months.

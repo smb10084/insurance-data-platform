@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00573, age 58. Reason for visit: insurance medical examination.
+Sister has obesity. History of coronary artery disease, stable on aspirin. Lungs clear to auscultation. Diabetic peripheral neuropathy noted on exam. Reports occasional low back pain. Not on statin therapy.
+Plan: follow up in 12 months.

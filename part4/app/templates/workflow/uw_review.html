@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load humanize %}{% block title %}Underwrite #{{ app.id }}{% endblock %}
+{% block content %}
+<h1>Application #{{ app.id }}: {{ app.customer }}</h1>
+<p class="sub">Customer {{ app.customer.customer_id }} &middot; age {{ r.issue_age }} &middot; {{ app.quote.county }} ({{ app.residence_zip }}) &middot; hospital ${{ r.hosp_benefit|intcomma }}{% if r.ci_amount %} + critical illness ${{ r.ci_amount|intcomma }}{% endif %} &middot; ${{ r.total_modal_premium }}/month &middot; agent {{ app.servicing_agent }} ({{ app.writing_company_code }} {{ app.writing_number }})</p>
+<div class="grid g21"><div>
+<div class="card" style="margin-bottom:16px"><h2>Why it was referred</h2>{% for x in app.uw_reasons %}<div class="flag{% if 'non-disclosure' in x %} bad{% endif %}">{{ x }}</div>{% endfor %}</div>
+<div class="card" style="margin-bottom:16px"><h2>Declaration vs evidence</h2>
+<div class="grid g2"><div><h3>Applicant declared</h3>{% if declared %}<ul>{% for d in declared %}<li>{{ d }}</li>{% endfor %}</ul>{% else %}<p>None of the listed conditions{% if app.declared_none %} (ticked "none apply"){% endif %}.</p>{% endif %}
+<p class="small muted">Tobacco: {{ app.tobacco|yesno:"yes,no" }} &middot; consent: {{ app.consent_health|yesno:"granted,not granted" }}</p></div>
+<div><h3>Records on file (last 5 years)</h3>{% for f in app.disclosure_findings %}<div class="flag bad"><b>{{ f.name }}</b> not declared<br><span class="small">{% for e in f.evidence %}{{ e }}<br>{% endfor %}</span></div>{% empty %}<p>No conflicting evidence.</p>{% endfor %}</div></div>
+<h3>Condition records</h3><table><tr><th>Condition</th><th>Source</th><th>Recorded</th><th>Evidence</th></tr>{% for c in records %}<tr><td>{{ c.condition.condition_name }}</td><td><span class="badge {% if c.source == 'DECLARED' %}b-brand{% else %}b-warn{% endif %}">{{ c.source }}</span></td><td>{{ c.first_recorded }}</td><td>{% if c.evidence_document_id %}document {{ c.evidence_document_id }}{% endif %}</td></tr>{% empty %}<tr><td colspan="4" class="muted">None.</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Documents and NLP findings</h2>{% for d in docs %}<h3>Document {{ d.document_id }} &middot; {{ d.doc_type }} &middot; {{ d.document_date }}</h3>
+<p>{% for c in d.conditions.all %}<span class="badge {% if c.negated %}b-ok{% else %}b-bad{% endif %}">{{ c.condition.condition_name }}: {{ c.negated|yesno:"negated,present" }} ({{ c.confidence }})</span> {% endfor %}</p>
+<pre class="doc">{{ d.text }}</pre>{% empty %}<p class="muted">No documents on file.</p>{% endfor %}</div>
+</div>
+<div><div class="card" style="margin-bottom:16px"><h2>Decision</h2><form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{{ form.decision }}<h3>{{ form.exclusions.label }}</h3>{{ form.exclusions }}<p style="margin-top:10px">{{ form.note.label_tag }}{{ form.note }}{{ form.note.errors }}</p>
+<button class="btn">Record decision</button></form></div>
+<div class="card"><h2>Process history</h2>{% include "workflow/_timeline.html" %}</div></div></div>
+{% endblock %}

@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01178, age 27. Reason for visit: insurance medical examination.
+Completed chemotherapy for lymphoma in 2016. COPD ruled out by spirometry. Diabetes managed with glipizide. Lungs clear to auscultation. Family history of type 2 diabetes. Mild seasonal allergies.
+Plan: follow up in 12 months.

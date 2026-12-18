@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load humanize %}{% block title %}Policy {{ c.contract_number }}{% endblock %}
+{% block content %}
+<h1>Policy {{ c.contract_number }} <span class="badge b-ok">{{ c.activity_status }}</span></h1>
+<p class="sub">Line {{ c.line_of_business }} &middot; series {{ c.series_name }} &middot; issued {{ c.issue_date|date:"M j, Y" }} &middot; billing {{ c.billing_method }} {{ c.billing_mode }}{% if c.account %} &middot; worksite account {{ c.account }}{% endif %}</p>
+<div class="grid g2"><div class="card"><h2>Benefits (ContractBenefit / ContractPremium)</h2><table><tr><th>Seq</th><th>Plan</th><th>Writing number</th><th>Added</th><th class="n">Monthly</th></tr>
+{% for b, p in benefits %}<tr><td>{{ b.benefit_seq }}</td><td>{{ b.plan_name }}</td><td>{{ b.writing_company_code }} {{ b.writing_number }}-{{ b.writing_sit_code }}</td><td>{{ b.added_date }}</td><td class="n">${{ p.modal_premium }}</td></tr>{% endfor %}
+<tr><td colspan="4"><b>Total</b></td><td class="n"><b>${{ total }}</b></td></tr></table>
+<h3>Parties (ContractingPartyInRole)</h3><table>{% for p in c.parties.all %}<tr><td>{{ p.role }}</td><td>{{ p.customer }}</td><td>from {{ p.start_date }}</td></tr>{% endfor %}</table>
+<p class="small muted" style="margin-top:8px">Payment token on file: {{ c.payment_token|slice:":12" }}&hellip; (no card or account number is stored).</p>
+{% if app and app.exclusions %}<p class="small">Exclusions: {{ app.binder.terms.exclusions|join:", " }}</p>{% endif %}</div>
+<div class="card"><h2>Process history</h2>{% include "workflow/_timeline.html" %}</div></div>
+{% endblock %}

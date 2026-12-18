@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00439, age 27. Reason for visit: insurance medical examination.
+Brother has asthma. Asthma, uses albuterol inhaler as needed. Prostate cancer under active surveillance. Mild seasonal allergies. Exercises three times weekly. Stent not indicated at this time.
+Plan: follow up in 12 months.

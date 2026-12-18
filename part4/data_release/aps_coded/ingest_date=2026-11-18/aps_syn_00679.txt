@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00679, age 35. Reason for visit: insurance medical examination.
+Underwent CABG in 2014. Takes a daily multivitamin. Cholesterol within normal limits. No personal history of cancer.
+Plan: follow up in 12 months.

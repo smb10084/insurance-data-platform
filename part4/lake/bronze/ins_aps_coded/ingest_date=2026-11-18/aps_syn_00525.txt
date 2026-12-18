@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00525, age 64. Reason for visit: insurance medical examination.
+Reports occasional low back pain. Insulin dependent since 2022. Brother has asthma. Mild seasonal allergies. Mixed dyslipidemia managed with diet and statin. COPD on tiotropium inhaler.
+Plan: follow up in 12 months.

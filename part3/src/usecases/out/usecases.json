@@ -1,0 +1,74 @@
+[
+ {
+  "id": "UC1",
+  "name": "Request a quote",
+  "actors": "Customer or prospect (primary); Insurance agent",
+  "trigger": "Customer opens the app or the agent starts a quote",
+  "flow": "Enter ZIP, date of birth and plan; system resolves the rating county, reads the factor in force, computes the premium and explains its drivers; quote saved as OFFERED for 30 days.",
+  "data": "ZipCounty, v_customer_county, mv_current_rate, mv_county_features, ProductPlan, Quote",
+  "rules": "Factor bounded 0.90-1.10 and APPROVED; quote stores the price offered (legal offer)."
+ },
+ {
+  "id": "UC2",
+  "name": "Explain and compare plans",
+  "actors": "Customer; Insurance agent",
+  "trigger": "Extends UC1 when the customer asks why the price differs",
+  "flow": "Show the base premium, the geographic factor and the county risk drivers behind it; compare plans of the same series.",
+  "data": "mv_county_features, CountyRiskScore, ModelFeature",
+  "rules": "Only area-level data is shown; no other person's data (fairness, privacy)."
+ },
+ {
+  "id": "UC3",
+  "name": "Apply for a policy",
+  "actors": "Customer (primary); Insurance agent",
+  "trigger": "Customer accepts an OFFERED quote",
+  "flow": "Capture owner, insured, payer and beneficiaries; choose billing mode and method; record consents; quote becomes ACCEPTED.",
+  "data": "Customer, ContractingPartyInRole, BenefitForBenefitingParty, CustomerConsent, Quote",
+  "rules": "Exactly one OWNER; health data only with HEALTH_HISTORY consent."
+ },
+ {
+  "id": "UC4",
+  "name": "Provide health evidence",
+  "actors": "Customer; Attending physician (external)",
+  "trigger": "Included by UC5 when the plan or amount requires evidence",
+  "flow": "Upload or request a physician statement; NLP tags the conditions (with negation); the document stays in the lake, the database stores the URI.",
+  "data": "Document, CustomerDocument, DocumentCondition, CustomerCondition",
+  "rules": "PHI classification; consent trigger; document hash recorded."
+ },
+ {
+  "id": "UC5",
+  "name": "Underwrite the application",
+  "actors": "Underwriter (primary); Risk model (supporting)",
+  "trigger": "Application submitted",
+  "flow": "Apply underwriting rules, read the NLP tags and county risk, decide approve, rate-up or decline; the model informs, the underwriter decides.",
+  "data": "Document, DocumentCondition, CountyRiskScore, CustomerCondition",
+  "rules": "Human decision is recorded; protected attributes are never model inputs."
+ },
+ {
+  "id": "UC6",
+  "name": "Issue the policy",
+  "actors": "Policy administration (system); Insurance agent",
+  "trigger": "Application approved",
+  "flow": "Create the contract, base benefit, premiums, commission terms and production credit; credit the selling district.",
+  "data": "Contract, ContractBenefit, ContractPremium, BenefitCommission, BenefitProductionUnit, ProductionCredit, Premium_MgmtContract",
+  "rules": "Contract line = series line (N1); base benefit plan = contract plan (O6)."
+ },
+ {
+  "id": "UC7",
+  "name": "Pay the first premium",
+  "actors": "Customer; Payment gateway (external)",
+  "trigger": "Included by UC6",
+  "flow": "Tokenize the card or bank account with the gateway; store only the token; schedule billing in the contract's mode.",
+  "data": "Contract (PaymentToken, BillingMode, BillingMethod)",
+  "rules": "PCI-DSS: no card numbers in the database."
+ },
+ {
+  "id": "UC8",
+  "name": "Approve geographic rate factors",
+  "actors": "Actuary (primary); Risk model (supporting)",
+  "trigger": "Monthly, after the model scores the counties",
+  "flow": "Review model v2 proposals and the fairness audit; approve or reject each factor; approved factors refresh mv_current_rate and price new quotes.",
+  "data": "RateAdjustment, ModelVersion, ModelFairnessResult, mv_current_rate",
+  "rules": "APPROVED needs a named approver; factors bounded; model must be APPROVED before its factors are used."
+ }
+]

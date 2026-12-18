@@ -1,0 +1,817 @@
+{
+ "migrated": {
+  "ProductSeries (new, derived)": 3,
+  "CommissionTransfer (new, derived)": 2,
+  "AccountService (new, derived)": 6,
+  "BenefitProductionUnit (new, derived)": 9,
+  "BenefitCommission (new, derived)": 9,
+  "Company": 2,
+  "Account": 14,
+  "AccountRelation": 4,
+  "AccountAlias": 4,
+  "BillingAccount": 4,
+  "Account_BillingAccount": 12,
+  "AccountAdmin": 3,
+  "Acct_AcctAdmin": 5,
+  "Account_Member": 7,
+  "Customer": 13,
+  "CustomerRelation": 8,
+  "CommissionBeneficiary": 3,
+  "Associate": 14,
+  "AssocRelation": 2,
+  "WritingNumber": 15,
+  "ManagerContract": 15,
+  "SalesHierarchy": 9,
+  "Account_Associate": 6,
+  "ProductionCredit": 11,
+  "ProductPlan": 6,
+  "Contract": 6,
+  "ContractBenefit": 9,
+  "ContractPremium": 11,
+  "ContractingPartyInRole": 17,
+  "BenefitForBenefitingParty": 15,
+  "Premium_MgmtContract": 11,
+  "License": 15,
+  "GeoCounty": 376,
+  "GeoZip": 9,
+  "ZipCounty": 9,
+  "ChronicCondition": 6,
+  "RiskFactor": 16,
+  "ConditionRiskFactor": 24,
+  "Measure": 24,
+  "CountyMeasure": 9004,
+  "DataSource": 6,
+  "DataAsset": 14,
+  "AssetLineage": 9,
+  "DataQualityResult": 11,
+  "Document": 36,
+  "CustomerDocument": 6,
+  "DocumentCondition": 45,
+  "CustomerConsent": 6,
+  "CustomerCondition": 6,
+  "CustomerFactorObservation": 12,
+  "ModelVersion": 1,
+  "CountyRiskScore": 2256,
+  "RateAdjustment": 376,
+  "Quote": 6
+ },
+ "fk_violations": 0,
+ "lossless": [
+  {
+   "relation": "ProductPlan",
+   "rows_part2": 6,
+   "rows_rebuilt": 6,
+   "identical": true
+  },
+  {
+   "relation": "Contract",
+   "rows_part2": 6,
+   "rows_rebuilt": 6,
+   "identical": true
+  },
+  {
+   "relation": "ContractBenefit",
+   "rows_part2": 9,
+   "rows_rebuilt": 9,
+   "identical": true
+  },
+  {
+   "relation": "ContractPremium",
+   "rows_part2": 11,
+   "rows_rebuilt": 11,
+   "identical": true
+  },
+  {
+   "relation": "ProductionCredit",
+   "rows_part2": 11,
+   "rows_rebuilt": 11,
+   "identical": true
+  },
+  {
+   "relation": "Premium_MgmtContract",
+   "rows_part2": 11,
+   "rows_rebuilt": 11,
+   "identical": true
+  },
+  {
+   "relation": "CommissionBeneficiary",
+   "rows_part2": 3,
+   "rows_rebuilt": 3,
+   "identical": true
+  },
+  {
+   "relation": "Account_Associate",
+   "rows_part2": 6,
+   "rows_rebuilt": 6,
+   "identical": true
+  }
+ ],
+ "regression": [
+  {
+   "id": "A1",
+   "rel": "Account (n..n) BillingAccount",
+   "rows": 6,
+   "identical": true
+  },
+  {
+   "id": "A2",
+   "rel": "Account (n..n) BillingAccount",
+   "rows": 1,
+   "identical": true
+  },
+  {
+   "id": "A3",
+   "rel": "Account (n..n) Account",
+   "rows": 4,
+   "identical": true
+  },
+  {
+   "id": "A4",
+   "rel": "Account (n..n) AccountAdmin",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "A5",
+   "rel": "Account (1..n) AccountMember",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "A6",
+   "rel": "AccountAlias",
+   "rows": 4,
+   "identical": true
+  },
+  {
+   "id": "A7",
+   "rel": "Account (CompanyCode in the logical key)",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "S1",
+   "rel": "Account (n..n) ManagerContract",
+   "rows": 6,
+   "identical": true
+  },
+  {
+   "id": "S2",
+   "rel": "Associate (1..n) ManagerContract",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "S3",
+   "rel": "Commissions vs. Production Credit",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "S4",
+   "rel": "Associate (n..n) Associate",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "K1",
+   "rel": "Contract (1..n, 1..n) ContractPremium",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "U1",
+   "rel": "Customer (n..n) Customer",
+   "rows": 4,
+   "identical": true
+  },
+  {
+   "id": "U2",
+   "rel": "Customer (n..n) Contract",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "U3",
+   "rel": "Customer (n..n) ContractBenefit",
+   "rows": 3,
+   "identical": true
+  },
+  {
+   "id": "U4",
+   "rel": "Customer (n..n) Account",
+   "rows": 2,
+   "identical": true
+  },
+  {
+   "id": "U5",
+   "rel": "Customer (n..n) Associate",
+   "rows": 3,
+   "identical": true
+  }
+ ],
+ "hybrid_regression": [
+  {
+   "id": "H1",
+   "rows": 6,
+   "identical": true
+  },
+  {
+   "id": "H2",
+   "rows": 9,
+   "identical": true
+  },
+  {
+   "id": "H3",
+   "rows": 6,
+   "identical": true
+  },
+  {
+   "id": "H4",
+   "rows": 6,
+   "identical": true
+  },
+  {
+   "id": "H5",
+   "rows": 6,
+   "identical": true
+  },
+  {
+   "id": "H6",
+   "rows": 12,
+   "identical": true
+  },
+  {
+   "id": "H7",
+   "rows": 5,
+   "identical": true
+  },
+  {
+   "id": "H8",
+   "rows": 8,
+   "identical": true
+  }
+ ],
+ "neg": [
+  {
+   "id": "T1",
+   "rule": "N1: a contract's line of business must match its product series",
+   "ok": true,
+   "outcome": "Rejected - Contract line of business must equal the line of its product series (N1)"
+  },
+  {
+   "id": "T2",
+   "rule": "N1: a plan must belong to a known series",
+   "ok": true,
+   "outcome": "Rejected - FOREIGN KEY constraint failed"
+  },
+  {
+   "id": "T3",
+   "rule": "N2: billing mode is one of the allowed contract modes",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: BillingMode IN ('MONTHLY','SEMIMONTH','WEEKLY')"
+  },
+  {
+   "id": "T4",
+   "rule": "N3: production credit needs the benefit's production unit",
+   "ok": true,
+   "outcome": "Rejected - FOREIGN KEY constraint failed"
+  },
+  {
+   "id": "T5",
+   "rule": "N4: commission rate is a percentage",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: CommissionRate >= 0 AND CommissionRate <= 100"
+  },
+  {
+   "id": "T6",
+   "rule": "N5: an heir's share needs a recorded transfer",
+   "ok": true,
+   "outcome": "Rejected - FOREIGN KEY constraint failed"
+  },
+  {
+   "id": "T7",
+   "rule": "N6: a role on an account needs the SitCode's service relationship",
+   "ok": true,
+   "outcome": "Rejected - FOREIGN KEY constraint failed"
+  },
+  {
+   "id": "T8",
+   "rule": "N7: two routings for one account, line and class cannot overlap",
+   "ok": true,
+   "outcome": "Rejected - Billing routing period overlaps an existing routing for this account, line and class (N7)"
+  },
+  {
+   "id": "T9",
+   "rule": "N7: the second candidate key (same account, line, class and start date)",
+   "ok": true,
+   "outcome": "Rejected - Billing routing period overlaps an existing routing for this account, line and class (N7)"
+  },
+  {
+   "id": "T10",
+   "rule": "N8: SSNType is SSN or TIN",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: SSNType IS NULL OR SSNType IN ('SSN','TIN')"
+  },
+  {
+   "id": "T11",
+   "rule": "N10: a unit sits one level below its parent (no skipped level)",
+   "ok": true,
+   "outcome": "Rejected - A sales unit must sit exactly one level below its parent (N10)"
+  },
+  {
+   "id": "T12",
+   "rule": "Part II: wellness data needs an active consent",
+   "ok": true,
+   "outcome": "Rejected - No active WELLNESS_DATA consent for this customer"
+  },
+  {
+   "id": "T13",
+   "rule": "Part II: health history needs HEALTH_HISTORY consent",
+   "ok": true,
+   "outcome": "Rejected - No active HEALTH_HISTORY consent for this customer"
+  },
+  {
+   "id": "T14",
+   "rule": "Part II: an APPROVED rate factor needs a named approver",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: Status <> 'APPROVED' OR ApprovedBy IS NOT NULL"
+  },
+  {
+   "id": "T15",
+   "rule": "Part II: rate factors are bounded 0.80-1.25",
+   "ok": true,
+   "outcome": "Rejected - CHECK constraint failed: Factor BETWEEN 0.80 AND 1.25"
+  },
+  {
+   "id": "T16",
+   "rule": "Part II: county measures reference a known county",
+   "ok": true,
+   "outcome": "Rejected - FOREIGN KEY constraint failed"
+  }
+ ],
+ "ml_loaded": true,
+ "decision": [
+  {
+   "id": "D1",
+   "title": "Model v1.0 (Part II index) vs v2.0 (Part III machine learning): proposed rate factor for the case-study counties",
+   "sql": "SELECT g.CountyName||', '||g.StateCode AS county, r1.Factor AS factor_v1, r2.Factor AS factor_v2, ROUND(r2.Factor - r1.Factor, 4) AS change\nFROM GeoCounty g JOIN RateAdjustment r1 ON r1.CountyFIPS = g.CountyFIPS AND r1.ModelID = 1 JOIN RateAdjustment r2 ON r2.CountyFIPS = g.CountyFIPS AND r2.ModelID = 2\nWHERE g.CountyFIPS IN ('13215','01073','12095','34017','34023','36093','36119') ORDER BY factor_v2 DESC",
+   "cols": [
+    "county",
+    "factor_v1",
+    "factor_v2",
+    "change"
+   ],
+   "rows": [
+    [
+     "Jefferson, AL",
+     0.9863,
+     0.9716,
+     -0.0147
+    ],
+    [
+     "Muscogee, GA",
+     0.9801,
+     0.968,
+     -0.0121
+    ],
+    [
+     "Schenectady, NY",
+     0.961,
+     0.9572,
+     -0.0038
+    ],
+    [
+     "Westchester, NY",
+     0.9497,
+     0.9475,
+     -0.0022
+    ],
+    [
+     "Middlesex, NJ",
+     0.9425,
+     0.9422,
+     -0.0003
+    ],
+    [
+     "Orange, FL",
+     0.9459,
+     0.9365,
+     -0.0094
+    ],
+    [
+     "Hudson, NJ",
+     0.9303,
+     0.9193,
+     -0.011
+    ]
+   ]
+  },
+  {
+   "id": "D2",
+   "title": "Care-management targets: counties whose diabetes prevalence is far above what their risk factors predict",
+   "sql": "SELECT g.CountyName||', '||g.StateCode AS county, s.ObservedValue AS observed_pct, s.PredictedValue AS predicted_pct, s.ResidualValue AS excess_pts\nFROM CountyRiskScore s JOIN GeoCounty g USING (CountyFIPS) WHERE s.ModelID = 2 AND s.ConditionCode = 'DIABETES' ORDER BY s.ResidualValue DESC LIMIT 8",
+   "cols": [
+    "county",
+    "observed_pct",
+    "predicted_pct",
+    "excess_pts"
+   ],
+   "rows": [
+    [
+     "Greene, AL",
+     27.1,
+     24.6523,
+     2.4477
+    ],
+    [
+     "New York, NY",
+     8.9,
+     6.5234,
+     2.3766
+    ],
+    [
+     "Monroe, FL",
+     13.2,
+     11.2602,
+     1.9398
+    ],
+    [
+     "Miami-Dade, FL",
+     15.4,
+     13.5071,
+     1.8929
+    ],
+    [
+     "Randolph, GA",
+     24.9,
+     23.0336,
+     1.8664
+    ],
+    [
+     "Bullock, AL",
+     24.6,
+     22.8222,
+     1.7778
+    ],
+    [
+     "Quitman, GA",
+     23.6,
+     21.8787,
+     1.7213
+    ],
+    [
+     "Hillsborough, FL",
+     12.5,
+     10.8012,
+     1.6988
+    ]
+   ]
+  },
+  {
+   "id": "D3",
+   "title": "Which lake measures drive the model (feature selection recorded in the database)",
+   "sql": "SELECT f.MeasureCode, m.MeasureName, f.FeatureRole, f.Importance, f.SelectionReason FROM ModelFeature f JOIN Measure m USING (MeasureCode)\nWHERE f.ModelID = 2 ORDER BY CASE f.FeatureRole WHEN 'TARGET' THEN 0 WHEN 'FEATURE' THEN 1 WHEN 'DROPPED' THEN 2 ELSE 3 END, f.Importance DESC",
+   "cols": [
+    "MeasureCode",
+    "MeasureName",
+    "FeatureRole",
+    "Importance",
+    "SelectionReason"
+   ],
+   "rows": [
+    [
+     "PLACES_CANCER",
+     "Cancer (non-skin) prevalence",
+     "TARGET",
+     null,
+     "Predicted outcome for CANCER."
+    ],
+    [
+     "PLACES_CHD",
+     "Coronary heart disease prevalence",
+     "TARGET",
+     null,
+     "Predicted outcome for CARDIOVASCULAR."
+    ],
+    [
+     "PLACES_COPD",
+     "COPD prevalence",
+     "TARGET",
+     null,
+     "Predicted outcome for CHRONIC_RESP."
+    ],
+    [
+     "PLACES_DIABETES",
+     "Diagnosed diabetes prevalence",
+     "TARGET",
+     null,
+     "Predicted outcome for DIABETES."
+    ],
+    [
+     "PLACES_HIGHCHOL",
+     "High cholesterol prevalence",
+     "TARGET",
+     null,
+     "Predicted outcome for HYPERLIPIDEMIA."
+    ],
+    [
+     "PLACES_OBESITY",
+     "Obesity prevalence",
+     "TARGET",
+     null,
+     "Predicted outcome for OBESITY."
+    ],
+    [
+     "CHR_AGE65",
+     "Population aged 65 and older",
+     "FEATURE",
+     0.6941,
+     "Social / environmental factor (spec diagram); kept, VIF 2.6."
+    ],
+    [
+     "PLACES_SMOKING",
+     "Current smoking",
+     "FEATURE",
+     0.45185,
+     "Changeable risk factor (spec diagram); kept, VIF 12.8; overlap handled by ridge shrinkage."
+    ],
+    [
+     "PLACES_BINGE",
+     "Binge drinking",
+     "FEATURE",
+     0.13509,
+     "Changeable risk factor (spec diagram); kept, VIF 4.7."
+    ],
+    [
+     "CHR_INCOME",
+     "Median household income",
+     "FEATURE",
+     0.09395,
+     "Social / environmental factor (spec diagram); kept, VIF 7.0."
+    ],
+    [
+     "PLACES_LPA",
+     "No leisure-time physical activity",
+     "FEATURE",
+     0.08426,
+     "Changeable risk factor (spec diagram); kept, VIF 14.7; overlap handled by ridge shrinkage."
+    ],
+    [
+     "PLACES_DEPRESSION",
+     "Depression",
+     "FEATURE",
+     0.03897,
+     "Changeable risk factor (spec diagram); kept, VIF 3.5."
+    ],
+    [
+     "CHR_FOOD_INSECURE",
+     "Food insecurity",
+     "FEATURE",
+     0.03814,
+     "Social / environmental factor (spec diagram); kept, VIF 6.6."
+    ],
+    [
+     "CHR_CHILD_POVERTY",
+     "Children in poverty",
+     "FEATURE",
+     0.03813,
+     "Social / environmental factor (spec diagram); kept, VIF 7.2."
+    ],
+    [
+     "PLACES_SLEEP",
+     "Short sleep (<7 h)",
+     "FEATURE",
+     0.01122,
+     "Changeable risk factor (spec diagram); kept, VIF 2.9."
+    ],
+    [
+     "CHR_FOOD_ENV",
+     "Food environment index (0-10)",
+     "FEATURE",
+     0.01076,
+     "Social / environmental factor (spec diagram); kept, VIF 2.7."
+    ],
+    [
+     "CHR_RURAL",
+     "Population living in rural areas",
+     "FEATURE",
+     0.00496,
+     "Social / environmental factor (spec diagram); kept, VIF 3.7."
+    ],
+    [
+     "CHR_UNINSURED",
+     "Uninsured population",
+     "FEATURE",
+     0.00428,
+     "Social / environmental factor (spec diagram); kept, VIF 2.5."
+    ],
+    [
+     "CHR_PM25",
+     "Air pollution - fine particulate matter",
+     "FEATURE",
+     0.0036,
+     "Social / environmental factor (spec diagram); kept, VIF 1.9."
+    ],
+    [
+     "CHR_EXERCISE_ACCESS",
+     "Access to exercise opportunities",
+     "FEATURE",
+     0.00308,
+     "Social / environmental factor (spec diagram); kept, VIF 2.7."
+    ],
+    [
+     "PLACES_BPHIGH",
+     "High blood pressure prevalence",
+     "DROPPED",
+     null,
+     "Dropped: highest VIF of all candidates and a clinical condition on the causal path (lifestyle -> high blood pressure -> "
+    ],
+    [
+     "CHR_LIFE_EXP",
+     "Life expectancy",
+     "EXCLUDED",
+     null,
+     "Outcome, not a cause: life expectancy is itself driven by the conditions being predicted (target leakage)."
+    ],
+    [
+     "PLACES_ASTHMA",
+     "Current asthma prevalence",
+     "EXCLUDED",
+     null,
+     "Another chronic outcome (respiratory); using it would predict one outcome from another."
+    ],
+    [
+     "PLACES_STROKE",
+     "Stroke prevalence",
+     "EXCLUDED",
+     null,
+     "Another chronic outcome (cardiovascular); using it would predict one outcome from another."
+    ]
+   ]
+  },
+  {
+   "id": "D5",
+   "title": "Lineage of a v2.0 rate factor: proposal -> predictions -> model -> features -> public sources (DIKW traceability)",
+   "sql": "WITH RECURSIVE up(AssetID, depth) AS (\n  SELECT AssetID, 0 FROM DataAsset WHERE StorageURI LIKE '%rate_adjustment_proposals_v2_0%'\n  UNION ALL SELECT l.InputAssetID, up.depth + 1 FROM AssetLineage l JOIN up ON l.OutputAssetID = up.AssetID)\nSELECT DISTINCT up.depth, a.Zone, a.FileFormat, substr(a.StorageURI, instr(a.StorageURI, '.net/') + 5) AS path, a.SourceCode\nFROM up JOIN DataAsset a USING (AssetID) ORDER BY up.depth, path",
+   "cols": [
+    "depth",
+    "Zone",
+    "FileFormat",
+    "path",
+    "SourceCode"
+   ],
+   "rows": [
+    [
+     0,
+     "GOLD",
+     "CSV",
+     "ml/rate_adjustment_proposals_v2_0.csv",
+     "CDC_PLACES"
+    ],
+    [
+     1,
+     "GOLD",
+     "CSV",
+     "ml/county_predictions_v2_0.csv",
+     "CDC_PLACES"
+    ],
+    [
+     2,
+     "GOLD",
+     "JOBLIB",
+     "models/",
+     "CDC_PLACES"
+    ],
+    [
+     3,
+     "GOLD",
+     "CSV",
+     "risk/county_features_wide.csv",
+     "CDC_PLACES"
+    ],
+    [
+     4,
+     "SILVER",
+     "CSV",
+     "county_measures/county_measures_long.csv",
+     "CDC_PLACES"
+    ],
+    [
+     5,
+     "BRONZE",
+     "CSV",
+     "cdc_places/ingest_date=2026-11-18/PLACES_County_2024_GA_AL_FL_NJ_NY.csv",
+     "CDC_PLACES"
+    ],
+    [
+     5,
+     "BRONZE",
+     "CSV",
+     "chr/ingest_date=2026-11-18/CHR_2025_county_GA_AL_FL_NJ_NY.csv",
+     "CHR"
+    ]
+   ]
+  },
+  {
+   "id": "D4",
+   "title": "Fairness audit: model error and proposed rate factor by county income quartile (diabetes)",
+   "sql": "SELECT GroupValue, Counties, MeanResidual, MAE, MeanRateFactor FROM ModelFairnessResult\nWHERE ModelID = 2 AND GroupAttribute = 'INCOME_QUARTILE' AND ConditionCode = 'DIABETES' ORDER BY GroupValue",
+   "cols": [
+    "GroupValue",
+    "Counties",
+    "MeanResidual",
+    "MAE",
+    "MeanRateFactor"
+   ],
+   "rows": [
+    [
+     "Q1 (lowest)",
+     94,
+     0.0418,
+     0.527,
+     1.0284
+    ],
+    [
+     "Q2",
+     94,
+     -0.1359,
+     0.4326,
+     1.0106
+    ],
+    [
+     "Q3",
+     94,
+     0.0316,
+     0.4405,
+     0.9919
+    ],
+    [
+     "Q4 (highest)",
+     94,
+     0.0805,
+     0.6383,
+     0.9681
+    ]
+   ]
+  }
+ ],
+ "counts": {
+  "Company": 2,
+  "Account": 14,
+  "AccountRelation": 4,
+  "AccountAlias": 4,
+  "BillingAccount": 4,
+  "Account_BillingAccount": 12,
+  "AccountAdmin": 3,
+  "Acct_AcctAdmin": 5,
+  "Account_Member": 7,
+  "Customer": 13,
+  "CustomerRelation": 8,
+  "CommissionBeneficiary": 3,
+  "Associate": 14,
+  "AssocRelation": 2,
+  "WritingNumber": 15,
+  "ManagerContract": 15,
+  "SalesHierarchy": 9,
+  "Account_Associate": 6,
+  "ProductionCredit": 11,
+  "ProductPlan": 6,
+  "Contract": 6,
+  "ContractBenefit": 9,
+  "ContractPremium": 11,
+  "ContractingPartyInRole": 17,
+  "BenefitForBenefitingParty": 15,
+  "Premium_MgmtContract": 11,
+  "License": 15,
+  "GeoCounty": 376,
+  "GeoZip": 9,
+  "ZipCounty": 9,
+  "ChronicCondition": 6,
+  "RiskFactor": 16,
+  "ConditionRiskFactor": 24,
+  "Measure": 24,
+  "CountyMeasure": 9004,
+  "DataSource": 6,
+  "DataAsset": 20,
+  "AssetLineage": 15,
+  "DataQualityResult": 17,
+  "Document": 36,
+  "CustomerDocument": 6,
+  "DocumentCondition": 45,
+  "CustomerConsent": 6,
+  "CustomerCondition": 6,
+  "CustomerFactorObservation": 12,
+  "ModelVersion": 2,
+  "CountyRiskScore": 4512,
+  "RateAdjustment": 752,
+  "Quote": 6,
+  "ProductSeries": 3,
+  "BenefitProductionUnit": 9,
+  "BenefitCommission": 9,
+  "CommissionTransfer": 2,
+  "AccountService": 6,
+  "ModelFeature": 24,
+  "ModelFairnessResult": 36
+ }
+}

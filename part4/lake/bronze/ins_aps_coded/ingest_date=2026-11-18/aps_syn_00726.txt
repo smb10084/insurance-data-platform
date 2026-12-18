@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00726, age 42. Reason for visit: insurance medical examination.
+Lungs clear, no shortness of breath. ECG consistent with normal sinus rhythm. BMI 38 at today's visit. Non-smoker. No history of diabetes. Brother has asthma. Hyperlipidemia on atorvastatin 40 mg.
+Plan: follow up in 12 months.

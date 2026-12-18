@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00037, age 36. Reason for visit: insurance medical examination.
+Brother has asthma. Exercises three times weekly.
+Plan: follow up in 12 months.

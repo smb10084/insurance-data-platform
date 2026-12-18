@@ -1,0 +1,178 @@
+{
+ "generated": "2026-11-22T10:30:00",
+ "assets": [
+  {
+   "AssetID": 15,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "SILVER",
+   "StorageURI": "abfss://silver@insdatalake.dfs.core.windows.net/parquet/county_measures/",
+   "LocalPath": "lake/silver/parquet/county_measures",
+   "FileFormat": "PARQUET",
+   "IngestedAt": "2026-11-22T10:30:00",
+   "RecordCount": 9004,
+   "ByteSize": 60548,
+   "ContentSHA256": "9b6c233f07305fc59a3ec8af3f7d01984510feaa8f68200998f7bc7eab00385d",
+   "SchemaJSON": {
+    "partitioning": [
+     "state",
+     "period_year"
+    ],
+    "columns": {
+     "county_fips": "string",
+     "measure_code": "string",
+     "value": "double"
+    }
+   }
+  },
+  {
+   "AssetID": 16,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "GOLD",
+   "StorageURI": "abfss://gold@insdatalake.dfs.core.windows.net/ml/model_registry_v2_0.json",
+   "LocalPath": "lake/gold/ml/model_registry_v2_0.json",
+   "FileFormat": "JSON",
+   "IngestedAt": "2026-11-22T10:30:00",
+   "RecordCount": 1,
+   "ByteSize": 12255,
+   "ContentSHA256": "96e9afdf4c25ddd56d1bdc1bd546f0c193ce9ef099a0db501a106797079e382c",
+   "SchemaJSON": {
+    "type": "model registry entry: features, metrics, fairness audit"
+   }
+  },
+  {
+   "AssetID": 17,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "GOLD",
+   "StorageURI": "abfss://gold@insdatalake.dfs.core.windows.net/ml/county_predictions_v2_0.csv",
+   "LocalPath": "lake/gold/ml/county_predictions_v2_0.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-22T10:30:00",
+   "RecordCount": 2256,
+   "ByteSize": 114166,
+   "ContentSHA256": "1562c0c6343e7e2f398613bad60648384f643cda81e0496fcf405d1e91ea5ae7",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 18,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "GOLD",
+   "StorageURI": "abfss://gold@insdatalake.dfs.core.windows.net/parquet/county_predictions/",
+   "LocalPath": "lake/gold/parquet/county_predictions",
+   "FileFormat": "PARQUET",
+   "IngestedAt": "2026-11-22T10:30:00",
+   "RecordCount": 2256,
+   "ByteSize": 120057,
+   "ContentSHA256": "4459dae63c7b42527f80c0db6eeeae8ee433b8d1af5be824040180c428681eae",
+   "SchemaJSON": {
+    "partitioning": [
+     "model_version",
+     "condition_code"
+    ]
+   }
+  },
+  {
+   "AssetID": 19,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "GOLD",
+   "StorageURI": "abfss://gold@insdatalake.dfs.core.windows.net/ml/rate_adjustment_proposals_v2_0.csv",
+   "LocalPath": "lake/gold/ml/rate_adjustment_proposals_v2_0.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-22T10:30:00",
+   "RecordCount": 376,
+   "ByteSize": 12394,
+   "ContentSHA256": "73a3a83c249971f992c8b518c9f8798aa3ca6719ce286b99d78d062466285cbd",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 20,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "GOLD",
+   "StorageURI": "abfss://gold@insdatalake.dfs.core.windows.net/models/",
+   "LocalPath": "lake/gold/models",
+   "FileFormat": "JOBLIB",
+   "IngestedAt": "2026-11-22T10:30:00",
+   "RecordCount": 6,
+   "ByteSize": 10206,
+   "ContentSHA256": "e2669336bb7d6fe01f6b0a1354a9043e904851b50730e46bac005055a9e2a994",
+   "SchemaJSON": {
+    "type": "fitted scikit-learn pipelines, one per condition"
+   }
+  }
+ ],
+ "lineage": [
+  {
+   "InputAssetID": 7,
+   "OutputAssetID": 15,
+   "TransformName": "csv_to_parquet_partitioned"
+  },
+  {
+   "InputAssetID": 13,
+   "OutputAssetID": 20,
+   "TransformName": "train_ridge_v2_0"
+  },
+  {
+   "InputAssetID": 20,
+   "OutputAssetID": 16,
+   "TransformName": "register_model_v2_0"
+  },
+  {
+   "InputAssetID": 20,
+   "OutputAssetID": 17,
+   "TransformName": "score_counties_v2_0"
+  },
+  {
+   "InputAssetID": 17,
+   "OutputAssetID": 18,
+   "TransformName": "csv_to_parquet_partitioned"
+  },
+  {
+   "InputAssetID": 17,
+   "OutputAssetID": 19,
+   "TransformName": "propose_rate_factors_v2_0"
+  }
+ ],
+ "data_quality": [
+  {
+   "AssetID": 15,
+   "RuleName": "parquet_roundtrip_rowcount",
+   "CheckedAt": "2026-11-22T10:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 15,
+   "RuleName": "partition_one_state_per_file",
+   "CheckedAt": "2026-11-22T10:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 19,
+   "RuleName": "factor_within_bounds_0_90_1_10",
+   "CheckedAt": "2026-11-22T10:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 17,
+   "RuleName": "one_prediction_per_county_condition",
+   "CheckedAt": "2026-11-22T10:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 17,
+   "RuleName": "prediction_complete",
+   "CheckedAt": "2026-11-22T10:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 17,
+   "RuleName": "prediction_in_0_100",
+   "CheckedAt": "2026-11-22T10:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  }
+ ]
+}

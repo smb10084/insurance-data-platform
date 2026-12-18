@@ -1,0 +1,22 @@
+MySQL verification run (verify_mysql.py)
+Date: 2026-11-12 06:20 UTC
+Server: 10.11.14-MariaDB-0ubuntu0.24.04.1 (MariaDB, MySQL-compatible)
+
+$ mysql -e "DROP DATABASE IF EXISTS edm; CREATE DATABASE edm;"
+$ mysql edm < ../DDL/insurance_edm_mysql.sql
+(no errors)
+$ mysql edm -e "<schema counts>"
++----------------+--------------+-------------------+
+| tables_created | foreign_keys | check_constraints |
++----------------+--------------+-------------------+
+|             26 |           40 |                10 |
++----------------+--------------+-------------------+
+$ python3 verify_mysql.py
+Case data: 226/226 inserts accepted | tables: 26 | rows: 226
+N1 OK Rejected: (1062, "Duplicate entry 'COL-XYZ Corp.-123 Main St.-Albany-NY-12345' for key 'ak_Account_logical'")
+N2 OK Rejected: (4025, 'CONSTRAINT `CONSTRAINT_2` failed for `edm`.`Customer`')
+N3 OK Rejected: (4025, 'CONSTRAINT `CONSTRAINT_1` failed for `edm`.`Account_BillingAccount`')
+N4 OK Rejected: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`edm`.`ManagerContract`, C
+N5 OK Rejected: (1062, "Duplicate entry 'GM_NY-N-08841' for key 'PRIMARY'")
+N6 OK Rejected: (4025, 'CONSTRAINT `CONSTRAINT_1` failed for `edm`.`ContractingPartyInRole`')
+N7 OK Rejected: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`edm`.`ContractPremium`, C

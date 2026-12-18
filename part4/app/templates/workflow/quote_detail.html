@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load humanize %}{% block title %}Quote Q-{{ q.quote_id }}{% endblock %}
+{% block content %}
+<h1>Quote Q-{{ q.quote_id }} <span class="badge {% if q.status == 'OFFERED' %}b-brand{% elif q.status == 'ACCEPTED' %}b-ok{% else %}b-bad{% endif %}">{{ q.status }}</span></h1>
+<p class="sub">{{ r.first_name }} {{ r.last_name }} &middot; age {{ r.issue_age }} &middot; {{ q.county }} &middot; coverage from {{ r.coverage_start|date:"F j, Y" }} &middot; valid until {{ r.valid_until|date:"M j, Y" }}</p>
+<div class="grid g21">
+<div class="card">
+<div class="price">${{ r.total_modal_premium }} <small>per month</small></div>
+<table style="margin-top:12px"><tr><th>Benefit</th><th class="n">Base rate</th><th class="n">County factor</th><th class="n">Monthly</th></tr>
+<tr><td>Hospital indemnity, ${{ r.hosp_benefit|intcomma }} per admission</td><td class="n">${{ r.hosp_base_premium }}</td><td class="n">&times; {{ r.county_factor }}</td><td class="n">${{ ex.hosp_monthly|floatformat:2 }}</td></tr>
+{% if r.ci_amount %}<tr><td>Critical-illness rider, ${{ r.ci_amount|intcomma }}{% if r.tobacco %} (tobacco){% endif %}</td><td class="n">${{ r.ci_base_premium }}</td><td class="n">&times; {{ r.county_factor }}</td><td class="n">${{ r.ci_modal_premium }}</td></tr>{% endif %}
+<tr><td><b>Total</b></td><td></td><td></td><td class="n"><b>${{ r.total_modal_premium }}</b></td></tr></table>
+<h3>Why this county factor ({{ r.county_factor }})</h3>
+{% if ex.drivers %}<p class="small muted">Model {{ ex.model }} &middot; factor in force from {{ ex.effective_date }} &middot; rate adjustment #{{ ex.rate_adj_id }}. Each bar is the share of the factor that comes from one county statistic, compared with the average of the 376 counties we serve.</p>
+{{ chart|safe }}
+{% else %}<p>{{ ex.note }}</p>{% endif %}
+<p class="small" style="margin-top:10px">{{ ex.privacy }}</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:16px"><h2>Next step</h2>
+{% if q.status == "OFFERED" and role in "CUSTOMER AGENT" %}<form method="post" action="{% url 'quote_accept' q.quote_id %}">{% csrf_token %}<button class="btn">Accept quote and apply</button></form>
+<p class="small muted">Accepting locks this price until {{ r.valid_until|date:"M j" }}.</p>
+{% elif q.status == "ACCEPTED" and not app %}<a class="btn" href="{% url 'apply' q.quote_id %}">Complete the application</a>
+{% elif app %}<p>Application #{{ app.id }}: <span class="badge">{{ app.status }}</span></p>
+  {% if app.uw_route == "REFER" and app.status == "UW_REVIEW" %}<p class="small">An underwriter is reviewing the application.</p>{% endif %}
+  {% if binder %}<p><a class="btn" href="{% url 'binder' binder.binder_number %}">Binder {{ binder.binder_number }}</a></p>{% endif %}
+  {% if app.contract_number %}<p><a class="btn sec" href="{% url 'policy_detail' app.contract_number %}">Policy {{ app.contract_number }}</a></p>{% endif %}
+  {% if app.status == "DECLINED" %}<p class="small">We could not offer coverage. Note: {{ app.decision_note }}</p>{% endif %}
+{% else %}<p class="muted">No action.</p>{% endif %}</div>
+<div class="card"><h2>Process history</h2>{% include "workflow/_timeline.html" %}</div>
+</div></div>
+{% endblock %}

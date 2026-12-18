@@ -1,0 +1,506 @@
+{
+ "fk_shared": [
+  "CountyMeasure.ix_measure_year_cover",
+  "CountyRiskScore.ix_p2_score",
+  "CountyRiskScore.ix_score_rank",
+  "Quote.ix_quote_customer",
+  "RateAdjustment.ix_rate_lookup"
+ ],
+ "mysql_version": "8.0.46-0ubuntu0.24.04.5",
+ "load_seconds": 64.0,
+ "sizes": {
+  "GeoCounty": 3143,
+  "CountyMeasure": 75270,
+  "CountyMeasureHistory": 602160,
+  "Customer": 200013,
+  "Quote": 1000006,
+  "QuoteArchive": 494520,
+  "RateAdjustment": 100364,
+  "CountyRiskScore": 137328,
+  "Account": 20014,
+  "Contract": 200006,
+  "ContractPremium": 400011,
+  "mv_county_features": 3143,
+  "mv_current_rate": 16602,
+  "mv_account_portfolio": 20014
+ },
+ "runs": 15,
+ "results": [
+  {
+   "workload": "W1",
+   "title": "Quote pricing: factor in force for a plan and county",
+   "variant": "FK indexes only",
+   "ms": 0.207,
+   "rows": 1,
+   "same_answer": true,
+   "access": "ref",
+   "key": "fk_RateAdjustment_0",
+   "est_rows": 36,
+   "partitions": null,
+   "extra": "Using index condition; Using where; Using filesort",
+   "analyze": "-> Limit: 1 row(s)  (cost=9.04 rows=1) (actual time=0.0498..0.0499 rows=1 loops=1)"
+  },
+  {
+   "workload": "W1",
+   "title": "Quote pricing: factor in force for a plan and county",
+   "variant": "Part II index (plan, county, date)",
+   "ms": 0.175,
+   "rows": 1,
+   "same_answer": true,
+   "access": "range",
+   "key": "ix_p2_rate",
+   "est_rows": 6,
+   "partitions": null,
+   "extra": "Using index condition; Using where; Backward index scan",
+   "analyze": "-> Limit: 1 row(s)  (cost=2.96 rows=0.6) (actual time=0.0195..0.0196 rows=1 loops=1)"
+  },
+  {
+   "workload": "W1",
+   "title": "Quote pricing: factor in force for a plan and county",
+   "variant": "Part III covering index ix_rate_lookup",
+   "ms": 0.168,
+   "rows": 1,
+   "same_answer": true,
+   "access": "range",
+   "key": "ix_rate_lookup",
+   "est_rows": 5,
+   "partitions": null,
+   "extra": "Using where; Backward index scan; Using index",
+   "analyze": "-> Limit: 1 row(s)  (cost=2.14 rows=1) (actual time=0.0111..0.0111 rows=1 loops=1)"
+  },
+  {
+   "workload": "W1",
+   "title": "Quote pricing: factor in force for a plan and county",
+   "variant": "Part III summary table mv_current_rate (PK lookup)",
+   "ms": 0.106,
+   "rows": 1,
+   "same_answer": true,
+   "access": "const",
+   "key": "PRIMARY",
+   "est_rows": 1,
+   "partitions": null,
+   "extra": null,
+   "analyze": "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=71e-6..122e-6 rows=1 loops=1)"
+  },
+  {
+   "workload": "W2",
+   "title": "Customer quote history, newest first",
+   "variant": "Part III: FK index (CustomerID) only",
+   "ms": 0.162,
+   "rows": 5,
+   "same_answer": true,
+   "access": "ref",
+   "key": "fk_Quote_0",
+   "est_rows": 5,
+   "partitions": null,
+   "extra": "Using filesort",
+   "analyze": "-> Limit: 10 row(s)  (cost=5.49 rows=5) (actual time=0.0203..0.0209 rows=5 loops=1)"
+  },
+  {
+   "workload": "W2",
+   "title": "Customer quote history, newest first",
+   "variant": "Index (CustomerID, QuotedAt) - rejected",
+   "ms": 0.167,
+   "rows": 5,
+   "same_answer": true,
+   "access": "ref",
+   "key": "ix_quote_customer",
+   "est_rows": 5,
+   "partitions": null,
+   "extra": "Backward index scan",
+   "analyze": "-> Limit: 10 row(s)  (cost=2.07 rows=5) (actual time=0.0104..0.0163 rows=5 loops=1)"
+  },
+  {
+   "workload": "W4",
+   "title": "County profile: every measure of one county",
+   "variant": "Clustered by county (Part III primary key)",
+   "ms": 0.183,
+   "rows": 24,
+   "same_answer": true,
+   "access": "ref",
+   "key": "PRIMARY",
+   "est_rows": 24,
+   "partitions": null,
+   "extra": "Using where",
+   "analyze": "-> Filter: (CountyMeasure.CountyFIPS = '91235')  (cost=3.3 rows=24) (actual time=0.0109..0.0159 rows=24 loops=1)"
+  },
+  {
+   "workload": "W4",
+   "title": "County profile: every measure of one county",
+   "variant": "Clustered by measure (alternative primary key)",
+   "ms": 0.229,
+   "rows": 24,
+   "same_answer": true,
+   "access": "ref",
+   "key": "ix_county",
+   "est_rows": 24,
+   "partitions": null,
+   "extra": "Using index condition",
+   "analyze": "-> Index lookup on CountyMeasureByMeasure using ix_county (CountyFIPS='91235'), with index condition: (CountyMeasureByMeasure.CountyFIPS = '91235')  (cost=8.4 rows=24) (actual time=0.0591..0.0616 rows=24 loops=1)"
+  },
+  {
+   "workload": "W5",
+   "title": "BI: one measure across all counties",
+   "variant": "FK index (MeasureCode) only",
+   "ms": 5.935,
+   "rows": 3143,
+   "same_answer": true,
+   "access": "ref",
+   "key": "ix_fk_ountyMeasure_1",
+   "est_rows": 3143,
+   "partitions": null,
+   "extra": "Using index condition",
+   "analyze": "-> Index lookup on CountyMeasure using ix_fk_ountyMeasure_1 (MeasureCode='PLACES_DIABETES'), with index condition: (CountyMeasure.PeriodYear = 2022)  (cost=296 rows=3143) (actual time=0.36..3.73 rows=3143 loops=1)"
+  },
+  {
+   "workload": "W5",
+   "title": "BI: one measure across all counties",
+   "variant": "Part II index (MeasureCode, PeriodYear)",
+   "ms": 11.71,
+   "rows": 3143,
+   "same_answer": true,
+   "access": "index_merge",
+   "key": "ix_fk_ountyMeasure_1,ix_p2_measure",
+   "est_rows": 137,
+   "partitions": null,
+   "extra": "Using intersect(ix_fk_ountyMeasure_1,ix_p2_measure); Using where; Using filesort",
+   "analyze": "-> Sort: CountyMeasure.CountyFIPS  (cost=214 rows=138) (actual time=6.87..6.99 rows=3143 loops=1)"
+  },
+  {
+   "workload": "W5",
+   "title": "BI: one measure across all counties",
+   "variant": "Part III covering index ix_measure_year_cover",
+   "ms": 4.837,
+   "rows": 3143,
+   "same_answer": true,
+   "access": "ref",
+   "key": "ix_measure_year_cover",
+   "est_rows": 3143,
+   "partitions": null,
+   "extra": "Using index",
+   "analyze": "-> Covering index lookup on CountyMeasure using ix_measure_year_cover (MeasureCode='PLACES_DIABETES', PeriodYear=2022)  (cost=408 rows=3143) (actual time=0.07..0.793 rows=3143 loops=1)"
+  },
+  {
+   "workload": "W5",
+   "title": "BI: one measure across all counties",
+   "variant": "Clustered by measure (alternative primary key)",
+   "ms": 4.917,
+   "rows": 3143,
+   "same_answer": true,
+   "access": "ref",
+   "key": "PRIMARY",
+   "est_rows": 5640,
+   "partitions": null,
+   "extra": null,
+   "analyze": "-> Index lookup on CountyMeasureByMeasure using PRIMARY (MeasureCode='PLACES_DIABETES', PeriodYear=2022)  (cost=566 rows=5640) (actual time=0.122..0.84 rows=3143 loops=1)"
+  },
+  {
+   "workload": "W6",
+   "title": "Model scoring: feature vectors of all counties",
+   "variant": "Pivot CountyMeasure on the fly",
+   "ms": 106.248,
+   "rows": 3143,
+   "same_answer": true,
+   "access": "index",
+   "key": "PRIMARY",
+   "est_rows": 71771,
+   "partitions": null,
+   "extra": null,
+   "analyze": "-> Group aggregate: max((case when (CountyMeasure.MeasureCode = 'PLACES_CHD') then CountyMeasure.MeasureValue end)), max((case when (CountyMeasure.MeasureCode = 'PLACES_DIABETES') then CountyMeasure.MeasureValue end)), m"
+  },
+  {
+   "workload": "W6",
+   "title": "Model scoring: feature vectors of all counties",
+   "variant": "Part III summary table mv_county_features",
+   "ms": 37.159,
+   "rows": 3143,
+   "same_answer": true,
+   "access": "index",
+   "key": "PRIMARY",
+   "est_rows": 3143,
+   "partitions": null,
+   "extra": null,
+   "analyze": "-> Index scan on mv_county_features using PRIMARY  (cost=316 rows=3143) (actual time=0.129..1.47 rows=3143 loops=1)"
+  },
+  {
+   "workload": "W6b",
+   "title": "Quote explanation: feature vector of one county",
+   "variant": "Pivot CountyMeasure on the fly",
+   "ms": 0.357,
+   "rows": 1,
+   "same_answer": true,
+   "access": "ref",
+   "key": "PRIMARY",
+   "est_rows": 24,
+   "partitions": null,
+   "extra": "Using where",
+   "analyze": "-> Group aggregate: max((case when (CountyMeasure.MeasureCode = 'PLACES_CHD') then CountyMeasure.MeasureValue end)), max((case when (CountyMeasure.MeasureCode = 'PLACES_DIABETES') then CountyMeasure.MeasureValue end)), m"
+  },
+  {
+   "workload": "W6b",
+   "title": "Quote explanation: feature vector of one county",
+   "variant": "Part III summary table mv_county_features",
+   "ms": 0.205,
+   "rows": 1,
+   "same_answer": true,
+   "access": "const",
+   "key": "PRIMARY",
+   "est_rows": 1,
+   "partitions": null,
+   "extra": null,
+   "analyze": "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=67e-6..117e-6 rows=1 loops=1)"
+  },
+  {
+   "workload": "W7",
+   "title": "Sales dashboard: top accounts by annualized premium",
+   "variant": "View v_account_portfolio (computed per query)",
+   "ms": 2600.544,
+   "rows": 20,
+   "same_answer": true,
+   "access": "ALL",
+   "key": null,
+   "est_rows": 200574,
+   "partitions": null,
+   "extra": "Using filesort",
+   "analyze": "-> Limit: 20 row(s)  (cost=2.6..2.6 rows=0) (actual time=3027..3027 rows=20 loops=1)"
+  },
+  {
+   "workload": "W7",
+   "title": "Sales dashboard: top accounts by annualized premium",
+   "variant": "Part III summary table mv_account_portfolio",
+   "ms": 4.735,
+   "rows": 20,
+   "same_answer": true,
+   "access": "ALL",
+   "key": null,
+   "est_rows": 20014,
+   "partitions": null,
+   "extra": "Using filesort",
+   "analyze": "-> Limit: 20 row(s)  (cost=2002 rows=20) (actual time=5.11..5.12 rows=20 loops=1)"
+  },
+  {
+   "workload": "W8",
+   "title": "Trend: diabetes by state, 2023-2024 (history archive)",
+   "variant": "Flat, clustered by county (Part II layout)",
+   "ms": 28.274,
+   "rows": 10,
+   "same_answer": true,
+   "access": "ALL",
+   "key": null,
+   "est_rows": 3143,
+   "partitions": null,
+   "extra": "Using temporary; Using filesort",
+   "analyze": "-> Sort: g.StateCode, h.PeriodYear  (actual time=24.5..24.5 rows=10 loops=1)"
+  },
+  {
+   "workload": "W8",
+   "title": "Trend: diabetes by state, 2023-2024 (history archive)",
+   "variant": "Flat, clustered by (measure, year, county)",
+   "ms": 8.048,
+   "rows": 10,
+   "same_answer": true,
+   "access": "range",
+   "key": "PRIMARY",
+   "est_rows": 11650,
+   "partitions": null,
+   "extra": "Using where; Using temporary; Using filesort",
+   "analyze": "-> Sort: g.StateCode, h.PeriodYear  (actual time=9.33..9.33 rows=10 loops=1)"
+  },
+  {
+   "workload": "W8",
+   "title": "Trend: diabetes by state, 2023-2024 (history archive)",
+   "variant": "Part III: partitioned by year + same clustering",
+   "ms": 7.75,
+   "rows": 10,
+   "same_answer": true,
+   "access": "range",
+   "key": "PRIMARY",
+   "est_rows": 11220,
+   "partitions": "p2023,p2024",
+   "extra": "Using where; Using temporary; Using filesort",
+   "analyze": "-> Sort: g.StateCode, h.PeriodYear  (actual time=8.89..8.89 rows=10 loops=1)"
+  },
+  {
+   "workload": "W9",
+   "title": "Audit: archived quotes of Q1 2024 by plan",
+   "variant": "Flat, clustered by QuoteID (Part II layout)",
+   "ms": 111.787,
+   "rows": 4,
+   "same_answer": true,
+   "access": "ALL",
+   "key": null,
+   "est_rows": 490297,
+   "partitions": null,
+   "extra": "Using where; Using temporary; Using filesort",
+   "analyze": "-> Sort: QuoteArchiveFlat.PlanName  (actual time=134..134 rows=4 loops=1)"
+  },
+  {
+   "workload": "W9",
+   "title": "Audit: archived quotes of Q1 2024 by plan",
+   "variant": "Flat, clustered by (QuotedAt, QuoteID)",
+   "ms": 25.653,
+   "rows": 4,
+   "same_answer": true,
+   "access": "range",
+   "key": "PRIMARY",
+   "est_rows": 82248,
+   "partitions": null,
+   "extra": "Using where; Using temporary; Using filesort",
+   "analyze": "-> Sort: QuoteArchiveByDate.PlanName  (actual time=27.9..27.9 rows=4 loops=1)"
+  },
+  {
+   "workload": "W9",
+   "title": "Audit: archived quotes of Q1 2024 by plan",
+   "variant": "Part III: partitioned by year + same clustering",
+   "ms": 26.001,
+   "rows": 4,
+   "same_answer": true,
+   "access": "range",
+   "key": "PRIMARY",
+   "est_rows": 85273,
+   "partitions": "p2024",
+   "extra": "Using where; Using temporary; Using filesort",
+   "analyze": "-> Sort: QuoteArchive.PlanName  (actual time=28.4..28.4 rows=4 loops=1)"
+  },
+  {
+   "workload": "W10",
+   "title": "Risk ranking: top counties of one model and condition",
+   "variant": "Part II index (ConditionCode, AsOfDate)",
+   "ms": 0.707,
+   "rows": 25,
+   "same_answer": true,
+   "access": "ref",
+   "key": "ix_p2_score",
+   "est_rows": 376,
+   "partitions": null,
+   "extra": "Using index condition; Using filesort",
+   "analyze": "-> Limit: 25 row(s)  (cost=113 rows=25) (actual time=0.47..0.472 rows=25 loops=1)"
+  },
+  {
+   "workload": "W10",
+   "title": "Risk ranking: top counties of one model and condition",
+   "variant": "Index (ModelID, ConditionCode, AsOfDate)",
+   "ms": 0.839,
+   "rows": 25,
+   "same_answer": true,
+   "access": "ref",
+   "key": "ix_try_score",
+   "est_rows": 376,
+   "partitions": null,
+   "extra": "Using filesort",
+   "analyze": "-> Limit: 25 row(s)  (cost=132 rows=25) (actual time=0.525..0.527 rows=25 loops=1)"
+  },
+  {
+   "workload": "W10",
+   "title": "Risk ranking: top counties of one model and condition",
+   "variant": "Part III index ix_score_rank (+ RiskIndex)",
+   "ms": 0.274,
+   "rows": 25,
+   "same_answer": true,
+   "access": "ref",
+   "key": "ix_score_rank",
+   "est_rows": 376,
+   "partitions": null,
+   "extra": "Backward index scan",
+   "analyze": "-> Limit: 25 row(s)  (cost=132 rows=25) (actual time=0.0533..0.0582 rows=25 loops=1)"
+  }
+ ],
+ "insert_20k_ms": {
+  "without_index": 378.7,
+  "with_index": 516.8
+ },
+ "partitions": [
+  [
+   "CountyMeasureHistory",
+   "p2018",
+   77531
+  ],
+  [
+   "CountyMeasureHistory",
+   "p2019",
+   84713
+  ],
+  [
+   "CountyMeasureHistory",
+   "p2020",
+   73550
+  ],
+  [
+   "CountyMeasureHistory",
+   "p2021",
+   73398
+  ],
+  [
+   "CountyMeasureHistory",
+   "p2022",
+   75518
+  ],
+  [
+   "CountyMeasureHistory",
+   "p2023",
+   82167
+  ],
+  [
+   "CountyMeasureHistory",
+   "p2024",
+   80215
+  ],
+  [
+   "CountyMeasureHistory",
+   "p2025",
+   75914
+  ],
+  [
+   "CountyMeasureHistory",
+   "pmax",
+   0
+  ],
+  [
+   "QuoteArchive",
+   "p2023",
+   169830
+  ],
+  [
+   "QuoteArchive",
+   "p2024",
+   170547
+  ],
+  [
+   "QuoteArchive",
+   "p2025",
+   149299
+  ],
+  [
+   "QuoteArchive",
+   "p2026",
+   0
+  ],
+  [
+   "QuoteArchive",
+   "pmax",
+   0
+  ]
+ ],
+ "index_mb": [
+  [
+   "CountyMeasure",
+   "7.0",
+   "5.5"
+  ],
+  [
+   "CountyRiskScore",
+   "15.0",
+   "9.5"
+  ],
+  [
+   "Quote",
+   "79.2",
+   "79.6"
+  ],
+  [
+   "RateAdjustment",
+   "15.6",
+   "9.5"
+  ]
+ ]
+}

@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00894, age 33. Reason for visit: insurance medical examination.
+BMI 38 at today's visit. Fasting glucose normal, not diabetic. No personal history of cancer. Non-smoker. Underwent CABG in 2023.
+Plan: follow up in 12 months.

@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01064, age 62. Reason for visit: insurance medical examination.
+Completed chemotherapy for lymphoma in 2020. Blood pressure 118/76. HbA1c 8.9% on empagliflozin. On Wegovy (semaglutide) for weight management. No history of coronary disease. COPD ruled out by spirometry.
+Plan: follow up in 12 months.

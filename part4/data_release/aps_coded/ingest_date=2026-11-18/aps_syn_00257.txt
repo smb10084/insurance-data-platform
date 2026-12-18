@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00257, age 59. Reason for visit: insurance medical examination.
+Lungs clear to auscultation. Non-smoker. Mother had breast cancer at 49. Obesity with BMI of 33. Diabetic peripheral neuropathy noted on exam. ECG consistent with normal sinus rhythm.
+Plan: follow up in 12 months.

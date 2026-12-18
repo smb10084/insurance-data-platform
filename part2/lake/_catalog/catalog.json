@@ -1,0 +1,2077 @@
+{
+ "lake": "abfss://<zone>@insdatalake.dfs.core.windows.net",
+ "generated": "2026-11-18T21:30:00",
+ "sources": [
+  {
+   "SourceCode": "CDC_PLACES",
+   "SourceName": "PLACES: County Data (GIS Friendly Format), 2024 release",
+   "Publisher": "CDC, Division of Population Health",
+   "AccessURL": "https://data.cdc.gov/resource/i46a-9kgh",
+   "License": "Public domain (US Government work)",
+   "RefreshCadence": "ANNUAL",
+   "Classification": "PUBLIC",
+   "DataSteward": "Actuarial Data Office"
+  },
+  {
+   "SourceCode": "CHR",
+   "SourceName": "County Health Rankings & Roadmaps analytic data, 2025 release (v3)",
+   "Publisher": "University of Wisconsin Population Health Institute",
+   "AccessURL": "https://www.countyhealthrankings.org/sites/default/files/media/document/analytic_data2025_v3.csv",
+   "License": "Free use with attribution",
+   "RefreshCadence": "ANNUAL",
+   "Classification": "PUBLIC",
+   "DataSteward": "Actuarial Data Office"
+  },
+  {
+   "SourceCode": "PUBMED",
+   "SourceName": "PubMed bibliographic metadata (E-utilities)",
+   "Publisher": "National Library of Medicine (NIH)",
+   "AccessURL": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+   "License": "NLM terms; metadata only (no abstracts stored)",
+   "RefreshCadence": "MONTHLY",
+   "Classification": "PUBLIC",
+   "DataSteward": "Product Research"
+  },
+  {
+   "SourceCode": "HUD_ZIP",
+   "SourceName": "HUD-USPS ZIP-County crosswalk (case-study ZIPs only)",
+   "Publisher": "US Dept. of Housing and Urban Development",
+   "AccessURL": "https://www.huduser.gov/portal/datasets/usps_crosswalk.html",
+   "License": "Public; API token required for full file",
+   "RefreshCadence": "ANNUAL",
+   "Classification": "PUBLIC",
+   "DataSteward": "Enterprise Data Office"
+  },
+  {
+   "SourceCode": "INS_APS",
+   "SourceName": "Attending physician statements and underwriting notes (SYNTHETIC sample)",
+   "Publisher": "Insurer - Underwriting",
+   "AccessURL": "internal://underwriting/aps",
+   "License": "Internal - HIPAA PHI",
+   "RefreshCadence": "DAILY",
+   "Classification": "PHI",
+   "DataSteward": "Chief Underwriter"
+  },
+  {
+   "SourceCode": "INS_WELL",
+   "SourceName": "Wellness-program wearable feeds (SYNTHETIC sample)",
+   "Publisher": "Insurer - Wellness Program",
+   "AccessURL": "internal://wellness/feeds",
+   "License": "Internal - consent-based",
+   "RefreshCadence": "DAILY",
+   "Classification": "PHI",
+   "DataSteward": "Wellness Program Owner"
+  }
+ ],
+ "assets": [
+  {
+   "AssetID": 1,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "BRONZE",
+   "StorageURI": "abfss://bronze@insdatalake.dfs.core.windows.net/cdc_places/ingest_date=2026-11-18/PLACES_County_2024_GA_AL_FL_NJ_NY.csv",
+   "LocalPath": "lake/bronze/cdc_places/ingest_date=2026-11-18/PLACES_County_2024_GA_AL_FL_NJ_NY.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 376,
+   "ByteSize": 36158,
+   "ContentSHA256": "17e7bac85d7586bef85ac46bbe7a3714ed64c4e58fdc792704f750fecbe7bcab",
+   "SchemaJSON": {
+    "stateabbr": "string",
+    "countyname": "string",
+    "countyfips": "number",
+    "totalpopulation": "number",
+    "totalpop18plus": "number",
+    "diabetes_crudeprev": "number",
+    "obesity_crudeprev": "number",
+    "chd_crudeprev": "number",
+    "stroke_crudeprev": "number",
+    "copd_crudeprev": "number",
+    "cancer_crudeprev": "number",
+    "highchol_crudeprev": "number",
+    "bphigh_crudeprev": "number",
+    "casthma_crudeprev": "number",
+    "depression_crudeprev": "number",
+    "csmoking_crudeprev": "number",
+    "binge_crudeprev": "number",
+    "lpa_crudeprev": "number",
+    "sleep_crudeprev": "number"
+   }
+  },
+  {
+   "AssetID": 2,
+   "SourceCode": "CHR",
+   "Zone": "BRONZE",
+   "StorageURI": "abfss://bronze@insdatalake.dfs.core.windows.net/chr/ingest_date=2026-11-18/CHR_2025_county_GA_AL_FL_NJ_NY.csv",
+   "LocalPath": "lake/bronze/chr/ingest_date=2026-11-18/CHR_2025_county_GA_AL_FL_NJ_NY.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 376,
+   "ByteSize": 25318,
+   "ContentSHA256": "d5ee004f177dcecf6dbbdf367ab3d4328f125735d22b30b67fdd4c2ef7a0a54e",
+   "SchemaJSON": {
+    "countyfips": "number",
+    "pct_age65plus": "number",
+    "pct_rural": "number",
+    "median_hh_income": "number",
+    "pct_child_poverty": "number",
+    "pct_unemployed": "number",
+    "pct_uninsured": "number",
+    "pm25_air_pollution": "number",
+    "food_env_index": "number",
+    "pct_food_insecure": "number",
+    "pct_exercise_access": "number",
+    "life_expectancy": "number"
+   }
+  },
+  {
+   "AssetID": 3,
+   "SourceCode": "PUBMED",
+   "Zone": "BRONZE",
+   "StorageURI": "abfss://bronze@insdatalake.dfs.core.windows.net/pubmed/ingest_date=2026-11-18/pubmed_chronic_disease_literature.jsonl",
+   "LocalPath": "lake/bronze/pubmed/ingest_date=2026-11-18/pubmed_chronic_disease_literature.jsonl",
+   "FileFormat": "JSONL",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 30,
+   "ByteSize": 16873,
+   "ContentSHA256": "40f4676a3395eaeecb2ea0bd64dabf23a4d39534657105c731cff0130dbf69d6",
+   "SchemaJSON": {
+    "pmid": "string",
+    "condition": "string",
+    "title": "string",
+    "mesh": "array"
+   }
+  },
+  {
+   "AssetID": 4,
+   "SourceCode": "HUD_ZIP",
+   "Zone": "BRONZE",
+   "StorageURI": "abfss://bronze@insdatalake.dfs.core.windows.net/hud_zip/ingest_date=2026-11-18/zip_county_case_zips.csv",
+   "LocalPath": "lake/bronze/hud_zip/ingest_date=2026-11-18/zip_county_case_zips.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 9,
+   "ByteSize": 309,
+   "ContentSHA256": "1057f307377b575b9cd5801c73fe4047fbf557b4b1add494ebd188a84ed63130",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 5,
+   "SourceCode": "INS_APS",
+   "Zone": "BRONZE",
+   "StorageURI": "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/",
+   "LocalPath": "lake/bronze/ins_aps/ingest_date=2026-11-18",
+   "FileFormat": "TXT",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 4,
+   "ByteSize": 1595,
+   "ContentSHA256": "ed7767c57df131b76ba137c2f03fbd69aef5f8a8d872c025cd23b5d9e59aa320",
+   "SchemaJSON": {
+    "format": "free text",
+    "pii": true
+   }
+  },
+  {
+   "AssetID": 6,
+   "SourceCode": "INS_WELL",
+   "Zone": "BRONZE",
+   "StorageURI": "abfss://bronze@insdatalake.dfs.core.windows.net/ins_well/ingest_date=2026-11-18/",
+   "LocalPath": "lake/bronze/ins_well/ingest_date=2026-11-18",
+   "FileFormat": "JSON",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 2,
+   "ByteSize": 5714,
+   "ContentSHA256": "99e3e436961c94a1892724bc566fcf82c26172c5b59b16e086393a20e89952b1",
+   "SchemaJSON": {
+    "device_id": "string",
+    "daily": [
+     {
+      "date": "date",
+      "steps": "int",
+      "sleep_hours": "float",
+      "resting_hr": "int"
+     }
+    ]
+   }
+  },
+  {
+   "AssetID": 7,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "SILVER",
+   "StorageURI": "abfss://silver@insdatalake.dfs.core.windows.net/county_measures/county_measures_long.csv",
+   "LocalPath": "lake/silver/county_measures/county_measures_long.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 9004,
+   "ByteSize": 276451,
+   "ContentSHA256": "988d0d106caf151c3721747da75bcfd943cff1736f485fc37981ab6c11a6a781",
+   "SchemaJSON": {
+    "county_fips": "char(5)",
+    "measure_code": "string",
+    "period_year": "int",
+    "value": "decimal"
+   }
+  },
+  {
+   "AssetID": 8,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "SILVER",
+   "StorageURI": "abfss://silver@insdatalake.dfs.core.windows.net/county_measures/geo_county.csv",
+   "LocalPath": "lake/silver/county_measures/geo_county.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 376,
+   "ByteSize": 9094,
+   "ContentSHA256": "85e30498b7a2cf5b1c0685b72664956ffa62e04156ea4f1a0bacb780f09e2e3d",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 9,
+   "SourceCode": "PUBMED",
+   "Zone": "SILVER",
+   "StorageURI": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl",
+   "LocalPath": "lake/silver/literature/literature.jsonl",
+   "FileFormat": "JSONL",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 30,
+   "ByteSize": 16579,
+   "ContentSHA256": "0a2674e26b0610191450ebfc4310d22dfb37c5e400b075c50bcc9b5cecc096e9",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 10,
+   "SourceCode": "INS_APS",
+   "Zone": "SILVER",
+   "StorageURI": "abfss://silver@insdatalake.dfs.core.windows.net/clinical_nlp/document_conditions.csv",
+   "LocalPath": "lake/silver/clinical_nlp/document_conditions.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 15,
+   "ByteSize": 549,
+   "ContentSHA256": "66eda1811719844884125b4b4d55ec72f0b548eb4243907c74297d7792d4f852",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 11,
+   "SourceCode": "INS_WELL",
+   "Zone": "SILVER",
+   "StorageURI": "abfss://silver@insdatalake.dfs.core.windows.net/wellness/weekly_factors.csv",
+   "LocalPath": "lake/silver/wellness/weekly_factors.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 16,
+   "ByteSize": 586,
+   "ContentSHA256": "ba0ceb314dd851e99b83d5a3bd76e9461006647b117e8e344ca565f0a0a862ae",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 12,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "GOLD",
+   "StorageURI": "abfss://gold@insdatalake.dfs.core.windows.net/risk/county_risk_index_v1_0.csv",
+   "LocalPath": "lake/gold/risk/county_risk_index_v1_0.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 2256,
+   "ByteSize": 72535,
+   "ContentSHA256": "b5f4bb8fa1494fb7c318da3f10aa4b9f803308f99e98bbdfe0c121153246ccd3",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 13,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "GOLD",
+   "StorageURI": "abfss://gold@insdatalake.dfs.core.windows.net/risk/county_features_wide.csv",
+   "LocalPath": "lake/gold/risk/county_features_wide.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 376,
+   "ByteSize": 46860,
+   "ContentSHA256": "a80899fc8b856bfaf5c36ad34acd5e9cfc8e819322cf872397fcdc1fe036fab5",
+   "SchemaJSON": null
+  },
+  {
+   "AssetID": 14,
+   "SourceCode": "CDC_PLACES",
+   "Zone": "GOLD",
+   "StorageURI": "abfss://gold@insdatalake.dfs.core.windows.net/risk/rate_adjustment_proposals_v1_0.csv",
+   "LocalPath": "lake/gold/risk/rate_adjustment_proposals_v1_0.csv",
+   "FileFormat": "CSV",
+   "IngestedAt": "2026-11-18T21:30:00",
+   "RecordCount": 376,
+   "ByteSize": 12782,
+   "ContentSHA256": "432f6f52a7d28cc274cae3d155c817e2209f981c86e02f1d0668be1f4cc48c4b",
+   "SchemaJSON": null
+  }
+ ],
+ "lineage": [
+  {
+   "InputAssetID": 1,
+   "OutputAssetID": 7,
+   "TransformName": "bronze_to_silver_measures"
+  },
+  {
+   "InputAssetID": 2,
+   "OutputAssetID": 7,
+   "TransformName": "bronze_to_silver_measures"
+  },
+  {
+   "InputAssetID": 1,
+   "OutputAssetID": 8,
+   "TransformName": "bronze_to_silver_geo"
+  },
+  {
+   "InputAssetID": 3,
+   "OutputAssetID": 9,
+   "TransformName": "bronze_to_silver_literature"
+  },
+  {
+   "InputAssetID": 5,
+   "OutputAssetID": 10,
+   "TransformName": "nlp_condition_extraction"
+  },
+  {
+   "InputAssetID": 6,
+   "OutputAssetID": 11,
+   "TransformName": "wearable_daily_to_weekly"
+  },
+  {
+   "InputAssetID": 7,
+   "OutputAssetID": 12,
+   "TransformName": "baseline_risk_index_v1_0"
+  },
+  {
+   "InputAssetID": 7,
+   "OutputAssetID": 13,
+   "TransformName": "pivot_features"
+  },
+  {
+   "InputAssetID": 12,
+   "OutputAssetID": 14,
+   "TransformName": "propose_rate_factors"
+  }
+ ],
+ "data_quality": [
+  {
+   "AssetID": 1,
+   "RuleName": "fips_5_digit",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 1,
+   "RuleName": "unique_fips",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 1,
+   "RuleName": "prevalence_range_0_100",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 1,
+   "RuleName": "completeness_prevalence",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 2,
+   "RuleName": "fips_5_digit",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 2,
+   "RuleName": "join_coverage_with_places",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 2,
+   "RuleName": "completeness_measures",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 0,
+   "FailedRecords": 20
+  },
+  {
+   "AssetID": 3,
+   "RuleName": "pmid_present",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 3,
+   "RuleName": "no_abstract_text_stored",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 7,
+   "RuleName": "no_duplicate_county_measure_year",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  },
+  {
+   "AssetID": 14,
+   "RuleName": "factor_within_bounds_0_90_1_10",
+   "CheckedAt": "2026-11-18T21:30:00",
+   "Passed": 1,
+   "FailedRecords": 0
+  }
+ ],
+ "measures": [
+  {
+   "MeasureCode": "PLACES_CHD",
+   "MeasureName": "Coronary heart disease prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": "CARDIOVASCULAR",
+   "FactorCode": null,
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "chd_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_STROKE",
+   "MeasureName": "Stroke prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": "CARDIOVASCULAR",
+   "FactorCode": null,
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "stroke_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_DIABETES",
+   "MeasureName": "Diagnosed diabetes prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": "DIABETES",
+   "FactorCode": null,
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "diabetes_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_CANCER",
+   "MeasureName": "Cancer (non-skin) prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": "CANCER",
+   "FactorCode": null,
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "cancer_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_HIGHCHOL",
+   "MeasureName": "High cholesterol prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": "HYPERLIPIDEMIA",
+   "FactorCode": null,
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "highchol_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_OBESITY",
+   "MeasureName": "Obesity prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": "OBESITY",
+   "FactorCode": null,
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "obesity_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_COPD",
+   "MeasureName": "COPD prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": "CHRONIC_RESP",
+   "FactorCode": null,
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "copd_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_ASTHMA",
+   "MeasureName": "Current asthma prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": "CHRONIC_RESP",
+   "FactorCode": null,
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "casthma_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_BPHIGH",
+   "MeasureName": "High blood pressure prevalence",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "HYPERTENSION",
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "bphigh_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_SMOKING",
+   "MeasureName": "Current smoking",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "SMOKING",
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "csmoking_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_BINGE",
+   "MeasureName": "Binge drinking",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "DRINKING",
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "binge_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_LPA",
+   "MeasureName": "No leisure-time physical activity",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "PHYS_INACTIVITY",
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "lpa_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_SLEEP",
+   "MeasureName": "Short sleep (<7 h)",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "SHORT_SLEEP",
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "sleep_crudeprev"
+  },
+  {
+   "MeasureCode": "PLACES_DEPRESSION",
+   "MeasureName": "Depression",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "EMOTIONAL",
+   "SourceCode": "CDC_PLACES",
+   "SourceColumn": "depression_crudeprev"
+  },
+  {
+   "MeasureCode": "CHR_AGE65",
+   "MeasureName": "Population aged 65 and older",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "AGE65",
+   "SourceCode": "CHR",
+   "SourceColumn": "pct_age65plus"
+  },
+  {
+   "MeasureCode": "CHR_RURAL",
+   "MeasureName": "Population living in rural areas",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "RURAL",
+   "SourceCode": "CHR",
+   "SourceColumn": "pct_rural"
+  },
+  {
+   "MeasureCode": "CHR_INCOME",
+   "MeasureName": "Median household income",
+   "Unit": "USD",
+   "ConditionCode": null,
+   "FactorCode": "LIVING_STD",
+   "SourceCode": "CHR",
+   "SourceColumn": "median_hh_income"
+  },
+  {
+   "MeasureCode": "CHR_CHILD_POVERTY",
+   "MeasureName": "Children in poverty",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "POVERTY",
+   "SourceCode": "CHR",
+   "SourceColumn": "pct_child_poverty"
+  },
+  {
+   "MeasureCode": "CHR_UNINSURED",
+   "MeasureName": "Uninsured population",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "UNINSURED",
+   "SourceCode": "CHR",
+   "SourceColumn": "pct_uninsured"
+  },
+  {
+   "MeasureCode": "CHR_PM25",
+   "MeasureName": "Air pollution - fine particulate matter",
+   "Unit": "UG_M3",
+   "ConditionCode": null,
+   "FactorCode": "PM25",
+   "SourceCode": "CHR",
+   "SourceColumn": "pm25_air_pollution"
+  },
+  {
+   "MeasureCode": "CHR_FOOD_ENV",
+   "MeasureName": "Food environment index (0-10)",
+   "Unit": "INDEX",
+   "ConditionCode": null,
+   "FactorCode": "FOOD_ENV",
+   "SourceCode": "CHR",
+   "SourceColumn": "food_env_index"
+  },
+  {
+   "MeasureCode": "CHR_FOOD_INSECURE",
+   "MeasureName": "Food insecurity",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "FOOD_INSECURITY",
+   "SourceCode": "CHR",
+   "SourceColumn": "pct_food_insecure"
+  },
+  {
+   "MeasureCode": "CHR_EXERCISE_ACCESS",
+   "MeasureName": "Access to exercise opportunities",
+   "Unit": "PERCENT",
+   "ConditionCode": null,
+   "FactorCode": "EXERCISE_ACCESS",
+   "SourceCode": "CHR",
+   "SourceColumn": "pct_exercise_access"
+  },
+  {
+   "MeasureCode": "CHR_LIFE_EXP",
+   "MeasureName": "Life expectancy",
+   "Unit": "YEARS",
+   "ConditionCode": null,
+   "FactorCode": "LIFE_EXPECTANCY",
+   "SourceCode": "CHR",
+   "SourceColumn": "life_expectancy"
+  }
+ ],
+ "factors": {
+  "SMOKING": {
+   "name": "Smoking",
+   "cls": "CHANGEABLE"
+  },
+  "DRINKING": {
+   "name": "Binge drinking",
+   "cls": "CHANGEABLE"
+  },
+  "PHYS_INACTIVITY": {
+   "name": "Insufficient physical exercise",
+   "cls": "CHANGEABLE"
+  },
+  "SHORT_SLEEP": {
+   "name": "Short sleep ('burn the midnight oil')",
+   "cls": "CHANGEABLE"
+  },
+  "EMOTIONAL": {
+   "name": "Unstable emotional status (depression)",
+   "cls": "CHANGEABLE"
+  },
+  "HYPERTENSION": {
+   "name": "High blood pressure",
+   "cls": "CHANGEABLE"
+  },
+  "FOOD_ENV": {
+   "name": "Food environment (unhealthy eating)",
+   "cls": "CHANGEABLE"
+  },
+  "FOOD_INSECURITY": {
+   "name": "Food insecurity",
+   "cls": "HARD_TO_CHANGE"
+  },
+  "AGE65": {
+   "name": "Population aging (65+)",
+   "cls": "UNCHANGEABLE"
+  },
+  "RURAL": {
+   "name": "Urbanization (share rural)",
+   "cls": "SOCIAL_ENVIRON"
+  },
+  "LIVING_STD": {
+   "name": "Living standard (median income)",
+   "cls": "HARD_TO_CHANGE"
+  },
+  "POVERTY": {
+   "name": "Poverty",
+   "cls": "HARD_TO_CHANGE"
+  },
+  "UNINSURED": {
+   "name": "Uninsured share",
+   "cls": "SOCIAL_ENVIRON"
+  },
+  "PM25": {
+   "name": "Air pollution (PM2.5)",
+   "cls": "SOCIAL_ENVIRON"
+  },
+  "EXERCISE_ACCESS": {
+   "name": "Access to exercise opportunities",
+   "cls": "SOCIAL_ENVIRON"
+  },
+  "LIFE_EXPECTANCY": {
+   "name": "Life expectancy",
+   "cls": "SOCIAL_ENVIRON"
+  }
+ },
+ "condition_risk_factors": {
+  "CARDIOVASCULAR": [
+   [
+    "SMOKING",
+    1,
+    0.25
+   ],
+   [
+    "HYPERTENSION",
+    1,
+    0.25
+   ],
+   [
+    "PHYS_INACTIVITY",
+    1,
+    0.15
+   ],
+   [
+    "AGE65",
+    1,
+    0.2
+   ],
+   [
+    "PM25",
+    1,
+    0.1
+   ],
+   [
+    "SHORT_SLEEP",
+    1,
+    0.05
+   ]
+  ],
+  "DIABETES": [
+   [
+    "PHYS_INACTIVITY",
+    1,
+    0.3
+   ],
+   [
+    "FOOD_ENV",
+    -1,
+    0.2
+   ],
+   [
+    "POVERTY",
+    1,
+    0.2
+   ],
+   [
+    "AGE65",
+    1,
+    0.15
+   ],
+   [
+    "SHORT_SLEEP",
+    1,
+    0.15
+   ]
+  ],
+  "CANCER": [
+   [
+    "SMOKING",
+    1,
+    0.4
+   ],
+   [
+    "DRINKING",
+    1,
+    0.2
+   ],
+   [
+    "AGE65",
+    1,
+    0.3
+   ],
+   [
+    "PM25",
+    1,
+    0.1
+   ]
+  ],
+  "HYPERLIPIDEMIA": [
+   [
+    "PHYS_INACTIVITY",
+    1,
+    0.35
+   ],
+   [
+    "FOOD_ENV",
+    -1,
+    0.35
+   ],
+   [
+    "AGE65",
+    1,
+    0.3
+   ]
+  ],
+  "OBESITY": [
+   [
+    "PHYS_INACTIVITY",
+    1,
+    0.4
+   ],
+   [
+    "FOOD_INSECURITY",
+    1,
+    0.3
+   ],
+   [
+    "EXERCISE_ACCESS",
+    -1,
+    0.3
+   ]
+  ],
+  "CHRONIC_RESP": [
+   [
+    "SMOKING",
+    1,
+    0.5
+   ],
+   [
+    "PM25",
+    1,
+    0.3
+   ],
+   [
+    "AGE65",
+    1,
+    0.2
+   ]
+  ]
+ },
+ "documents": [
+  {
+   "key": "aps_c2_2024",
+   "customer": 2,
+   "date": "2024-03-02",
+   "doc_type": "APS",
+   "uri": "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/aps_c2_2024.txt",
+   "sha": "e667f5980aa49037ce59fbd3c384e6fd28679d89d6e5c1553a0134dff9cfef00",
+   "mime": "text/plain",
+   "classification": "PHI"
+  },
+  {
+   "key": "aps_c7_2023",
+   "customer": 7,
+   "date": "2023-01-20",
+   "doc_type": "APS",
+   "uri": "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/aps_c7_2023.txt",
+   "sha": "92bd3b4881f0a9ed69ccca6a05dcc250da77d5964a29b35b25c95ad090f31c71",
+   "mime": "text/plain",
+   "classification": "PHI"
+  },
+  {
+   "key": "uw_c1_2020",
+   "customer": 1,
+   "date": "2020-08-10",
+   "doc_type": "UW_NOTE",
+   "uri": "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/uw_c1_2020.txt",
+   "sha": "ee5fa1e2235c9cc03a44babe969f59a66261229001ff525bb7167f2b41450be6",
+   "mime": "text/plain",
+   "classification": "PHI"
+  },
+  {
+   "key": "aps_c13_2026",
+   "customer": 13,
+   "date": "2026-03-05",
+   "doc_type": "APS",
+   "uri": "abfss://bronze@insdatalake.dfs.core.windows.net/ins_aps/ingest_date=2026-11-18/aps_c13_2026.txt",
+   "sha": "53676ef9bd3399d79ffc539e8131a7f86a744412fa478cc46874a7b76ec8c976",
+   "mime": "text/plain",
+   "classification": "PHI"
+  },
+  {
+   "key": "wearable_c2",
+   "customer": 2,
+   "date": "2026-09-07",
+   "doc_type": "WEARABLE",
+   "uri": "abfss://bronze@insdatalake.dfs.core.windows.net/ins_well/ingest_date=2026-11-18/wearable_c2.json",
+   "sha": "5e432380caf9cd916c677b69baafc597e3ff7162807689be75761ec24334a2fc",
+   "mime": "application/json",
+   "classification": "PHI",
+   "meta": {
+    "device_id": "WB-1002",
+    "days": 28
+   }
+  },
+  {
+   "key": "wearable_c1",
+   "customer": 1,
+   "date": "2026-09-07",
+   "doc_type": "WEARABLE",
+   "uri": "abfss://bronze@insdatalake.dfs.core.windows.net/ins_well/ingest_date=2026-11-18/wearable_c1.json",
+   "sha": "eadd31b0c73e94fd2075aa35257fa937f1e1595dd2f4cd3ac9c708898a409295",
+   "mime": "application/json",
+   "classification": "PHI",
+   "meta": {
+    "device_id": "WB-1001",
+    "days": 28
+   }
+  },
+  {
+   "key": "pmid_38832515",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=38832515",
+   "sha": "c88661c26eac3435f49a2fc2ea82a70c340946781148c84dc2634a0122d98357",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "38832515",
+    "journal": "Circulation",
+    "doi": "10.1161/CIR.0000000000001258",
+    "mesh": [
+     "Humans",
+     "United States",
+     "American Heart Association",
+     "Cardiovascular Diseases",
+     "Stroke",
+     "Forecasting",
+     "Health Care Costs",
+     "Cost of Illness",
+     "Risk Factors",
+     "Adult",
+     "Male",
+     "Female"
+    ],
+    "condition": "CARDIOVASCULAR"
+   }
+  },
+  {
+   "key": "pmid_39216091",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=39216091",
+   "sha": "af8b0b0c9982fc47fd1276ed9eea858df4223f9d26e1ab8d6c81a0ae38538bc4",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "39216091",
+    "journal": "N Engl J Med",
+    "doi": "10.1056/NEJMoa2405182",
+    "mesh": [
+     "Aged",
+     "Aged, 80 and over",
+     "Female",
+     "Humans",
+     "Middle Aged",
+     "Biomarkers",
+     "C-Reactive Protein",
+     "Cardiovascular Diseases",
+     "Cholesterol, LDL",
+     "Double-Blind Method",
+     "Follow-Up Studies",
+     "Health Personnel"
+    ],
+    "condition": "CARDIOVASCULAR"
+   }
+  },
+  {
+   "key": "pmid_40988017",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=40988017",
+   "sha": "42d1576e4cf3e91db26492741791d3accabe3f93fa994a5eb4c80f9b8832df82",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "40988017",
+    "journal": "Cardiovasc Diabetol",
+    "doi": "10.1186/s12933-025-02921-3",
+    "mesh": [
+     "Prospective Studies",
+     "Triglycerides",
+     "Blood Glucose",
+     "Somatotypes",
+     "Cardiovascular Diseases",
+     "Metabolic Syndrome",
+     "Insulin Resistance",
+     "ROC Curve",
+     "Prognosis",
+     "Health Status Indicators",
+     "Nutrition Surveys",
+     "United States"
+    ],
+    "condition": "CARDIOVASCULAR"
+   }
+  },
+  {
+   "key": "pmid_37947094",
+   "customer": null,
+   "date": "2023-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=37947094",
+   "sha": "5df7e6805fb28ce685b7f73044e76dd5d6dcdb3c41e6e3e5ba2b12c4226f7f69",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "37947094",
+    "journal": "Circulation",
+    "doi": "10.1161/CIR.0000000000001191",
+    "mesh": [
+     "Male",
+     "Adult",
+     "Female",
+     "United States",
+     "Humans",
+     "Cardiovascular Diseases",
+     "American Heart Association",
+     "Risk Assessment",
+     "Heart Failure",
+     "Atherosclerosis",
+     "Kidney",
+     "Risk Factors"
+    ],
+    "condition": "CARDIOVASCULAR"
+   }
+  },
+  {
+   "key": "pmid_38832505",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=38832505",
+   "sha": "5504e06991f280721a12c9aad43e152898f80e53ca21986f0dbfe00621b5d0ab",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "38832505",
+    "journal": "Circulation",
+    "doi": "10.1161/CIR.0000000000001256",
+    "mesh": [
+     "Humans",
+     "United States",
+     "Prevalence",
+     "Stroke",
+     "Cardiovascular Diseases",
+     "American Heart Association",
+     "Risk Factors",
+     "Forecasting",
+     "Adult",
+     "Female",
+     "Male",
+     "Middle Aged"
+    ],
+    "condition": "CARDIOVASCULAR"
+   }
+  },
+  {
+   "key": "pmid_40397766",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=40397766",
+   "sha": "03d0427e8ded718b36a497bd6cffe6d3ae0c6a7d07c49ad5ed463d11f020647c",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "40397766",
+    "journal": "Diabetes Care",
+    "doi": "10.2337/dca24-0118",
+    "mesh": [
+     "Humans",
+     "Diabetes Mellitus, Type 2",
+     "Hypertension",
+     "Female",
+     "Male",
+     "Middle Aged",
+     "United States",
+     "Prospective Studies",
+     "Adult",
+     "Aged",
+     "Nutrition Surveys",
+     "Proportional Hazards Models"
+    ],
+    "condition": "DIABETES"
+   }
+  },
+  {
+   "key": "pmid_41351134",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=41351134",
+   "sha": "b495db33f68072e036acaded3e14844370f268262fe578cec7f12520ea415956",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "41351134",
+    "journal": "Mil Med Res",
+    "doi": "10.1186/s40779-025-00674-4",
+    "mesh": [
+     "Humans",
+     "Female",
+     "Male",
+     "Diabetes Mellitus, Type 2",
+     "Risk Factors",
+     "Life Expectancy",
+     "Middle Aged",
+     "United Kingdom",
+     "Aged",
+     "Cohort Studies",
+     "United States",
+     "China"
+    ],
+    "condition": "DIABETES"
+   }
+  },
+  {
+   "key": "pmid_37406880",
+   "customer": null,
+   "date": "2023-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=37406880",
+   "sha": "36226afcc471726741094e912030d41f698458bf52fb1528ec9d22ec1e08feaf",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "37406880",
+    "journal": "Can J Diabetes",
+    "doi": "10.1016/j.jcjd.2023.06.004",
+    "mesh": [
+     "Aged",
+     "Humans",
+     "United States",
+     "Diabetes Mellitus, Type 2",
+     "Coffee",
+     "Overweight",
+     "Medicare",
+     "Risk Factors",
+     "Diet",
+     "Obesity",
+     "Incidence"
+    ],
+    "condition": "DIABETES"
+   }
+  },
+  {
+   "key": "pmid_31777280",
+   "customer": null,
+   "date": "2020-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=31777280",
+   "sha": "b0ed58011876fcd693fc66142146b0ad9a1434f425a64fb437991eab37732164",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "31777280",
+    "journal": "J Diabetes Sci Technol",
+    "doi": "10.1177/1932296819889640",
+    "mesh": [
+     "Aged",
+     "Baltimore",
+     "Biomarkers",
+     "Blood Glucose",
+     "Blood Glucose Self-Monitoring",
+     "Cell Phone",
+     "Diabetes Mellitus, Type 2",
+     "Female",
+     "Glycemic Control",
+     "Humans",
+     "Hypoglycemia",
+     "Hypoglycemic Agents"
+    ],
+    "condition": "DIABETES"
+   }
+  },
+  {
+   "key": "pmid_39369018",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=39369018",
+   "sha": "0b510acb9dd31ba0444c79ea89a1b098697f9ba7528b0ef11cf272e75a6749c9",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "39369018",
+    "journal": "Nat Commun",
+    "doi": "10.1038/s41467-024-52960-9",
+    "mesh": [
+     "Adult",
+     "Aged",
+     "Female",
+     "Humans",
+     "Male",
+     "Middle Aged",
+     "Diabetes Mellitus, Type 2",
+     "Electronic Health Records",
+     "Ethnicity",
+     "Florida",
+     "Hospitalization",
+     "Machine Learning"
+    ],
+    "condition": "DIABETES"
+   }
+  },
+  {
+   "key": "pmid_34366606",
+   "customer": null,
+   "date": "2021-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=34366606",
+   "sha": "ea71665366efe91e6db0e6bd13d6a83bdd32f2b81ba046173f6474f2e6326d40",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "34366606",
+    "journal": "World J Gastroenterol",
+    "doi": "10.3748/wjg.v27.i27.4298",
+    "mesh": [
+     "Gastrointestinal Neoplasms",
+     "Humans",
+     "Incidence",
+     "Pancreas",
+     "Pancreatic Neoplasms",
+     "Risk Factors",
+     "United States"
+    ],
+    "condition": "CANCER"
+   }
+  },
+  {
+   "key": "pmid_31727680",
+   "customer": null,
+   "date": "2020-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=31727680",
+   "sha": "e40f50410c1b6bfba6c2c6bc8c6b0d7aefcce66b776897272c1dc7fa43e8334a",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "31727680",
+    "journal": "Cold Spring Harb Perspect Med",
+    "doi": "10.1101/cshperspect.a034819",
+    "mesh": [
+     "Acquired Immunodeficiency Syndrome",
+     "Adult",
+     "Child",
+     "Developed Countries",
+     "Environmental Exposure",
+     "Humans",
+     "Immunosuppression Therapy",
+     "Incidence",
+     "Leukemia",
+     "Lymphoma, Non-Hodgkin",
+     "Neoplasms",
+     "Risk Factors"
+    ],
+    "condition": "CANCER"
+   }
+  },
+  {
+   "key": "pmid_31394082",
+   "customer": null,
+   "date": "2020-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=31394082",
+   "sha": "037dd0e27d5fe20157be671c4ed7fb9d3040958be945b8b9c2e397a8f8236768",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "31394082",
+    "journal": "Gastroenterology",
+    "doi": "10.1053/j.gastro.2019.07.055",
+    "mesh": [
+     "Age Factors",
+     "Age of Onset",
+     "Colonic Neoplasms",
+     "Early Detection of Cancer",
+     "Humans",
+     "Incidence",
+     "Life Style",
+     "Mass Screening",
+     "Patient Selection",
+     "Practice Guidelines as Topic",
+     "Rectal Neoplasms",
+     "Risk Assessment"
+    ],
+    "condition": "CANCER"
+   }
+  },
+  {
+   "key": "pmid_34053631",
+   "customer": null,
+   "date": "2021-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=34053631",
+   "sha": "aab7554d6834b7e29a6fcc39820e87787f29ffb4adc99ad62abbc3575f681bbf",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "34053631",
+    "journal": "Gastrointest Endosc Clin N Am",
+    "doi": "10.1016/j.giec.2021.03.001",
+    "mesh": [
+     "Adult",
+     "Helicobacter Infections",
+     "Helicobacter pylori",
+     "Humans",
+     "Incidence",
+     "Male",
+     "Risk Factors",
+     "Stomach Neoplasms",
+     "United States"
+    ],
+    "condition": "CANCER"
+   }
+  },
+  {
+   "key": "pmid_37940410",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=37940410",
+   "sha": "7a4ef9184172615d917b0c39139f3fe47284ae33d14e64df433f67dad183fa04",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "37940410",
+    "journal": "Clin Lung Cancer",
+    "doi": "10.1016/j.cllc.2023.10.007",
+    "mesh": [
+     "Humans",
+     "Male",
+     "Female",
+     "United States",
+     "Lung Neoplasms",
+     "Risk Factors",
+     "Sex Factors",
+     "Forecasting"
+    ],
+    "condition": "CANCER"
+   }
+  },
+  {
+   "key": "pmid_34332805",
+   "customer": null,
+   "date": "2021-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=34332805",
+   "sha": "2f0e0b54ae10a7066fe894446166e94cb8c7c3c2047a1a200768bb9742bf2ae0",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "34332805",
+    "journal": "J Am Coll Cardiol",
+    "doi": "10.1016/j.jacc.2021.06.011",
+    "mesh": [
+     "Cardiology",
+     "Cardiometabolic Risk Factors",
+     "Clinical Decision Rules",
+     "Coronary Artery Disease",
+     "Diet Therapy",
+     "Humans",
+     "Hydroxymethylglutaryl-CoA Reductase Inhibitors",
+     "Hypertriglyceridemia",
+     "Nutrition Policy",
+     "Patient Care Management",
+     "Risk Assessment",
+     "Risk Reduction Behavior"
+    ],
+    "condition": "HYPERLIPIDEMIA"
+   }
+  },
+  {
+   "key": "pmid_38185212",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=38185212",
+   "sha": "eadf21410733e4c373bb3b6311e937e3390f1eb7a182689db2b8d5b7e5c6f865",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "38185212",
+    "journal": "J Vasc Surg",
+    "doi": "10.1016/j.jvs.2023.12.046",
+    "mesh": [
+     "Humans",
+     "Male",
+     "Female",
+     "United States",
+     "Aortic Aneurysm, Abdominal",
+     "Risk Factors",
+     "Prevalence",
+     "Machine Learning",
+     "Patient Care",
+     "Hyperlipidemias",
+     "Mass Screening",
+     "Ultrasonography"
+    ],
+    "condition": "HYPERLIPIDEMIA"
+   }
+  },
+  {
+   "key": "pmid_38677159",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=38677159",
+   "sha": "5a008d95b1da212d9d26ddb108b1a8ef33ae5898057e1fdc91ebe7cee6993290",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "38677159",
+    "journal": "Atherosclerosis",
+    "doi": "10.1016/j.atherosclerosis.2024.117541",
+    "mesh": [
+     "Humans",
+     "Cost-Benefit Analysis",
+     "Hyperlipoproteinemia Type II",
+     "Genetic Testing",
+     "Adult",
+     "United States",
+     "Male",
+     "Female",
+     "Markov Chains",
+     "Young Adult",
+     "Genetic Predisposition to Disease",
+     "Models, Economic"
+    ],
+    "condition": "HYPERLIPIDEMIA"
+   }
+  },
+  {
+   "key": "pmid_41064875",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=41064875",
+   "sha": "393ae99dcda544b29fae05645ffa413d6e91fec47cbece64ce7593f745e162c2",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "41064875",
+    "journal": "Circ Cardiovasc Qual Outcomes",
+    "doi": "10.1161/CIRCOUTCOMES.125.012143",
+    "mesh": [
+     "Humans",
+     "United States",
+     "Aged",
+     "Female",
+     "Male",
+     "Medicare Part C",
+     "Diabetes Mellitus",
+     "Aged, 80 and over",
+     "Cardiovascular Diseases",
+     "Hyperlipidemias",
+     "Heart Disease Risk Factors",
+     "Risk Assessment"
+    ],
+    "condition": "HYPERLIPIDEMIA"
+   }
+  },
+  {
+   "key": "pmid_34930280",
+   "customer": null,
+   "date": "2021-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=34930280",
+   "sha": "65410a3485e4ae7764406755acc237ff10546346cc3d853f8ff016d0c7188f84",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "34930280",
+    "journal": "Lipids Health Dis",
+    "doi": "10.1186/s12944-021-01614-6",
+    "mesh": [
+     "Blood Glucose",
+     "Diabetes Mellitus",
+     "Glycated Hemoglobin",
+     "Humans",
+     "Hypertriglyceridemia",
+     "Insulin",
+     "Male",
+     "Middle Aged",
+     "Nutrition Surveys",
+     "Risk Factors",
+     "Triglycerides",
+     "United States"
+    ],
+    "condition": "HYPERLIPIDEMIA"
+   }
+  },
+  {
+   "key": "pmid_39881352",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=39881352",
+   "sha": "d0c7ec5564cda68f8b2d0c080e3baad3e903ce98a52c448faa2b1a04a50ab5c9",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "39881352",
+    "journal": "Cardiovasc Diabetol",
+    "doi": "10.1186/s12933-025-02591-1",
+    "mesh": [
+     "Humans",
+     "Nutrition Surveys",
+     "Machine Learning",
+     "Male",
+     "Female",
+     "Hypertension",
+     "Middle Aged",
+     "Risk Assessment",
+     "United States",
+     "Blood Glucose",
+     "Biomarkers",
+     "Triglycerides"
+    ],
+    "condition": "OBESITY"
+   }
+  },
+  {
+   "key": "pmid_32487284",
+   "customer": null,
+   "date": "2020-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=32487284",
+   "sha": "aefde1530bc0bb035d9f14a9ef1bf235dce07b2c504856454f4f448818e0d485",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "32487284",
+    "journal": "NCHS Data Brief",
+    "doi": null,
+    "mesh": [
+     "Adult",
+     "Age Factors",
+     "Ethnicity",
+     "Female",
+     "Humans",
+     "Male",
+     "Middle Aged",
+     "Obesity",
+     "Obesity, Morbid",
+     "Prevalence",
+     "Risk Factors",
+     "Sex Factors"
+    ],
+    "condition": "OBESITY"
+   }
+  },
+  {
+   "key": "pmid_39780176",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=39780176",
+   "sha": "1cf8492e534f2ff18672787986e18b3dd4632bf17b42ca4a6978cfefd2f07d40",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "39780176",
+    "journal": "Cardiovasc Diabetol",
+    "doi": "10.1186/s12933-024-02571-x",
+    "mesh": [
+     "Humans",
+     "Middle Aged",
+     "Male",
+     "Female",
+     "Triglycerides",
+     "China",
+     "Risk Assessment",
+     "Biomarkers",
+     "Hypertension",
+     "Aged",
+     "Obesity",
+     "Nutrition Surveys"
+    ],
+    "condition": "OBESITY"
+   }
+  },
+  {
+   "key": "pmid_40841630",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=40841630",
+   "sha": "c0d935740f7fb0b4190e14a2e73638aa8179916174bb6251e52d021efd6b3f23",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "40841630",
+    "journal": "Cardiovasc Diabetol",
+    "doi": "10.1186/s12933-025-02902-6",
+    "mesh": [
+     "Humans",
+     "Nutrition Surveys",
+     "Male",
+     "Cardiovascular Diseases",
+     "Female",
+     "Metabolic Syndrome",
+     "Middle Aged",
+     "United States",
+     "Risk Assessment",
+     "Predictive Value of Tests",
+     "Adult",
+     "Prognosis"
+    ],
+    "condition": "OBESITY"
+   }
+  },
+  {
+   "key": "pmid_39920683",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=39920683",
+   "sha": "6a837cdd4a53f11943962a24bf811840e89f74a35ff0a5c885531e99ad6ea331",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "39920683",
+    "journal": "Cardiovasc Diabetol",
+    "doi": "10.1186/s12933-025-02604-z",
+    "mesh": [
+     "Humans",
+     "Male",
+     "Female",
+     "Middle Aged",
+     "Risk Assessment",
+     "Cardiovascular Diseases",
+     "Blood Glucose",
+     "Triglycerides",
+     "Biomarkers",
+     "Predictive Value of Tests",
+     "Prognosis",
+     "Nutrition Surveys"
+    ],
+    "condition": "OBESITY"
+   }
+  },
+  {
+   "key": "pmid_36104471",
+   "customer": null,
+   "date": "2023-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=36104471",
+   "sha": "cde7b73f7a894fb11dd671b428f5695f05b26670921c3f7ca5524b90dc19d735",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "36104471",
+    "journal": "Neurol Sci",
+    "doi": "10.1007/s10072-022-06392-2",
+    "mesh": [
+     "Humans",
+     "United States",
+     "Adolescent",
+     "Young Adult",
+     "Adult",
+     "Middle Aged",
+     "Aged",
+     "Aged, 80 and over",
+     "Endarterectomy, Carotid",
+     "Algorithms",
+     "Pulmonary Disease, Chronic Obstructive",
+     "Machine Learning"
+    ],
+    "condition": "CHRONIC_RESP"
+   }
+  },
+  {
+   "key": "pmid_32502591",
+   "customer": null,
+   "date": "2020-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=32502591",
+   "sha": "869f16b5ac22c9a388688b09085270e59250cbf58ee2c933f42d49a17aaae2f5",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "32502591",
+    "journal": "Chest",
+    "doi": "10.1016/j.chest.2020.05.555",
+    "mesh": [
+     "Acute Disease",
+     "Bronchitis",
+     "Comorbidity",
+     "Disease Progression",
+     "Electric Power Supplies",
+     "Female",
+     "Health Status Indicators",
+     "Hospital Costs",
+     "Hospitalization",
+     "Humans",
+     "Male",
+     "Middle Aged"
+    ],
+    "condition": "CHRONIC_RESP"
+   }
+  },
+  {
+   "key": "pmid_39606713",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=39606713",
+   "sha": "d324931c6f64ae21de7c28b2c9276094e1af2a9a5c033adc7f0e5ab37cf2dd8d",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "39606713",
+    "journal": "Int J Chron Obstruct Pulmon Dis",
+    "doi": "10.2147/COPD.S486447",
+    "mesh": [
+     "Humans",
+     "Cross-Sectional Studies",
+     "Male",
+     "Nutrition Surveys",
+     "Female",
+     "Spirometry",
+     "Middle Aged",
+     "United States",
+     "Exercise",
+     "Aged",
+     "Risk Factors",
+     "Pulmonary Disease, Chronic Obstructive"
+    ],
+    "condition": "CHRONIC_RESP"
+   }
+  },
+  {
+   "key": "pmid_41124163",
+   "customer": null,
+   "date": "2025-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=41124163",
+   "sha": "83e38a0349af9bc276616372369f125ca3eec4d9ee5072bd0738caee5ab9c4c0",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "41124163",
+    "journal": "PLoS One",
+    "doi": "10.1371/journal.pone.0334922",
+    "mesh": [
+     "Humans",
+     "Pulmonary Disease, Chronic Obstructive",
+     "Male",
+     "Female",
+     "Middle Aged",
+     "Cross-Sectional Studies",
+     "Adult",
+     "Nutrition Surveys",
+     "Aged",
+     "Obesity",
+     "Prevalence",
+     "ROC Curve"
+    ],
+    "condition": "CHRONIC_RESP"
+   }
+  },
+  {
+   "key": "pmid_37727915",
+   "customer": null,
+   "date": "2024-01-01",
+   "doc_type": "LITERATURE",
+   "uri": "abfss://silver@insdatalake.dfs.core.windows.net/literature/literature.jsonl#pmid=37727915",
+   "sha": "dac73b0c3094042a066e5127467702eef6fa3059de556d664b9cebda8febbec9",
+   "mime": "application/json",
+   "classification": "PUBLIC",
+   "meta": {
+    "pmid": "37727915",
+    "journal": "Urol J",
+    "doi": "10.22037/uj.v20i.7644",
+    "mesh": [
+     "Humans",
+     "Pulmonary Disease, Chronic Obstructive",
+     "Urinary Bladder Neoplasms",
+     "Male",
+     "SEER Program",
+     "Female",
+     "Aged",
+     "Middle Aged",
+     "Risk Assessment",
+     "United States",
+     "Risk Factors",
+     "Aged, 80 and over"
+    ],
+    "condition": "CHRONIC_RESP"
+   }
+  }
+ ],
+ "zips": [
+  [
+   "31904",
+   "Columbus",
+   "GA",
+   "13215",
+   1.0
+  ],
+  [
+   "31909",
+   "Columbus",
+   "GA",
+   "13215",
+   1.0
+  ],
+  [
+   "31901",
+   "Columbus",
+   "GA",
+   "13215",
+   1.0
+  ],
+  [
+   "35203",
+   "Birmingham",
+   "AL",
+   "01073",
+   1.0
+  ],
+  [
+   "32803",
+   "Orlando",
+   "FL",
+   "12095",
+   1.0
+  ],
+  [
+   "07302",
+   "Jersey City",
+   "NJ",
+   "34017",
+   1.0
+  ],
+  [
+   "08817",
+   "Edison",
+   "NJ",
+   "34023",
+   1.0
+  ],
+  [
+   "12345",
+   "Schenectady",
+   "NY",
+   "36093",
+   1.0
+  ],
+  [
+   "10577",
+   "Purchase",
+   "NY",
+   "36119",
+   1.0
+  ]
+ ],
+ "nlp": [
+  {
+   "doc_key": "aps_c2_2024",
+   "customer_id": 2,
+   "condition_code": "CANCER",
+   "negated": 1,
+   "confidence": 0.7
+  },
+  {
+   "doc_key": "aps_c2_2024",
+   "customer_id": 2,
+   "condition_code": "CARDIOVASCULAR",
+   "negated": 1,
+   "confidence": 0.7
+  },
+  {
+   "doc_key": "aps_c2_2024",
+   "customer_id": 2,
+   "condition_code": "CHRONIC_RESP",
+   "negated": 1,
+   "confidence": 0.7
+  },
+  {
+   "doc_key": "aps_c2_2024",
+   "customer_id": 2,
+   "condition_code": "DIABETES",
+   "negated": 0,
+   "confidence": 0.85
+  },
+  {
+   "doc_key": "aps_c2_2024",
+   "customer_id": 2,
+   "condition_code": "HYPERLIPIDEMIA",
+   "negated": 0,
+   "confidence": 0.85
+  },
+  {
+   "doc_key": "aps_c2_2024",
+   "customer_id": 2,
+   "condition_code": "OBESITY",
+   "negated": 0,
+   "confidence": 0.85
+  },
+  {
+   "doc_key": "aps_c7_2023",
+   "customer_id": 7,
+   "condition_code": "CANCER",
+   "negated": 1,
+   "confidence": 0.7
+  },
+  {
+   "doc_key": "aps_c7_2023",
+   "customer_id": 7,
+   "condition_code": "CARDIOVASCULAR",
+   "negated": 0,
+   "confidence": 0.85
+  },
+  {
+   "doc_key": "aps_c7_2023",
+   "customer_id": 7,
+   "condition_code": "CHRONIC_RESP",
+   "negated": 1,
+   "confidence": 0.7
+  },
+  {
+   "doc_key": "aps_c7_2023",
+   "customer_id": 7,
+   "condition_code": "DIABETES",
+   "negated": 0,
+   "confidence": 0.85
+  },
+  {
+   "doc_key": "uw_c1_2020",
+   "customer_id": 1,
+   "condition_code": "CARDIOVASCULAR",
+   "negated": 1,
+   "confidence": 0.7
+  },
+  {
+   "doc_key": "uw_c1_2020",
+   "customer_id": 1,
+   "condition_code": "CHRONIC_RESP",
+   "negated": 0,
+   "confidence": 0.85
+  },
+  {
+   "doc_key": "uw_c1_2020",
+   "customer_id": 1,
+   "condition_code": "DIABETES",
+   "negated": 1,
+   "confidence": 0.7
+  },
+  {
+   "doc_key": "aps_c13_2026",
+   "customer_id": 13,
+   "condition_code": "DIABETES",
+   "negated": 1,
+   "confidence": 0.7
+  },
+  {
+   "doc_key": "aps_c13_2026",
+   "customer_id": 13,
+   "condition_code": "HYPERLIPIDEMIA",
+   "negated": 1,
+   "confidence": 0.7
+  }
+ ],
+ "weekly": [
+  {
+   "customer_id": 2,
+   "week_start": "2026-09-07",
+   "factor_code": "SHORT_SLEEP",
+   "value": 5.57
+  },
+  {
+   "customer_id": 2,
+   "week_start": "2026-09-07",
+   "factor_code": "PHYS_INACTIVITY",
+   "value": 5338.0
+  },
+  {
+   "customer_id": 2,
+   "week_start": "2026-09-14",
+   "factor_code": "SHORT_SLEEP",
+   "value": 5.31
+  },
+  {
+   "customer_id": 2,
+   "week_start": "2026-09-14",
+   "factor_code": "PHYS_INACTIVITY",
+   "value": 5058.0
+  },
+  {
+   "customer_id": 2,
+   "week_start": "2026-09-21",
+   "factor_code": "SHORT_SLEEP",
+   "value": 5.57
+  },
+  {
+   "customer_id": 2,
+   "week_start": "2026-09-21",
+   "factor_code": "PHYS_INACTIVITY",
+   "value": 5673.0
+  },
+  {
+   "customer_id": 2,
+   "week_start": "2026-09-28",
+   "factor_code": "SHORT_SLEEP",
+   "value": 5.69
+  },
+  {
+   "customer_id": 2,
+   "week_start": "2026-09-28",
+   "factor_code": "PHYS_INACTIVITY",
+   "value": 5129.0
+  },
+  {
+   "customer_id": 1,
+   "week_start": "2026-09-07",
+   "factor_code": "SHORT_SLEEP",
+   "value": 7.34
+  },
+  {
+   "customer_id": 1,
+   "week_start": "2026-09-07",
+   "factor_code": "PHYS_INACTIVITY",
+   "value": 8067.0
+  },
+  {
+   "customer_id": 1,
+   "week_start": "2026-09-14",
+   "factor_code": "SHORT_SLEEP",
+   "value": 7.01
+  },
+  {
+   "customer_id": 1,
+   "week_start": "2026-09-14",
+   "factor_code": "PHYS_INACTIVITY",
+   "value": 8194.0
+  },
+  {
+   "customer_id": 1,
+   "week_start": "2026-09-21",
+   "factor_code": "SHORT_SLEEP",
+   "value": 7.07
+  },
+  {
+   "customer_id": 1,
+   "week_start": "2026-09-21",
+   "factor_code": "PHYS_INACTIVITY",
+   "value": 8690.0
+  },
+  {
+   "customer_id": 1,
+   "week_start": "2026-09-28",
+   "factor_code": "SHORT_SLEEP",
+   "value": 7.59
+  },
+  {
+   "customer_id": 1,
+   "week_start": "2026-09-28",
+   "factor_code": "PHYS_INACTIVITY",
+   "value": 8400.0
+  }
+ ]
+}

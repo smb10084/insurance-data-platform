@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00020, age 51. Reason for visit: insurance medical examination.
+Mild seasonal allergies. Biopsy negative for malignancy. Exercises three times weekly. Reports occasional low back pain. BMI 30 at today's visit. Hyperlipidemia on atorvastatin 40 mg. Family history of high cholesterol.
+Plan: follow up in 12 months.

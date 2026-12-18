@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01182, age 30. Reason for visit: insurance medical examination.
+BMI 24, normal weight. Biopsy negative for malignancy. Non-smoker. Hypertension controlled on lisinopril 10 mg. Lungs clear to auscultation. A1c 9.0% at last visit. Mild seasonal allergies. Family history of type 2 diabetes.
+Plan: follow up in 12 months.

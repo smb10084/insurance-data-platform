@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    actor C as Customer
+    participant A as Quote app (App Service)
+    participant D as Azure Database for MySQL
+    C->>A: Request quote (ZIP 31904, DOB, plan HEALTH / HOSP-BASE)
+    A->>D: SELECT CountyFIPS FROM v_customer_county / ZipCounty (PK lookup)
+    D-->>A: 13215 (Muscogee, GA)
+    A->>D: SELECT RateAdjID, Factor FROM mv_current_rate WHERE plan and county (PK lookup)
+    D-->>A: RateAdjID, Factor
+    A->>D: SELECT drivers FROM mv_county_features WHERE CountyFIPS (PK lookup)
+    D-->>A: smoking, inactivity, age 65+ ...
+    A->>A: premium = base x factor
+    A->>D: INSERT INTO Quote (OFFERED, QuotedModalPremium, RateAdjID)
+    D-->>A: QuoteID
+    A-->>C: Premium, factor and the county drivers behind it
+    Note over D: Nightly: refresh mv_current_rate<br/>Monthly: move old quotes to QuoteArchive

@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00932, age 64. Reason for visit: insurance medical examination.
+Hyperlipidemia on atorvastatin 40 mg. Exercises three times weekly. ECG consistent with normal sinus rhythm. Status post stent placement to the LAD in 2020. No obesity.
+Plan: follow up in 12 months.

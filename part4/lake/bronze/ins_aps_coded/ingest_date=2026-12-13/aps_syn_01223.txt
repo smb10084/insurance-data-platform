@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01223, age 37. Reason for visit: insurance medical examination.
+Exercises three times weekly. ECG consistent with normal sinus rhythm. Reports occasional low back pain. Lungs clear, no shortness of breath. Melanoma excised from the back in 2022. On evolocumab (Repatha) for familial hypercholesterolemia.
+Plan: follow up in 12 months.

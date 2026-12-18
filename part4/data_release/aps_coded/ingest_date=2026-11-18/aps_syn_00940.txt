@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00940, age 50. Reason for visit: insurance medical examination.
+ECG consistent with normal sinus rhythm. Stent not indicated at this time. Prostate cancer under active surveillance. BMI 23, normal weight. Family history of type 2 diabetes. Reports occasional low back pain.
+Plan: follow up in 12 months.

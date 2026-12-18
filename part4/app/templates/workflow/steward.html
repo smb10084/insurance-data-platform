@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Data pipeline{% endblock %}
+{% block content %}
+<h1>Data pipeline</h1><p class="sub">The scheduler runs the pipeline every night; it also runs when a new file lands in the bronze zone. You can start it here.</p>
+<div class="grid g21" style="margin-bottom:16px"><div class="card"><h2>Pipeline runs</h2><table><tr><th>Run</th><th>Started</th><th>Trigger</th><th>Status</th><th>Summary</th></tr>
+{% for r in runs %}<tr><td><a href="{% url 'steward_run_detail' r.id %}">{{ r.id }}</a></td><td>{{ r.started_at|date:"M j H:i" }}</td><td>{{ r.trigger }}</td><td><span class="badge {% if r.status == 'CANDIDATE' %}b-warn{% elif r.status == 'NO_CHANGE' %}b-ok{% elif r.status in 'BLOCKED FAILED REJECTED' %}b-bad{% endif %}">{{ r.status }}</span></td><td class="small">{{ r.summary }}</td></tr>{% empty %}<tr><td colspan="5" class="muted">No runs yet.</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Run now</h2><form method="post" action="{% url 'steward_run' %}">{% csrf_token %}<p><input type="checkbox" name="force" value="1"> re-train even if no input changed</p><button class="btn">Run pipeline</button></form>
+{% if tasks %}<h3>Data-quality tasks</h3>{% for t in tasks %}<p class="flag bad small">{{ t.note }}</p>{% endfor %}{% endif %}</div></div>
+<div class="grid g2"><div class="card"><h2>Latest data-quality checks</h2><table><tr><th>Asset</th><th>Rule</th><th class="n">Failed</th><th>Result</th></tr>{% for d in dq %}<tr><td>{{ d.asset_id }} {{ d.asset.source_id }}</td><td>{{ d.rule_name }}</td><td class="n">{{ d.failed_records }}</td><td><span class="badge {% if d.passed %}b-ok{% else %}b-warn{% endif %}">{{ d.passed|yesno:"pass,finding" }}</span></td></tr>{% endfor %}</table></div>
+<div><div class="card" style="margin-bottom:16px"><h2>Sources (DataSource)</h2><table><tr><th>Code</th><th>Name</th><th>Class.</th><th class="n">Assets</th></tr>{% for s in sources %}<tr><td>{{ s.source_code }}</td><td class="small">{{ s.source_name }}</td><td>{{ s.classification }}</td><td class="n">{{ s.assets }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Business rules</h2><table>{% for r in rules %}<tr><td class="small">{{ r.rule_code }}</td><td class="n">{{ r.value|floatformat:"-4" }}</td><td class="small muted">{{ r.owner }}</td></tr>{% endfor %}</table></div></div></div>
+{% endblock %}

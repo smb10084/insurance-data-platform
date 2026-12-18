@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00087, age 62. Reason for visit: insurance medical examination.
+BMI 23, normal weight. Mild seasonal allergies. Reports occasional low back pain. Emphysema seen on chest CT.
+Plan: follow up in 12 months.

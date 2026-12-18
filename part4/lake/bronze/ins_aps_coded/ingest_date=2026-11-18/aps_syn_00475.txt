@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00475, age 51. Reason for visit: insurance medical examination.
+Blood pressure 118/76. Obesity with BMI of 33. No history of coronary disease. Diabetes managed with glipizide.
+Plan: follow up in 12 months.

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Get a quote{% endblock %}
+{% block content %}
+<h1>Get a quote</h1><p class="sub">Hospital indemnity pays a fixed amount for each hospital admission; the optional critical-illness rider pays a lump sum on first diagnosis of a covered illness.</p>
+<div class="grid g21"><div class="card">
+<form method="post" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+<div class="grid g2"><p>{{ form.first_name.label_tag }}{{ form.first_name }}{{ form.first_name.errors }}</p><p>{{ form.last_name.label_tag }}{{ form.last_name }}{{ form.last_name.errors }}</p></div>
+<div class="grid g2"><p>{{ form.dob.label_tag }}{{ form.dob }}{{ form.dob.errors }}</p><p>{{ form.email.label_tag }}{{ form.email }}</p></div>
+<p>{{ form.county.label_tag }}{{ form.county }}<span class="helptext">{{ form.county.help_text }}</span>{{ form.county.errors }}</p>
+<div class="grid g2"><p>{{ form.coverage_start.label_tag }}{{ form.coverage_start }}</p><p>{{ form.hosp_benefit.label_tag }}{{ form.hosp_benefit }}</p></div>
+<p>{{ form.ci_amount.label_tag }}{{ form.ci_amount }}</p>
+<p>{{ form.tobacco }} <span>{{ form.tobacco.label }}</span></p>
+{% if form.account %}<p>{{ form.account.label_tag }}{{ form.account }}</p>{% endif %}
+<button class="btn">Show my price</button></form></div>
+<div class="card"><h2>How the price is set</h2>
+<p class="small">1. A filed base rate for your age band and the benefits you choose.</p>
+<p class="small">2. A county factor between 0.90 and 1.10, set by our chronic-disease model from public county statistics (CDC PLACES and County Health Rankings) and approved by an actuary.</p>
+<p class="small">3. Nothing about your own health is used for the quote. Health questions come later, in the application.</p>
+<p class="small muted">A quote is valid for 30 days.</p></div></div>
+{% endblock %}

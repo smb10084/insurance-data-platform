@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}{{ m }}{% endblock %}
+{% block content %}
+<h1>Condition-from-text model v{{ m.version }} <span class="badge {% if m.status == 'APPROVED' %}b-ok{% elif m.status == 'CANDIDATE' %}b-warn{% else %}b-bad{% endif %}">{{ m.status }}</span></h1>
+<p class="sub">{{ m.algorithm }} &middot; trained {{ m.trained_at|date:"M j, Y H:i" }} on {{ met.train_docs }} labelled statements through {{ met.trained_through }} &middot; vocabulary {{ met.vocabulary }} terms{% if met.champion %} &middot; champion {{ met.champion }}{% endif %}{% if run %} &middot; <a href="{% url 'steward_run_detail' run.id %}">pipeline run {{ run.id }}</a>{% endif %}</p>
+{% if met.note %}<div class="card" style="margin-bottom:16px"><p>{{ met.note }}</p>{% if met.monitoring %}<p class="small muted">Monitoring before re-training: the champion scored macro-F1 {{ met.monitoring.macro_f1 }} on the {{ met.monitoring.n }} new statements.</p>{% endif %}</div>{% endif %}
+<div class="grid g2" style="margin-bottom:16px">
+<div class="card"><h2>Accuracy (macro-F1, six conditions)</h2><table><tr><th>Test set</th><th class="n">Statements</th><th class="n">This version</th><th class="n">Champion</th></tr>
+{% for label, f1, cf1, n in rows %}<tr><td>{{ label }}</td><td class="n">{{ n }}</td><td class="n">{{ f1 }}</td><td class="n">{{ cf1|default:"-" }}</td></tr>{% endfor %}
+<tr><td>Keyword dictionary (baseline), all test</td><td></td><td class="n">{{ dict_f1 }}</td><td></td></tr></table>
+<p class="small muted">Labels are the ICD-10 codes delivered with each statement. Test statements are fixed by a hash and never used for training.</p></div>
+<div class="card"><h2>Automatic gates</h2><table><tr><th>Gate</th><th>Detail</th><th>Result</th></tr>{% for g in gates %}<tr><td>{{ g.gate }}</td><td class="small">{{ g.detail }}</td><td><span class="badge {% if g.passed %}b-ok{% else %}b-bad{% endif %}">{{ g.passed|yesno:"pass,FAIL" }}</span></td></tr>{% empty %}<tr><td colspan="3" class="muted">Initial version (no champion to compare).</td></tr>{% endfor %}</table></div></div>
+<div class="card" style="margin-bottom:16px"><h2>Recall by condition (all test statements)</h2><table><tr><th>Condition</th><th class="n">This version</th><th class="n">Champion</th><th class="n">Dictionary</th><th class="n">Precision</th></tr>
+{% for c, v, cv, dv in per %}<tr><td>{{ c }}</td><td class="n">{{ v.recall }}</td><td class="n">{{ cv.recall|default:"-" }}</td><td class="n">{{ dv.recall }}</td><td class="n">{{ v.precision }}</td></tr>{% endfor %}</table></div>
+{% if m.status == "CANDIDATE" %}<div class="card" style="margin-bottom:16px"><h2>Decision</h2><form method="post">{% csrf_token %}<p><label>Note <input name="note" size="60" value="Reviewed gates and recall by condition."></label></p>
+<button class="btn" name="action" value="approve">Approve model</button> <button class="btn danger" name="action" value="reject">Reject</button></form></div>{% endif %}
+{% if met.approved_by %}<p class="small">Approved by {{ met.approved_by }} on {{ met.approved_at }}: {{ met.approval_note }}</p>{% endif %}
+{% if events %}{% include "workflow/_timeline.html" %}{% endif %}
+{% endblock %}

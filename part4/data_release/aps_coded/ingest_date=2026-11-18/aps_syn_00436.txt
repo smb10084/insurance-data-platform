@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00436, age 51. Reason for visit: insurance medical examination.
+BMI 20, normal weight. Blood pressure 118/76. Takes a daily multivitamin.
+Plan: follow up in 12 months.

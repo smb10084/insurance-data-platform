@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00282, age 63. Reason for visit: insurance medical examination.
+Breast carcinoma treated with lumpectomy in 2015. Atrial fibrillation on apixaban. Reports occasional low back pain. Blood pressure 118/76. Mild seasonal allergies. Denies diabetes or insulin use.
+Plan: follow up in 12 months.

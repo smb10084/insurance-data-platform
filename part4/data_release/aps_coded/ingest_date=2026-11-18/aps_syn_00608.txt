@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00608, age 42. Reason for visit: insurance medical examination.
+Blood pressure 118/76. Fasting glucose normal, not diabetic. Mild seasonal allergies. Elevated cholesterol, started rosuvastatin. Lungs clear to auscultation. Atrial fibrillation on apixaban. Mother had breast cancer at 70.
+Plan: follow up in 12 months.

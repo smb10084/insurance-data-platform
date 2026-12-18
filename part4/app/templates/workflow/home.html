@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load humanize %}
+{% block content %}
+{% if role == "CUSTOMER" %}
+<h1>Welcome, {{ user.first_name }}</h1><p class="sub">Your quotes, applications and policies.</p>
+{% if tasks %}<div class="card" style="margin-bottom:16px"><h2>To do</h2>{% for t in tasks %}<p><a class="btn" href="{{ t.link }}">{{ t.activity }}</a> <span class="muted small">{{ t.instance.business_key }} &middot; due {{ t.due_at|date:"M j" }}</span></p>{% endfor %}</div>{% endif %}
+<div class="grid g2">
+<div class="card"><h2>Quotes</h2>{% if quotes %}<table><tr><th>Quote</th><th>County</th><th class="n">Monthly</th><th>Status</th></tr>
+{% for q in quotes %}<tr><td><a href="{% url 'quote_detail' q.quote_id %}">Q-{{ q.quote_id }}</a></td><td>{{ q.county }}</td><td class="n">${{ q.quoted_modal_premium }}</td>
+<td><span class="badge {% if q.status == 'ACCEPTED' %}b-ok{% elif q.status == 'EXPIRED' %}b-bad{% else %}b-brand{% endif %}">{{ q.status }}</span>{% if q.application %} <span class="badge">{{ q.application.status }}</span>{% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No quotes yet.</p>{% endif %}<p style="margin-top:12px"><a class="btn" href="{% url 'quote_new' %}">Get a quote</a></p></div>
+<div class="card"><h2>Policies</h2>{% if policies %}<table><tr><th>Policy</th><th>Issued</th><th>Status</th></tr>{% for c in policies %}<tr><td><a href="{% url 'policy_detail' c.contract_number %}">{{ c.contract_number }}</a></td><td>{{ c.issue_date }}</td><td><span class="badge b-ok">{{ c.activity_status }}</span></td></tr>{% endfor %}</table>{% else %}<p class="muted">No policies yet.</p>{% endif %}</div>
+</div>
+{% elif role == "AGENT" %}
+<h1>My book of business</h1><p class="sub">Quotes you prepared and applications assigned to you as the licensed writing agent.</p>
+{% if tasks %}<div class="card" style="margin-bottom:16px"><h2>Work queue</h2><table>{% for t in tasks %}<tr><td>{{ t.activity }}</td><td>{{ t.instance.business_key }}</td><td>{{ t.due_at|date:"M j" }}</td><td><a href="{{ t.link }}">Open</a></td></tr>{% endfor %}</table></div>{% endif %}
+<div class="grid g2"><div class="card"><h2>Applications</h2><table><tr><th>#</th><th>Applicant</th><th>County</th><th>Status</th></tr>
+{% for a in apps %}<tr><td><a href="{% url 'quote_detail' a.quote_id %}">{{ a.id }}</a></td><td>{{ a.customer }}</td><td>{{ a.quote.county }}</td><td><span class="badge">{{ a.status }}</span>{% if a.contract_number %} <a href="{% url 'policy_detail' a.contract_number %}">{{ a.contract_number }}</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Quotes</h2><table><tr><th>Quote</th><th>Name</th><th class="n">Monthly</th><th>Status</th></tr>{% for q in quotes %}<tr><td><a href="{% url 'quote_detail' q.quote_id %}">Q-{{ q.quote_id }}</a></td><td>{{ q.request.first_name }} {{ q.request.last_name }}</td><td class="n">${{ q.quoted_modal_premium }}</td><td>{{ q.status }}</td></tr>{% empty %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}</table>
+<p style="margin-top:12px"><a class="btn" href="{% url 'quote_new' %}">New quote</a></p></div></div>
+{% else %}
+<h1>Operations overview</h1><p class="sub">Process instances by state and open tasks.</p>
+<div class="grid g2"><div class="card"><h2>Processes</h2><table><tr><th>Process</th><th>State</th><th class="n">Instances</th></tr>{% for c in counts %}<tr><td>{{ c.process }}</td><td>{{ c.state }}</td><td class="n">{{ c.n }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Open tasks</h2><table><tr><th>Activity</th><th>Role</th><th>Key</th></tr>{% for t in tasks %}<tr><td>{{ t.activity }}</td><td>{{ t.role }}</td><td><a href="{% url 'process' t.instance_id %}">{{ t.instance.business_key }}</a></td></tr>{% endfor %}</table></div></div>
+{% endif %}
+{% endblock %}

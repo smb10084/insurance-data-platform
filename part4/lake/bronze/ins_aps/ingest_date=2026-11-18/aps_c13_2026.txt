@@ -1,0 +1,6 @@
+SYNTHETIC SAMPLE - NOT REAL PATIENT DATA
+Attending Physician Statement
+Patient: Sam Ortiz (policy S-4001)
+History: 33-year-old male. Physically inactive office worker. BMI 29.8. Blood pressure 138/88.
+No diabetes. Negative for hyperlipidemia on last panel. Denies tobacco.
+Plan: increase physical activity; reassess blood pressure.

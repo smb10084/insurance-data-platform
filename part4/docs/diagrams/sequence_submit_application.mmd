@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor C as Customer / agent
+    participant V as Django view (apply)
+    participant S as policy service (transaction.atomic)
+    participant N as NLP (riskengine)
+    participant D as MySQL
+    C->>V: POST application (ZIP, declared conditions, consent, APS file, signature)
+    V->>S: submit_application(quote, ...)
+    S->>D: SELECT ZipCounty (ZIP in quoted county?)
+    S->>D: SELECT / INSERT Customer (identity match: name + DOB + ZIP)
+    S->>D: INSERT CustomerConsent (HEALTH_HISTORY)
+    S->>D: INSERT CustomerCondition (DECLARED) [trigger trg_health_consent checks consent]
+    S->>N: save file to lake bronze/ins_aps, extract conditions
+    N->>D: INSERT Document, DocumentCondition, CustomerDocument
+    S->>D: SELECT WritingNumber, License (licensed agent, NY business by NYC company)
+    S->>D: INSERT PolicyApplication
+    S->>D: SELECT evidence on file (DocumentCondition, CustomerCondition, 5-year look-back)
+    alt referred (limits, declared or undisclosed conditions)
+        S->>D: UPDATE state UW_REVIEW, INSERT WorkflowTask (UNDERWRITER), WorkflowEvent
+    else straight-through
+        S->>D: INSERT Binder, WorkflowEvent (APPROVED, BINDER_ISSUED), WorkflowTask (sign)
+    end
+    S-->>V: application
+    V-->>C: "Sent to underwriter" or "Binder ready"

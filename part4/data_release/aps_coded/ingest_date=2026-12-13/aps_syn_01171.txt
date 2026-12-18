@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01171, age 35. Reason for visit: insurance medical examination.
+Blood pressure 118/76. COPD ruled out by spirometry. No obesity. Reports occasional low back pain. Continuous glucose monitor in use, on Mounjaro.
+Plan: follow up in 12 months.

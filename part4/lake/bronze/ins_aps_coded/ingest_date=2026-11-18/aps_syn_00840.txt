@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00840, age 64. Reason for visit: insurance medical examination.
+Exercises three times weekly. Blood pressure 118/76. Denies chest pain or palpitations. Class II obesity, counselled on weight loss.
+Plan: follow up in 12 months.

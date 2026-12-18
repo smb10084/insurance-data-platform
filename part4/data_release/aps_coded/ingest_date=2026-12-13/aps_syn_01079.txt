@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01079, age 62. Reason for visit: insurance medical examination.
+Sister has obesity. Takes a daily multivitamin. Type 2 diabetes mellitus on metformin 1000 mg twice daily. Blood pressure 118/76. Lungs clear to auscultation. BMI 22, normal weight. No history of coronary disease. FEV1/FVC ratio 0.61 confirming fixed airflow obstruction. Receiving pembrolizumab (Keytruda) for lung adenocarcinoma.
+Plan: follow up in 12 months.

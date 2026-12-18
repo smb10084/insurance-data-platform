@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="880" viewBox="0 0 1000 880" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B26A00"/></marker></defs>
+<rect width="1000" height="880" fill="white"/>
+<text x="500.0" y="30" font-size="17" text-anchor="middle" fill="#111" font-weight="bold">Data architecture: external risk data and internal business data kept apart, joined only through approved factors</text>
+<rect x="20" y="48" width="470" height="182" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="255.0" y="70" font-size="15" text-anchor="middle" fill="#2E7D32" font-weight="bold">EXTERNAL RISK DATA (public, county level)</text>
+<rect x="35" y="84" width="215" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="142.5" y="108.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">CDC PLACES</text>
+<text x="142.5" y="126.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">(BRFSS prevalence)</text>
+<rect x="260" y="84" width="215" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="367.5" y="108.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">County Health Rankings</text>
+<text x="367.5" y="126.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">(+ March 2026 supplement)</text>
+<rect x="35" y="156" width="215" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="142.5" y="180.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">HUD ZIP-county</text>
+<text x="142.5" y="198.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">crosswalk</text>
+<rect x="260" y="156" width="215" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="367.5" y="189.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">PubMed metadata</text>
+<rect x="510" y="48" width="470" height="182" rx="12" fill="#FFEBEE" stroke="#C62828" stroke-width="2"/>
+<text x="745.0" y="70" font-size="15" text-anchor="middle" fill="#C62828" font-weight="bold">INTERNAL BUSINESS DATA (PHI / PII, consent)</text>
+<rect x="525" y="84" width="215" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="632.5" y="108.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">Applications, declared</text>
+<text x="632.5" y="126.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">conditions, consents</text>
+<rect x="750" y="84" width="215" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="857.5" y="108.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">Contracts, premiums,</text>
+<text x="857.5" y="126.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">parties, commissions</text>
+<rect x="525" y="156" width="215" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="632.5" y="180.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">Physician statements (text);</text>
+<text x="632.5" y="198.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">coded feed with ICD-10</text>
+<rect x="750" y="156" width="215" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="857.5" y="180.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">Payments</text>
+<text x="857.5" y="198.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">(tokens only)</text>
+<rect x="20" y="290" width="900" height="132" rx="12" fill="#F5F5F5" stroke="#3949AB" stroke-width="2"/>
+<text x="908" y="312" font-size="15" text-anchor="end" fill="#3949AB" font-weight="bold">DATA LAKE (ADLS Gen2)</text>
+<rect x="30" y="330" width="260" height="74" rx="9" fill="#EFE6D8" stroke="#333" stroke-width="1.4"/>
+<text x="160.0" y="354.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">BRONZE</text>
+<text x="160.0" y="372.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">raw, immutable,</text>
+<text x="160.0" y="390.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">SHA-256 catalogued</text>
+<rect x="340" y="330" width="260" height="74" rx="9" fill="#E0E0E0" stroke="#333" stroke-width="1.4"/>
+<text x="470.0" y="354.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">SILVER</text>
+<text x="470.0" y="372.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">conformed long format,</text>
+<text x="470.0" y="390.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">CSV + Parquet</text>
+<rect x="650" y="330" width="260" height="74" rx="9" fill="#FFF3C4" stroke="#333" stroke-width="1.4"/>
+<text x="780.0" y="354.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">GOLD</text>
+<text x="780.0" y="372.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">feature snapshot, models</text>
+<text x="780.0" y="390.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">(rate + text), proposals</text>
+<path d="M290,367 L340,367" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="315" y="322" font-size="13" text-anchor="middle" fill="#111" font-weight="normal">validate, conform</text>
+<path d="M600,367 L650,367" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="625" y="322" font-size="13" text-anchor="middle" fill="#111" font-weight="normal">latest period</text>
+<path d="M110,230 L110,330" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="118" y="262" font-size="13" text-anchor="start" fill="#111" font-weight="normal">public releases</text>
+<path d="M632,212 L632,270 L230,270 L230,330" fill="none" stroke="#444" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#a)"/>
+<text x="430" y="264" font-size="13" text-anchor="middle" fill="#111" font-weight="normal">ins_aps, ins_aps_coded (PHI)</text>
+<rect x="20" y="470" width="900" height="392" rx="12" fill="#FFF8E1" stroke="#B26A00" stroke-width="2"/>
+<text x="470" y="854" font-size="15" text-anchor="middle" fill="#B26A00" font-weight="bold">OPERATIONAL WAREHOUSE (MySQL: Part III normalized + Part IV workflow)</text>
+<rect x="340" y="512" width="260" height="70" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="470.0" y="543.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">CountyMeasure</text>
+<text x="470.0" y="561.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">(+ History, partitioned)</text>
+<rect x="650" y="512" width="260" height="70" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="780.0" y="534.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">ModelVersion: rate and</text>
+<text x="780.0" y="552.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">text models; Feature,</text>
+<text x="780.0" y="570.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">Fairness, DriftResult</text>
+<rect x="30" y="632" width="260" height="74" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="160.0" y="656.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">Document,</text>
+<text x="160.0" y="674.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">DocumentCondition</text>
+<text x="160.0" y="692.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">(ICD-10 labels, NLP tags)</text>
+<rect x="650" y="632" width="260" height="70" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="780.0" y="663.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">RateAdjustment</text>
+<text x="780.0" y="681.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">PROPOSED -&gt; APPROVED</text>
+<rect x="340" y="762" width="260" height="70" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="470.0" y="793.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">Quote, QuoteRequest,</text>
+<text x="470.0" y="811.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">PolicyApplication, Binder</text>
+<rect x="650" y="762" width="260" height="70" rx="9" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="780.0" y="793.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">Contract ...</text>
+<text x="780.0" y="811.0" font-size="15" text-anchor="middle" fill="#111" font-weight="normal">ProductionCredit</text>
+<path d="M470,404 L470,512" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="478" y="452" font-size="13" text-anchor="start" fill="#111" font-weight="normal">bulk load</text>
+<path d="M780,404 L780,512" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="788" y="452" font-size="13" text-anchor="start" fill="#111" font-weight="normal">re-train, gates</text>
+<path d="M160,404 L160,632" fill="none" stroke="#444" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#a)"/>
+<text x="168" y="440" font-size="13" text-anchor="start" fill="#111" font-weight="normal">NLP: dictionary +</text>
+<text x="168" y="456" font-size="13" text-anchor="start" fill="#111" font-weight="normal">approved text model</text>
+<path d="M290,650 L315,650 L315,607 L715,607 L715,582" fill="none" stroke="#444" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#a)"/>
+<text x="515" y="600" font-size="13" text-anchor="middle" fill="#111" font-weight="normal">ICD-10 labels re-train the text model</text>
+<path d="M780,582 L780,632" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M700,702 L575,762" fill="none" stroke="#B26A00" stroke-width="3" marker-end="url(#o)"/>
+<text x="600" y="718" font-size="13" text-anchor="end" fill="#B26A00" font-weight="bold">county factor: the only link</text>
+<text x="600" y="734" font-size="13" text-anchor="end" fill="#B26A00" font-weight="bold">between external and internal</text>
+<path d="M200,706 L340,790" fill="none" stroke="#444" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#a)"/>
+<text x="150" y="772" font-size="13" text-anchor="middle" fill="#111" font-weight="normal">non-disclosure</text>
+<text x="150" y="788" font-size="13" text-anchor="middle" fill="#111" font-weight="normal">check</text>
+<path d="M600,797 L650,797" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="625" y="788" font-size="13" text-anchor="middle" fill="#111" font-weight="normal">issue</text>
+<path d="M950,230 L950,797 L910,797" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="964" y="520" font-size="13" text-anchor="middle" fill="#111" transform="rotate(90 964 520)">applications, policies and payments written by the workflow app</text>
+</svg>

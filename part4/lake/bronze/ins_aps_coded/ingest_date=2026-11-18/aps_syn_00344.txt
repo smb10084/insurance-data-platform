@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00344, age 53. Reason for visit: insurance medical examination.
+Fasting glucose normal, not diabetic. Mild seasonal allergies. Reports occasional low back pain. Angina on exertion, managed with nitroglycerin. Denies asthma or inhaler use.
+Plan: follow up in 12 months.

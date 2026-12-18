@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00320, age 43. Reason for visit: insurance medical examination.
+Cholesterol within normal limits. ECG consistent with normal sinus rhythm. Emphysema seen on chest CT. Breast carcinoma treated with lumpectomy in 2022.
+Plan: follow up in 12 months.

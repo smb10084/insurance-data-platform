@@ -1,0 +1,51 @@
+{
+ "tests": 39,
+ "e2e_screens": 32,
+ "suites": [
+  {
+   "suite": "Pricing",
+   "n": 4,
+   "what": "Price = ratebook x approved factor; explanation adds up to the factor; issue-age rule; neutral factor for unrated counties"
+  },
+  {
+   "suite": "Underwriting, binder, payment, issue",
+   "n": 10,
+   "what": "STP and referral paths; non-disclosure from records; 5-year look-back; limits; licensing; NY company; decision needs a note; ZIP in county; declined card; no card number stored; policy rows complete"
+  },
+  {
+   "suite": "Database rules",
+   "n": 5,
+   "what": "Consent trigger, contract line-of-business trigger, CHECK on factor, illegal workflow transition, expired quote"
+  },
+  {
+   "suite": "Actuarial approval",
+   "n": 2,
+   "what": "Supersede, withdraw, retire on approval (rate models only; the text model is untouched); no retroactive effective date"
+  },
+  {
+   "suite": "NLP",
+   "n": 3,
+   "what": "Negation, experiencer, positive mention wins; Part II documents give the same tags"
+  },
+  {
+   "suite": "Features and model",
+   "n": 3,
+   "what": "Snapshot equals the Part III gold table; PSI; v2.0 refit reproduces all 376 filed factors"
+  },
+  {
+   "suite": "Pipeline",
+   "n": 4,
+   "what": "No change; bad file blocked, routed to the steward and not retried; real release re-trains v3.0 (gates, 376 proposals, explanations, actuary task), summary table takes the latest period, second run is idempotent; scheduler endpoint (token required, run recorded as SCHEDULE, quote expiry runs first)"
+  },
+  {
+   "suite": "Text model (unstructured re-training)",
+   "n": 4,
+   "what": "First coded delivery trains and approves v1.0, which tags new statements; a small familiar delivery is only monitored; the December delivery re-trains v2.0 (both trigger rules, all gates, Chief Underwriter task, champion kept until approval, rate models untouched); coded statements are linked to their labels even when the database returns no keys from a bulk insert (MySQL 8 on Azure)"
+  },
+  {
+   "suite": "ORM query counts",
+   "n": 4,
+   "what": "Underwriting queue and customer dashboard constant as data grow; N+1 vs select_related; statements per quote"
+  }
+ ]
+}

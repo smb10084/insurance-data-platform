@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00194, age 26. Reason for visit: insurance medical examination.
+Lungs clear to auscultation. Reports occasional low back pain. Mild seasonal allergies. Biopsy negative for malignancy.
+Plan: follow up in 12 months.

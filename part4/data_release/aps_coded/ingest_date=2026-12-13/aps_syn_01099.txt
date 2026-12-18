@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01099, age 46. Reason for visit: insurance medical examination.
+HFrEF with EF 32%. BMI 25, normal weight. On evolocumab (Repatha) for familial hypercholesterolemia. No personal history of cancer. ECG consistent with normal sinus rhythm. Lungs clear to auscultation.
+Plan: follow up in 12 months.

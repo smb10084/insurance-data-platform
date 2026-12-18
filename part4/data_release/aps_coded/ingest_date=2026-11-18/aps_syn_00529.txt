@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00529, age 27. Reason for visit: insurance medical examination.
+Mixed dyslipidemia managed with diet and statin. Father had a myocardial infarction at 55. Completed chemotherapy for lymphoma in 2016. No obesity. Type 2 diabetes mellitus on metformin 1000 mg twice daily. Exercises three times weekly.
+Plan: follow up in 12 months.

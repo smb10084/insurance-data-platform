@@ -1,0 +1,496 @@
+{
+ "ModelName": "county_chronic_prevalence",
+ "Version": "2.0",
+ "Algorithm": "Ridge regression per condition (scikit-learn), 14 inputs",
+ "TrainedAt": "2026-11-22T10:00:00",
+ "AsOfDate": "2026-11-22",
+ "EffectiveDate": "2027-07-01",
+ "Features": [
+  {
+   "MeasureCode": "PLACES_CHD",
+   "FeatureRole": "TARGET",
+   "SelectionReason": "Predicted outcome for CARDIOVASCULAR.",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "PLACES_DIABETES",
+   "FeatureRole": "TARGET",
+   "SelectionReason": "Predicted outcome for DIABETES.",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "PLACES_CANCER",
+   "FeatureRole": "TARGET",
+   "SelectionReason": "Predicted outcome for CANCER.",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "PLACES_HIGHCHOL",
+   "FeatureRole": "TARGET",
+   "SelectionReason": "Predicted outcome for HYPERLIPIDEMIA.",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "PLACES_OBESITY",
+   "FeatureRole": "TARGET",
+   "SelectionReason": "Predicted outcome for OBESITY.",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "PLACES_COPD",
+   "FeatureRole": "TARGET",
+   "SelectionReason": "Predicted outcome for CHRONIC_RESP.",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "PLACES_SMOKING",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Changeable risk factor (spec diagram); kept, VIF 12.8; overlap handled by ridge shrinkage.",
+   "Importance": 0.45185
+  },
+  {
+   "MeasureCode": "PLACES_BINGE",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Changeable risk factor (spec diagram); kept, VIF 4.7.",
+   "Importance": 0.13509
+  },
+  {
+   "MeasureCode": "PLACES_LPA",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Changeable risk factor (spec diagram); kept, VIF 14.7; overlap handled by ridge shrinkage.",
+   "Importance": 0.08426
+  },
+  {
+   "MeasureCode": "PLACES_SLEEP",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Changeable risk factor (spec diagram); kept, VIF 2.9.",
+   "Importance": 0.01122
+  },
+  {
+   "MeasureCode": "PLACES_DEPRESSION",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Changeable risk factor (spec diagram); kept, VIF 3.5.",
+   "Importance": 0.03897
+  },
+  {
+   "MeasureCode": "CHR_AGE65",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 2.6.",
+   "Importance": 0.6941
+  },
+  {
+   "MeasureCode": "CHR_RURAL",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 3.7.",
+   "Importance": 0.00496
+  },
+  {
+   "MeasureCode": "CHR_INCOME",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 7.0.",
+   "Importance": 0.09395
+  },
+  {
+   "MeasureCode": "CHR_CHILD_POVERTY",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 7.2.",
+   "Importance": 0.03813
+  },
+  {
+   "MeasureCode": "CHR_UNINSURED",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 2.5.",
+   "Importance": 0.00428
+  },
+  {
+   "MeasureCode": "CHR_PM25",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 1.9.",
+   "Importance": 0.0036
+  },
+  {
+   "MeasureCode": "CHR_FOOD_ENV",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 2.7.",
+   "Importance": 0.01076
+  },
+  {
+   "MeasureCode": "CHR_FOOD_INSECURE",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 6.6.",
+   "Importance": 0.03814
+  },
+  {
+   "MeasureCode": "CHR_EXERCISE_ACCESS",
+   "FeatureRole": "FEATURE",
+   "SelectionReason": "Social / environmental factor (spec diagram); kept, VIF 2.7.",
+   "Importance": 0.00308
+  },
+  {
+   "MeasureCode": "PLACES_BPHIGH",
+   "FeatureRole": "DROPPED",
+   "SelectionReason": "Dropped: highest VIF of all candidates and a clinical condition on the causal path (lifestyle -> high blood pressure -> ",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "CHR_LIFE_EXP",
+   "FeatureRole": "EXCLUDED",
+   "SelectionReason": "Outcome, not a cause: life expectancy is itself driven by the conditions being predicted (target leakage).",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "PLACES_STROKE",
+   "FeatureRole": "EXCLUDED",
+   "SelectionReason": "Another chronic outcome (cardiovascular); using it would predict one outcome from another.",
+   "Importance": null
+  },
+  {
+   "MeasureCode": "PLACES_ASTHMA",
+   "FeatureRole": "EXCLUDED",
+   "SelectionReason": "Another chronic outcome (respiratory); using it would predict one outcome from another.",
+   "Importance": null
+  }
+ ],
+ "Fairness": [
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q1 (lowest)",
+   "ConditionCode": "CARDIOVASCULAR",
+   "Counties": 94,
+   "MeanResidual": 0.0039,
+   "MAE": 0.2584,
+   "MeanRateFactor": 1.0284
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q1 (lowest)",
+   "ConditionCode": "DIABETES",
+   "Counties": 94,
+   "MeanResidual": 0.0418,
+   "MAE": 0.527,
+   "MeanRateFactor": 1.0284
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q1 (lowest)",
+   "ConditionCode": "CANCER",
+   "Counties": 94,
+   "MeanResidual": -0.0177,
+   "MAE": 0.3324,
+   "MeanRateFactor": 1.0284
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q1 (lowest)",
+   "ConditionCode": "HYPERLIPIDEMIA",
+   "Counties": 94,
+   "MeanResidual": -0.0285,
+   "MAE": 0.8888,
+   "MeanRateFactor": 1.0284
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q1 (lowest)",
+   "ConditionCode": "OBESITY",
+   "Counties": 94,
+   "MeanResidual": -0.1684,
+   "MAE": 1.5063,
+   "MeanRateFactor": 1.0284
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q1 (lowest)",
+   "ConditionCode": "CHRONIC_RESP",
+   "Counties": 94,
+   "MeanResidual": 0.005,
+   "MAE": 0.2915,
+   "MeanRateFactor": 1.0284
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q2",
+   "ConditionCode": "CARDIOVASCULAR",
+   "Counties": 94,
+   "MeanResidual": 0.0147,
+   "MAE": 0.2469,
+   "MeanRateFactor": 1.0106
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q2",
+   "ConditionCode": "DIABETES",
+   "Counties": 94,
+   "MeanResidual": -0.1359,
+   "MAE": 0.4326,
+   "MeanRateFactor": 1.0106
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q2",
+   "ConditionCode": "CANCER",
+   "Counties": 94,
+   "MeanResidual": 0.032,
+   "MAE": 0.3159,
+   "MeanRateFactor": 1.0106
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q2",
+   "ConditionCode": "HYPERLIPIDEMIA",
+   "Counties": 94,
+   "MeanResidual": 0.0601,
+   "MAE": 1.042,
+   "MeanRateFactor": 1.0106
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q2",
+   "ConditionCode": "OBESITY",
+   "Counties": 94,
+   "MeanResidual": 0.0216,
+   "MAE": 2.115,
+   "MeanRateFactor": 1.0106
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q2",
+   "ConditionCode": "CHRONIC_RESP",
+   "Counties": 94,
+   "MeanResidual": 0.0309,
+   "MAE": 0.2957,
+   "MeanRateFactor": 1.0106
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q3",
+   "ConditionCode": "CARDIOVASCULAR",
+   "Counties": 94,
+   "MeanResidual": -0.0242,
+   "MAE": 0.2017,
+   "MeanRateFactor": 0.9919
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q3",
+   "ConditionCode": "DIABETES",
+   "Counties": 94,
+   "MeanResidual": 0.0316,
+   "MAE": 0.4405,
+   "MeanRateFactor": 0.9919
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q3",
+   "ConditionCode": "CANCER",
+   "Counties": 94,
+   "MeanResidual": -0.0141,
+   "MAE": 0.2619,
+   "MeanRateFactor": 0.9919
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q3",
+   "ConditionCode": "HYPERLIPIDEMIA",
+   "Counties": 94,
+   "MeanResidual": -0.2265,
+   "MAE": 1.0493,
+   "MeanRateFactor": 0.9919
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q3",
+   "ConditionCode": "OBESITY",
+   "Counties": 94,
+   "MeanResidual": -0.0252,
+   "MAE": 1.8426,
+   "MeanRateFactor": 0.9919
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q3",
+   "ConditionCode": "CHRONIC_RESP",
+   "Counties": 94,
+   "MeanResidual": -0.0319,
+   "MAE": 0.2291,
+   "MeanRateFactor": 0.9919
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q4 (highest)",
+   "ConditionCode": "CARDIOVASCULAR",
+   "Counties": 94,
+   "MeanResidual": -0.0019,
+   "MAE": 0.2131,
+   "MeanRateFactor": 0.9681
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q4 (highest)",
+   "ConditionCode": "DIABETES",
+   "Counties": 94,
+   "MeanResidual": 0.0805,
+   "MAE": 0.6383,
+   "MeanRateFactor": 0.9681
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q4 (highest)",
+   "ConditionCode": "CANCER",
+   "Counties": 94,
+   "MeanResidual": -0.015,
+   "MAE": 0.2996,
+   "MeanRateFactor": 0.9681
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q4 (highest)",
+   "ConditionCode": "HYPERLIPIDEMIA",
+   "Counties": 94,
+   "MeanResidual": 0.1026,
+   "MAE": 1.3427,
+   "MeanRateFactor": 0.9681
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q4 (highest)",
+   "ConditionCode": "OBESITY",
+   "Counties": 94,
+   "MeanResidual": 0.1903,
+   "MAE": 2.1811,
+   "MeanRateFactor": 0.9681
+  },
+  {
+   "GroupAttribute": "INCOME_QUARTILE",
+   "GroupValue": "Q4 (highest)",
+   "ConditionCode": "CHRONIC_RESP",
+   "Counties": 94,
+   "MeanResidual": -0.0162,
+   "MAE": 0.2454,
+   "MeanRateFactor": 0.9681
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "RURAL",
+   "ConditionCode": "CARDIOVASCULAR",
+   "Counties": 221,
+   "MeanResidual": -0.0035,
+   "MAE": 0.2236,
+   "MeanRateFactor": 1.015
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "RURAL",
+   "ConditionCode": "DIABETES",
+   "Counties": 221,
+   "MeanResidual": -0.0049,
+   "MAE": 0.4553,
+   "MeanRateFactor": 1.015
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "RURAL",
+   "ConditionCode": "CANCER",
+   "Counties": 221,
+   "MeanResidual": -0.0082,
+   "MAE": 0.2902,
+   "MeanRateFactor": 1.015
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "RURAL",
+   "ConditionCode": "HYPERLIPIDEMIA",
+   "Counties": 221,
+   "MeanResidual": -0.0028,
+   "MAE": 0.9162,
+   "MeanRateFactor": 1.015
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "RURAL",
+   "ConditionCode": "OBESITY",
+   "Counties": 221,
+   "MeanResidual": -0.1237,
+   "MAE": 1.8208,
+   "MeanRateFactor": 1.015
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "RURAL",
+   "ConditionCode": "CHRONIC_RESP",
+   "Counties": 221,
+   "MeanResidual": -0.0013,
+   "MAE": 0.2683,
+   "MeanRateFactor": 1.015
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "URBAN",
+   "ConditionCode": "CARDIOVASCULAR",
+   "Counties": 155,
+   "MeanResidual": 0.0004,
+   "MAE": 0.2392,
+   "MeanRateFactor": 0.9779
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "URBAN",
+   "ConditionCode": "DIABETES",
+   "Counties": 155,
+   "MeanResidual": 0.018,
+   "MAE": 0.5871,
+   "MeanRateFactor": 0.9779
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "URBAN",
+   "ConditionCode": "CANCER",
+   "Counties": 155,
+   "MeanResidual": 0.0026,
+   "MAE": 0.3199,
+   "MeanRateFactor": 0.9779
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "URBAN",
+   "ConditionCode": "HYPERLIPIDEMIA",
+   "Counties": 155,
+   "MeanResidual": -0.052,
+   "MAE": 1.3152,
+   "MeanRateFactor": 0.9779
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "URBAN",
+   "ConditionCode": "OBESITY",
+   "Counties": 155,
+   "MeanResidual": 0.1876,
+   "MAE": 2.0403,
+   "MeanRateFactor": 0.9779
+  },
+  {
+   "GroupAttribute": "RURALITY",
+   "GroupValue": "URBAN",
+   "ConditionCode": "CHRONIC_RESP",
+   "Counties": 155,
+   "MeanResidual": -0.0055,
+   "MAE": 0.2614,
+   "MeanRateFactor": 0.9779
+  }
+ ],
+ "Metrics": {
+  "counties": 376,
+  "conditions": 6,
+  "cv": "5-fold random and leave-one-state-out",
+  "r2_cv": 0.901,
+  "mae_cv": 0.717,
+  "r2_loso": 0.787,
+  "mae_loso": 1.029,
+  "socioeconomic_inputs": true,
+  "protected_attributes_used": false,
+  "rate_factor_bounds": [
+   0.9,
+   1.1
+  ],
+  "reviewed_by": "Model Risk Committee (pending)"
+ }
+}

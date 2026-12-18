@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00684, age 63. Reason for visit: insurance medical examination.
+Denies asthma or inhaler use. Biopsy negative for malignancy. Exercises three times weekly. Lungs clear to auscultation. Takes a daily multivitamin. BMI 32 at today's visit.
+Plan: follow up in 12 months.

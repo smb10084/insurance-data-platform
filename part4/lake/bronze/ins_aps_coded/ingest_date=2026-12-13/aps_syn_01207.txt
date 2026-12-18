@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01207, age 45. Reason for visit: insurance medical examination.
+Receiving pembrolizumab (Keytruda) for lung adenocarcinoma. ECG consistent with normal sinus rhythm. On evolocumab (Repatha) for familial hypercholesterolemia. No obesity. Denies asthma or inhaler use. Reports occasional low back pain.
+Plan: follow up in 12 months.

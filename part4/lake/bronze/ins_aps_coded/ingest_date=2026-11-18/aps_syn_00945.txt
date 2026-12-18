@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00945, age 30. Reason for visit: insurance medical examination.
+Blood pressure 118/76. Reports occasional low back pain. Mild seasonal allergies. Family history of high cholesterol. History of coronary artery disease, stable on aspirin. Asthma, uses albuterol inhaler as needed. Class II obesity, counselled on weight loss.
+Plan: follow up in 12 months.

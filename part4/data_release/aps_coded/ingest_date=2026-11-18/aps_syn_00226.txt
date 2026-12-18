@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00226, age 59. Reason for visit: insurance medical examination.
+Lungs clear, no shortness of breath. Non-smoker. Mixed dyslipidemia managed with diet and statin. Diabetic peripheral neuropathy noted on exam. Denies chest pain or palpitations.
+Plan: follow up in 12 months.

@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00084, age 39. Reason for visit: insurance medical examination.
+Completed chemotherapy for lymphoma in 2018. BMI 31 at today's visit. Takes a daily multivitamin. COPD ruled out by spirometry. Mild seasonal allergies. Reports occasional low back pain.
+Plan: follow up in 12 months.

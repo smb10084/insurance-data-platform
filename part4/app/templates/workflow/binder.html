@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load humanize %}{% block title %}Binder {{ b.binder_number }}{% endblock %}
+{% block content %}
+<h1>Binder {{ b.binder_number }} <span class="badge {% if b.status == 'SIGNED' %}b-ok{% else %}b-brand{% endif %}">{{ b.status }}</span></h1>
+<p class="sub">{{ app.customer }} &middot; valid until {{ b.valid_until|date:"M j, Y" }}</p>
+<div class="grid g2"><div class="card"><h2>Terms</h2><table>
+<tr><td>Plan</td><td>{{ b.terms.plan }}</td></tr><tr><td>Hospital benefit</td><td>${{ b.terms.hosp_benefit|intcomma }} per admission</td></tr>
+<tr><td>Critical-illness rider</td><td>{% if b.terms.ci_amount %}${{ b.terms.ci_amount|intcomma }}{% else %}none{% endif %}</td></tr>
+<tr><td>Monthly premium</td><td>${{ b.terms.monthly_premium|floatformat:2 }}</td></tr><tr><td>Coverage start</td><td>{{ b.terms.coverage_start }}</td></tr>
+<tr><td>Exclusions</td><td>{% for e in b.terms.exclusions %}{{ e }}{% if not forloop.last %}, {% endif %}{% empty %}none{% endfor %}</td></tr></table>
+<p class="small" style="margin-top:10px">{{ b.terms.condition }}</p>
+{% if app.decision_by and app.decision_by != "rules-engine" %}<p class="small muted">Underwriting: {{ app.decision }} by {{ app.decision_by }}.</p>{% elif app.uw_route == "STP" %}<p class="small muted">Approved straight through by the rules engine.</p>{% endif %}</div>
+<div>
+{% if b.status == "ISSUED" %}<div class="card"><h2>1. Sign the binder</h2><form method="post">{% csrf_token %}{{ sign.non_field_errors }}<p>{{ sign.typed_name.label_tag }}{{ sign.typed_name }}</p><p>{{ sign.agree }} {{ sign.agree.label }}</p><button class="btn" name="sign" value="1">Sign</button></form></div>
+{% elif b.status == "SIGNED" and app.status != "ISSUED" %}<div class="card"><h2>2. Pay the first premium (${{ r.total_modal_premium }})</h2><p class="small muted">Signed by {{ b.signed_name }} on {{ b.signed_at|date:"M j, Y H:i" }}</p>
+<form method="post" autocomplete="off">{% csrf_token %}{{ pay.non_field_errors }}{{ pay.method }}<p style="margin-top:8px">{{ pay.number.label_tag }}{{ pay.number }}<span class="helptext">{{ pay.number.help_text }}</span></p><button class="btn" name="pay" value="1">Pay and issue policy</button></form>
+{% if payments %}<h3>Attempts</h3><table>{% for p in payments %}<tr><td>{{ p.created_at|date:"M j H:i" }}</td><td>{{ p.method }} ending {{ p.last4 }}</td><td><span class="badge {% if p.status == 'CAPTURED' %}b-ok{% else %}b-bad{% endif %}">{{ p.status }}</span></td></tr>{% endfor %}</table>{% endif %}</div>
+{% else %}<div class="card"><h2>Done</h2><p>Policy <a href="{% url 'policy_detail' app.contract_number %}">{{ app.contract_number }}</a> is issued.</p></div>{% endif %}
+</div></div>
+{% endblock %}

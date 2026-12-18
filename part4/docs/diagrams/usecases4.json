@@ -1,0 +1,93 @@
+[
+ {
+  "id": "UC-Q1",
+  "name": "Request a quote",
+  "actors": "Customer, agent",
+  "rules": "ratebook x approved county factor; explanation stored",
+  "data": "Quote, QuoteRequest, RatebookRate, RateAdjustment, CountyFactorDriver"
+ },
+ {
+  "id": "UC-Q2",
+  "name": "Explain the price",
+  "actors": "Customer, agent",
+  "rules": "extends UC-Q1: top county drivers vs the 376-county average",
+  "data": "CountyFactorDriver, Measure"
+ },
+ {
+  "id": "UC-Q3",
+  "name": "Accept the quote",
+  "actors": "Customer, agent",
+  "rules": "within QUOTE_VALID_DAYS, else EXPIRED",
+  "data": "Quote.Status, WorkflowEvent"
+ },
+ {
+  "id": "UC-A1",
+  "name": "Apply and declare health",
+  "actors": "Customer, agent",
+  "rules": "identity match, consent, declared conditions, licensed agent assigned",
+  "data": "Customer, CustomerConsent, CustomerCondition, PolicyApplication"
+ },
+ {
+  "id": "UC-A2",
+  "name": "Provide medical evidence",
+  "actors": "Customer, physician",
+  "rules": "included by UC-A1 when uploaded; NLP tags conditions",
+  "data": "Document, DocumentCondition, CustomerDocument (lake bronze)"
+ },
+ {
+  "id": "UC-U1",
+  "name": "Underwrite the application",
+  "actors": "Rules engine, underwriter",
+  "rules": "STP or referral; non-disclosure check; decision with note",
+  "data": "PolicyApplication, WorkflowTask, WorkflowEvent"
+ },
+ {
+  "id": "UC-B1",
+  "name": "Receive and sign the binder",
+  "actors": "Customer, agent",
+  "rules": "typed-name e-signature within BINDER_VALID_DAYS",
+  "data": "Binder"
+ },
+ {
+  "id": "UC-P1",
+  "name": "Pay the first premium",
+  "actors": "Customer, payment gateway",
+  "rules": "tokenized card / ACH; decline handled",
+  "data": "PaymentTransaction, Contract.PaymentToken"
+ },
+ {
+  "id": "UC-I1",
+  "name": "Issue the policy",
+  "actors": "Policy administration",
+  "rules": "Part III tables written in one transaction; triggers check",
+  "data": "Contract, ContractBenefit, ContractPremium, ContractingPartyInRole, ProductionCredit"
+ },
+ {
+  "id": "UC-D1",
+  "name": "Ingest data and re-train",
+  "actors": "Scheduler (timer), pipeline",
+  "rules": "detect, DQ, conform, drift, re-train, gates, register",
+  "data": "DataAsset, DataQualityResult, CountyMeasure, DriftResult, ModelVersion, RateAdjustment"
+ },
+ {
+  "id": "UC-D2",
+  "name": "Resolve a data-quality block",
+  "actors": "Data steward",
+  "rules": "blocking rule failed: correct and re-land the file",
+  "data": "DataQualityResult, WorkflowTask"
+ },
+ {
+  "id": "UC-R1",
+  "name": "Approve model and county rates",
+  "actors": "Actuary",
+  "rules": "accuracy, fairness, bounds; effective date; supersede",
+  "data": "ModelVersion, RateAdjustment, mv_current_rate"
+ },
+ {
+  "id": "UC-R2",
+  "name": "Approve re-trained text model",
+  "actors": "Chief underwriter",
+  "rules": "triggered by new coded statements; no regression, better on new data, negation checks, recall floor",
+  "data": "ModelVersion, Document, DocumentCondition, WorkflowTask"
+ }
+]

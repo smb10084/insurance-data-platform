@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00701, age 27. Reason for visit: insurance medical examination.
+Diabetic peripheral neuropathy noted on exam. Non-smoker.
+Plan: follow up in 12 months.

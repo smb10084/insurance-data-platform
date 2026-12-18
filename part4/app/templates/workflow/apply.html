@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Application{% endblock %}
+{% block content %}
+<h1>Application for quote Q-{{ q.quote_id }}</h1><p class="sub">{{ q.request.first_name }} {{ q.request.last_name }} &middot; {{ q.county }} &middot; ${{ q.request.total_modal_premium }} per month</p>
+<form method="post" enctype="multipart/form-data" novalidate class="grid g21">{% csrf_token %}
+<div class="card">{{ form.non_field_errors }}
+<p>{{ form.zip_code.label_tag }}{{ form.zip_code }}</p>
+<h3>Health questions</h3><p style="font-weight:600">{{ form.conditions.label }}</p>{{ form.conditions }}
+<p style="margin-top:8px">{{ form.none_apply }} {{ form.none_apply.label }}</p>
+<p>{{ form.tobacco }} {{ form.tobacco.label }}</p>
+<h3>Authorization and evidence</h3>
+<p>{{ form.consent }} {{ form.consent.label }}</p>
+<p>{{ form.evidence.label_tag }}{{ form.evidence }}<span class="helptext">Physician statements are read by our clinical text system; negated findings ("denies chest pain") and family history are recognised.</span></p>
+<h3>Signature</h3><p>{{ form.signed_name.label_tag }}{{ form.signed_name }}</p>
+<p>{{ form.attest }} {{ form.attest.label }}{{ form.attest.errors }}</p>
+<button class="btn">Submit application</button></div>
+<div class="card"><h2>What happens next</h2><p class="small">Our rules engine checks the application at once. Applications with no declared conditions, no adverse records and benefits within the automatic limits are approved straight away and a binder is issued.</p>
+<p class="small">Other applications go to an underwriter, who sees your answers next to the medical records on file. Answers that do not match the records are a common reason for referral.</p>
+<p class="small muted">Health data are stored only with your authorization. The database itself refuses health records without an active consent.</p></div>
+</form>
+{% endblock %}

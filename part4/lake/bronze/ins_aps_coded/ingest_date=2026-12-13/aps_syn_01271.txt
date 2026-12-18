@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01271, age 42. Reason for visit: insurance medical examination.
+Mild seasonal allergies. Family history of type 2 diabetes. Lungs clear, no shortness of breath.
+Plan: follow up in 12 months.

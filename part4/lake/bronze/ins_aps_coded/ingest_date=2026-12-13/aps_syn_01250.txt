@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01250, age 24. Reason for visit: insurance medical examination.
+Blood pressure 118/76. Cholesterol within normal limits. Non-smoker. ECG consistent with normal sinus rhythm. Type 2 diabetes mellitus on metformin 1000 mg twice daily. BMI 35 at today's visit.
+Plan: follow up in 12 months.

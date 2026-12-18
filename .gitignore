@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+part4/app/staticfiles/
+part4/docs/report/_build/
+part4/docs/report/_pdf/
+part4/docs/report/_img/
+part4/docs/report/t/
+.env

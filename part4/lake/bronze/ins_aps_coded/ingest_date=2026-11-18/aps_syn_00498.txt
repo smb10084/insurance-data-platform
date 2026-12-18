@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00498, age 34. Reason for visit: insurance medical examination.
+Hyperlipidemia on atorvastatin 40 mg. ECG consistent with normal sinus rhythm. Blood pressure 118/76. Melanoma excised from the back in 2019.
+Plan: follow up in 12 months.

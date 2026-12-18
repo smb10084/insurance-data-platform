@@ -1,0 +1,26 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Supplemental Health{% endblock %} | Columbus Life & Accident</title>
+<link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{% url 'home' %}">Columbus Life &amp; Accident<small>Supplemental health insurance</small></a>
+  {% if user.is_authenticated %}
+  <nav>
+    {% if role == "CUSTOMER" %}<a href="{% url 'home' %}">My insurance</a><a href="{% url 'quote_new' %}">Get a quote</a><a href="{% url 'tasks' %}">To do</a>{% endif %}
+    {% if role == "AGENT" %}<a href="{% url 'home' %}">My book</a><a href="{% url 'quote_new' %}">New quote</a><a href="{% url 'tasks' %}">Work queue</a>{% endif %}
+    {% if role == "UNDERWRITER" %}<a href="{% url 'uw_queue' %}">Underwriting queue</a>{% endif %}
+    {% if role == "ACTUARY" %}<a href="{% url 'actuary' %}">Models &amp; rates</a>{% endif %}
+    {% if role == "STEWARD" %}<a href="{% url 'steward' %}">Data pipeline</a>{% endif %}
+    {% if user.is_superuser %}<a href="{% url 'home' %}">Overview</a><a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+  </nav>
+  <div class="user">{{ user.get_full_name|default:user.username }} &middot; {{ role|title }}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form></div>
+  {% endif %}
+</div></header>
+<main class="wrap">
+{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer>NYU CSCI-GA.2433 Database Systems, Final Project, Fall 2026 &middot; Aldakheel, Bahakeem, Weisman &middot; Demo system: customer and medical records are SYNTHETIC; county statistics are real public data (CDC PLACES, County Health Rankings).</footer>
+</body></html>

@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00390, age 64. Reason for visit: insurance medical examination.
+No personal history of cancer. Denies diabetes or insulin use. ECG consistent with normal sinus rhythm. Prior myocardial infarction in 2024. Takes a daily multivitamin. Asthma, uses albuterol inhaler as needed.
+Plan: follow up in 12 months.

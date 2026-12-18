@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01221, age 61. Reason for visit: insurance medical examination.
+Heart failure with reduced ejection fraction, on sacubitril/valsartan. Blood pressure 118/76. Asthma, uses albuterol inhaler as needed. Lungs clear to auscultation. Reports occasional low back pain. A1c 6.8% at last visit. Father had a myocardial infarction at 62.
+Plan: follow up in 12 months.

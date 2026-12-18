@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00335, age 47. Reason for visit: insurance medical examination.
+Class II obesity, counselled on weight loss. Denies chest pain or palpitations. Hyperlipidemia on atorvastatin 40 mg. Breast carcinoma treated with lumpectomy in 2016. Lungs clear to auscultation. Takes a daily multivitamin. Fasting glucose normal, not diabetic. ECG consistent with normal sinus rhythm.
+Plan: follow up in 12 months.

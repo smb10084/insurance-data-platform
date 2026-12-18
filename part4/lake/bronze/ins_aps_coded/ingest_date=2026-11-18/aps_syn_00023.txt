@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00023, age 54. Reason for visit: insurance medical examination.
+Denies asthma or inhaler use. Exercises three times weekly. ECG consistent with normal sinus rhythm. Mother had breast cancer at 70. Denies chest pain or palpitations. Mixed dyslipidemia managed with diet and statin. Non-smoker.
+Plan: follow up in 12 months.

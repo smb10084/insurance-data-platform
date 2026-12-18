@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00205, age 38. Reason for visit: insurance medical examination.
+LDL 213 mg/dL on last panel. Exercises three times weekly. No obesity. COPD ruled out by spirometry.
+Plan: follow up in 12 months.

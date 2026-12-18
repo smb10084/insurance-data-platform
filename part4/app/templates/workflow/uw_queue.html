@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Underwriting queue{% endblock %}
+{% block content %}
+<h1>Underwriting queue</h1><p class="sub">Applications the rules engine referred. Straight-through rate: {{ stp }} of {{ total }} applications.</p>
+<div class="card" style="margin-bottom:16px"><table><tr><th>Application</th><th>Applicant</th><th>County</th><th>Referred because</th><th>Waiting since</th><th></th></tr>
+{% for t in tasks %}{% with app=t.instance.quote_request.quote.application %}<tr><td>#{{ app.id }}</td><td>{{ app.customer }}</td><td>{{ t.instance.quote_request.quote.county }}</td>
+<td class="small">{{ t.note }}</td><td>{{ t.created_at|date:"M j H:i" }}</td><td><a class="btn" href="{{ t.link }}">Review</a></td></tr>{% endwith %}
+{% empty %}<tr><td colspan="6" class="muted">The queue is empty.</td></tr>{% endfor %}</table></div>
+<div class="card" style="margin-bottom:16px"><h2>Condition-from-text model (reads physician statements)</h2>
+<table><tr><th>Version</th><th>Status</th><th class="n">Macro-F1 (all test)</th><th>Trained through</th><th>Task</th></tr>
+{% for tm in text_models %}<tr><td><a href="{% url 'text_model' tm.model_id %}">v{{ tm.version }}</a></td><td><span class="badge {% if tm.status == 'APPROVED' %}b-ok{% elif tm.status == 'CANDIDATE' %}b-warn{% else %}b-bad{% endif %}">{{ tm.status }}</span></td>
+<td class="n">{{ tm.metrics.evaluation.all_test.macro_f1 }}</td><td>{{ tm.metrics.trained_through }}</td><td>{% if tm.status == 'CANDIDATE' %}<a class="btn" href="{% url 'text_model' tm.model_id %}">Review</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No text model yet.</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Recent decisions</h2><table><tr><th>#</th><th>Applicant</th><th>Decision</th><th>By</th><th>When</th></tr>{% for a in done %}<tr><td>{{ a.id }}</td><td>{{ a.customer }}</td><td><span class="badge">{{ a.decision }}</span></td><td>{{ a.decision_by }}</td><td>{{ a.decision_at|date:"M j H:i" }}</td></tr>{% empty %}<tr><td colspan="5" class="muted">None yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,827 @@
+{
+ "cases": [
+  {
+   "id": "A1",
+   "slide": "Slide 6 - Account",
+   "rel": "Account (n..n) BillingAccount",
+   "text": "WalMart, Columbus uses 3 PO boxes for FSA, Life and A&H invoices, for salaried / hourly employees.",
+   "support": "Account_BillingAccount resolves the M:N. Its key includes LineOfBusiness and EmployeeClass, so each (LOB, class) pair routes to its own PO box.",
+   "verdict": "Amended (A3)",
+   "sql": "SELECT a.AccountName, ab.LineOfBusiness, ab.EmployeeClass, b.BillingAddress1 AS bill_to FROM Account_BillingAccount ab JOIN Account a USING (AccountID) JOIN BillingAccount b USING (BillingAccountID) WHERE a.AccountID=1 ORDER BY ab.LineOfBusiness, ab.EmployeeClass",
+   "cols": [
+    "AccountName",
+    "LineOfBusiness",
+    "EmployeeClass",
+    "bill_to"
+   ],
+   "rows": [
+    [
+     "Walmart Stores - Columbus",
+     "AH",
+     "HOURLY",
+     "PO Box 1003"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "AH",
+     "SALARIED",
+     "PO Box 1003"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "FSA",
+     "HOURLY",
+     "PO Box 1001"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "FSA",
+     "SALARIED",
+     "PO Box 1001"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "LIFE",
+     "HOURLY",
+     "PO Box 1002"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "LIFE",
+     "SALARIED",
+     "PO Box 1002"
+    ]
+   ]
+  },
+  {
+   "id": "A2",
+   "slide": "Slide 6 - Account",
+   "rel": "Account (n..n) BillingAccount",
+   "text": "Keith's Garage uses 1 address for all company business. Cliff's Garage and Scott's Dry Cleaners pay Keith's Garage a fee to do their company paperwork.",
+   "support": "One BillingAccount (Keith's Garage) is linked to three Accounts: the 'many' side runs in both directions.",
+   "verdict": "Supported",
+   "sql": "SELECT b.BAcctName AS billing_account, GROUP_CONCAT(DISTINCT a.AccountName) AS accounts_billed, COUNT(DISTINCT a.AccountID) AS n_accounts FROM Account_BillingAccount ab JOIN Account a USING (AccountID) JOIN BillingAccount b USING (BillingAccountID) WHERE b.BillingAccountID=4 GROUP BY b.BAcctName",
+   "cols": [
+    "billing_account",
+    "accounts_billed",
+    "n_accounts"
+   ],
+   "rows": [
+    [
+     "Keith's Garage",
+     "Keith's Garage,Cliff's Garage,Scott's Dry Cleaners",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "A3",
+   "slide": "Slide 6 - Account",
+   "rel": "Account (n..n) Account",
+   "text": "The Archdiocese of Orlando has St. Jude's and St. Mary's Churches as members and fellow participants. St. Jude's uses the Archdiocese as its GroupMaster master and Pepsi Co. as its Flex master.",
+   "support": "AccountRelation (recursive M:N) with RelationshipType GM_MASTER, FLEX_MASTER, PARTICIPANT - one account can have different masters per system.",
+   "verdict": "Supported",
+   "sql": "SELECT m.AccountName AS account, ar.RelationshipType, r.AccountName AS related_account FROM AccountRelation ar JOIN Account m ON m.AccountID=ar.AccountID JOIN Account r ON r.AccountID=ar.RelatedAccountID ORDER BY m.AccountName, ar.RelationshipType",
+   "cols": [
+    "account",
+    "RelationshipType",
+    "related_account"
+   ],
+   "rows": [
+    [
+     "St. Jude's Church",
+     "FLEX_MASTER",
+     "Pepsi Co."
+    ],
+    [
+     "St. Jude's Church",
+     "GM_MASTER",
+     "Archdiocese of Orlando"
+    ],
+    [
+     "St. Jude's Church",
+     "PARTICIPANT",
+     "St. Mary's Church"
+    ],
+    [
+     "St. Mary's Church",
+     "GM_MASTER",
+     "Archdiocese of Orlando"
+    ]
+   ]
+  },
+  {
+   "id": "A4",
+   "slide": "Slide 6 - Account",
+   "rel": "Account (n..n) AccountAdmin",
+   "text": "WalMart, Columbus uses 3 administrators for FSA, Life and A&H invoices. A particular administrator is an FSA expert and services multiple accounts.",
+   "support": "Acct_AcctAdmin resolves the M:N with AdminRole in the key.",
+   "verdict": "Supported",
+   "sql": "SELECT ad.AdminFirstName||' '||ad.AdminLastName AS admin, ad.Specialty, a.AccountName, x.AdminRole FROM Acct_AcctAdmin x JOIN AccountAdmin ad USING (AdminID) JOIN Account a USING (AccountID) ORDER BY ad.AdminID, a.AccountName",
+   "cols": [
+    "admin",
+    "Specialty",
+    "AccountName",
+    "AdminRole"
+   ],
+   "rows": [
+    [
+     "Maria Torres",
+     "FSA",
+     "Dana's Dry Cleaning",
+     "FSA"
+    ],
+    [
+     "Maria Torres",
+     "FSA",
+     "Keith's Garage",
+     "FSA"
+    ],
+    [
+     "Maria Torres",
+     "FSA",
+     "Walmart Stores - Columbus",
+     "FSA"
+    ],
+    [
+     "Paul Nguyen",
+     "LIFE",
+     "Walmart Stores - Columbus",
+     "LIFE"
+    ],
+    [
+     "Ruth Okafor",
+     "AH",
+     "Walmart Stores - Columbus",
+     "AH"
+    ]
+   ]
+  },
+  {
+   "id": "A5",
+   "slide": "Slide 6 - Account",
+   "rel": "Account (1..n) AccountMember",
+   "text": "Keith's Garage has multiple employees. Shannon worked at Gary's Trucking (where he bought his policy), joined Keith's Garage, moonlighted at Gary's, then quit Keith's Garage and returned to Gary's, retaining his original policy. Records are kept 13 months.",
+   "support": "Account 1..n Account_Member lists every employee of Keith's Garage. Account_Member has StartDate in its key and an EndDate, so every stint is kept; EmploymentType marks moonlighting. The policy belongs to the Customer (with the payroll Account as a non-identifying FK), so it survives job changes. The ended stint stays in the TDS for 13 months after its EndDate.",
+   "verdict": "Supported",
+   "sql": "SELECT c.CustFirstName||' '||c.CustLastName AS employee, a.AccountName, m.EmploymentType, m.StartDate, COALESCE(m.EndDate,'current') AS EndDate, CASE WHEN m.EndDate IS NULL THEN 'active' WHEN date(m.EndDate,'+13 months') >= '2026-11-09' THEN 'retain in TDS' ELSE 'archive to DW' END AS retention_2026_11_09, COALESCE((SELECT GROUP_CONCAT(ContractNumber) FROM ContractingPartyInRole x WHERE x.CustomerID=m.CustomerID AND x.ContractingRole='OWNER'),'-') AS policies_owned FROM Account_Member m JOIN Account a USING (AccountID) JOIN Customer c USING (CustomerID) WHERE m.CustomerID=1 OR m.AccountID=2 ORDER BY c.CustomerID, m.StartDate",
+   "cols": [
+    "employee",
+    "AccountName",
+    "EmploymentType",
+    "StartDate",
+    "EndDate",
+    "retention_2026_11_09",
+    "policies_owned"
+   ],
+   "rows": [
+    [
+     "Shannon Lee",
+     "Gary's Trucking Co.",
+     "PRIMARY",
+     "2019-03-01",
+     "2024-05-31",
+     "archive to DW",
+     "P-3001"
+    ],
+    [
+     "Shannon Lee",
+     "Keith's Garage",
+     "PRIMARY",
+     "2024-06-01",
+     "2025-10-31",
+     "retain in TDS",
+     "P-3001"
+    ],
+    [
+     "Shannon Lee",
+     "Gary's Trucking Co.",
+     "SECONDARY",
+     "2025-01-15",
+     "2025-10-31",
+     "retain in TDS",
+     "P-3001"
+    ],
+    [
+     "Shannon Lee",
+     "Gary's Trucking Co.",
+     "PRIMARY",
+     "2025-11-01",
+     "current",
+     "active",
+     "P-3001"
+    ],
+    [
+     "Sam Ortiz",
+     "Keith's Garage",
+     "PRIMARY",
+     "2022-01-01",
+     "current",
+     "active",
+     "S-4001"
+    ]
+   ]
+  },
+  {
+   "id": "A6",
+   "slide": "Slide 6 - Account",
+   "rel": "AccountAlias",
+   "text": "Gene's Auto Parts (NJ) has GroupMaster Columbus info for Life, GroupMaster New York info for A&H and Flex info for FSA; a duplicate GroupMaster Columbus entry is also found. After consolidation: one Account and 3 + 1 alias records for review in APB.",
+   "support": "AccountAlias (weak, keyed by AliasSource + AliasID) keeps every original record unchanged, with the survival-tree rule and the APB review status.",
+   "verdict": "Supported (A8 adds MatchRule/ReviewStatus)",
+   "sql": "SELECT a.AccountID, a.AccountName, x.AliasSource, x.AliasID, x.AliasName, x.MatchRule, x.ReviewStatus FROM AccountAlias x JOIN Account a USING (AccountID) ORDER BY x.AliasSource, x.AliasID",
+   "cols": [
+    "AccountID",
+    "AccountName",
+    "AliasSource",
+    "AliasID",
+    "AliasName",
+    "MatchRule",
+    "ReviewStatus"
+   ],
+   "rows": [
+    [
+     10,
+     "Gene's Auto Parts",
+     "FLEX",
+     "F-02290",
+     "Genes Auto Parts",
+     "TAXID",
+     "CONFIRMED"
+    ],
+    [
+     10,
+     "Gene's Auto Parts",
+     "GM_COL",
+     "C-55102",
+     "GENES AUTO PARTS",
+     "TAXID",
+     "CONFIRMED"
+    ],
+    [
+     10,
+     "Gene's Auto Parts",
+     "GM_COL",
+     "C-55187",
+     "GENE'S AUTO PARTS",
+     "DUPLICATE",
+     "PENDING"
+    ],
+    [
+     10,
+     "Gene's Auto Parts",
+     "GM_NY",
+     "N-08841",
+     "Gene's Auto Parts Inc",
+     "NAME_ADDR",
+     "CONFIRMED"
+    ]
+   ]
+  },
+  {
+   "id": "A7",
+   "slide": "Slide 6 - Account",
+   "rel": "Account (CompanyCode in the logical key)",
+   "text": "Two XYZ Corp.'s at 123 Main St., Albany, NY 12345 are legitimate if one is a Columbus-based and one a NY-based group, but NOT if both are Columbus-based (or both NY-based).",
+   "support": "Alternate key UNIQUE(CompanyCode, AccountName, LocationAddress1, LocationCity, LocationState, LocationZip). The legitimate pair loads; the illegitimate one is rejected (negative test N1).",
+   "verdict": "Supported (enforced by AK)",
+   "sql": "SELECT AccountID, CompanyCode, AccountName, LocationAddress1||', '||LocationCity||', '||LocationState||' '||LocationZip AS location FROM Account WHERE AccountName='XYZ Corp.'",
+   "cols": [
+    "AccountID",
+    "CompanyCode",
+    "AccountName",
+    "location"
+   ],
+   "rows": [
+    [
+     12,
+     "COL",
+     "XYZ Corp.",
+     "123 Main St., Albany, NY 12345"
+    ],
+    [
+     13,
+     "NYC",
+     "XYZ Corp.",
+     "123 Main St., Albany, NY 12345"
+    ]
+   ]
+  },
+  {
+   "id": "S1",
+   "slide": "Slide 7 - Associate",
+   "rel": "Account (n..n) ManagerContract",
+   "text": "One associate, using a particular SitCode of a writing number, sells to and services many accounts. One account can have an Original Servicing Associate, Servicing Associate, Assisting Associate, Broker, etc.",
+   "support": "Account_Associate resolves Account M:N ManagerContract with AssociateRole in the key.",
+   "verdict": "Supported",
+   "sql": "SELECT a.AccountName, aa.AssociateRole, s.AssocFirstName AS associate, aa.WritingNumber||'/'||aa.SitCode AS sitcode FROM Account_Associate aa JOIN Account a USING (AccountID) JOIN WritingNumber w ON w.CompanyCode=aa.CompanyCode AND w.WritingNumber=aa.WritingNumber JOIN Associate s ON s.AssociateID=w.AssociateID ORDER BY a.AccountName, aa.AssociateRole",
+   "cols": [
+    "AccountName",
+    "AssociateRole",
+    "associate",
+    "sitcode"
+   ],
+   "rows": [
+    [
+     "Dana's Dry Cleaning",
+     "SERVICING",
+     "Keith",
+     "W-GA-1005/0"
+    ],
+    [
+     "Keith's Garage",
+     "SERVICING",
+     "Keith",
+     "W-GA-1005/0"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "ASSISTING",
+     "Adi",
+     "W-GA-1011/0"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "BROKER",
+     "Bob",
+     "W-GA-1014/0"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "ORIG_SERV",
+     "John",
+     "W-GA-1009/0"
+    ],
+    [
+     "Walmart Stores - Columbus",
+     "SERVICING",
+     "Luis",
+     "W-GA-1010/0"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "slide": "Slide 7 - Associate",
+   "rel": "Associate (1..n) ManagerContract",
+   "text": "Keith has many writing numbers (state licenses) and many SitCodes. SitCode0 is his formal chain Cliff/Rob/David/Gerald (DSC/RSC/SSC/TD, Georgia). His side deal with Jim in Alabama creates SitCodeA with uplines Jim/Ken/Pat/Gerald.",
+   "support": "Associate 1..n WritingNumber 1..n ManagerContract (weak). ManagerContract's recursive upline FK lets a recursive query walk each chain.",
+   "verdict": "Supported",
+   "sql": "WITH RECURSIVE chain(start, depth, cc, wn, sc, lvl) AS (SELECT m.WritingNumber||'/'||m.SitCode, 0, m.ParentCompanyCode, m.ParentWritingNumber, m.ParentSitCode, m.Level FROM ManagerContract m JOIN WritingNumber w USING (CompanyCode, WritingNumber) WHERE w.AssociateID=5 UNION ALL SELECT c.start, c.depth+1, m.ParentCompanyCode, m.ParentWritingNumber, m.ParentSitCode, m.Level FROM chain c JOIN ManagerContract m ON m.CompanyCode=c.cc AND m.WritingNumber=c.wn AND m.SitCode=c.sc) SELECT c.start AS keith_sitcode, w.LicenseState AS state, GROUP_CONCAT(s.AssocFirstName||' ('||m.Level||')', ' > ') AS upline_chain FROM chain c JOIN ManagerContract m ON m.CompanyCode=c.cc AND m.WritingNumber=c.wn AND m.SitCode=c.sc JOIN WritingNumber w2 ON w2.CompanyCode=m.CompanyCode AND w2.WritingNumber=m.WritingNumber JOIN Associate s ON s.AssociateID=w2.AssociateID JOIN WritingNumber w ON w.WritingNumber=substr(c.start,1,instr(c.start,'/')-1) GROUP BY c.start ORDER BY c.start",
+   "cols": [
+    "keith_sitcode",
+    "state",
+    "upline_chain"
+   ],
+   "rows": [
+    [
+     "W-AL-2005/A",
+     "AL",
+     "Jim (DSC) > Ken (RSC) > Pat (SSC) > Gerald (TD)"
+    ],
+    [
+     "W-GA-1005/0",
+     "GA",
+     "Cliff (DSC) > Rob (RSC) > David (SSC) > Gerald (TD)"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "slide": "Slide 7 - Associate",
+   "rel": "Commissions vs. Production Credit",
+   "text": "Every contract premium is accounted for twice: commissions follow the writing associate's SitCode chain; production credit (contests) follows the writing associate's geographical hierarchy.",
+   "support": "Premium_MgmtContract links the premium to the writing SitCode (commission chain via uplines). ProductionCredit links the same premium to the associate's home district, which rolls up through SalesHierarchy. Keith's Alabama sale (policy S-4001 via SitCodeA) pays commissions up the Alabama chain but scores production in Georgia.",
+   "verdict": "Supported",
+   "sql": "WITH RECURSIVE up(cc,wn,sc,lvl,n) AS (SELECT pm.CompanyCode, pm.WritingNumber, pm.SitCode, 'writer', 0 FROM Premium_MgmtContract pm WHERE pm.ContractNumber='S-4001' UNION ALL SELECT m.ParentCompanyCode, m.ParentWritingNumber, m.ParentSitCode, m.Level, up.n+1 FROM up JOIN ManagerContract m ON m.CompanyCode=up.cc AND m.WritingNumber=up.wn AND m.SitCode=up.sc WHERE m.ParentSitCode IS NOT NULL), geo(id,n) AS (SELECT HierUnitID, 0 FROM ProductionCredit WHERE ContractNumber='S-4001' UNION ALL SELECT h.ParentUnitID, geo.n+1 FROM geo JOIN SalesHierarchy h ON h.HierUnitID=geo.id WHERE h.ParentUnitID IS NOT NULL) SELECT 'COMMISSION (SitCode chain)' AS accounting, GROUP_CONCAT(s.AssocFirstName||'@'||w.LicenseState, ' > ') AS path FROM (SELECT * FROM up ORDER BY n) u JOIN WritingNumber w ON w.CompanyCode=u.cc AND w.WritingNumber=u.wn JOIN Associate s ON s.AssociateID=w.AssociateID UNION ALL SELECT 'PRODUCTION CREDIT (geography)', GROUP_CONCAT(h.UnitName||' ['||h.UnitLevel||']', ' > ') FROM (SELECT * FROM geo ORDER BY n) g JOIN SalesHierarchy h ON h.HierUnitID=g.id",
+   "cols": [
+    "accounting",
+    "path"
+   ],
+   "rows": [
+    [
+     "COMMISSION (SitCode chain)",
+     "Keith@AL > Jim@AL > Ken@AL > Pat@AL > Gerald@GA"
+    ],
+    [
+     "PRODUCTION CREDIT (geography)",
+     "Atlanta Metro [DISTRICT] > Atlanta [REGION] > North Georgia [DIVISION] > Georgia [STATEOP] > Southeast [TERRITORY]"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "slide": "Slide 7 - Associate",
+   "rel": "Associate (n..n) Associate",
+   "text": "Associate - Broker; Associate - Recruiter.",
+   "support": "AssocRelation (recursive M:N) with RelationType.",
+   "verdict": "Supported",
+   "sql": "SELECT a.AssocFirstName AS associate, r.RelationType, b.AssocFirstName AS related_associate, r.RelationTypeDate FROM AssocRelation r JOIN Associate a ON a.AssociateID=r.AssociateID JOIN Associate b ON b.AssociateID=r.RelatedAssociateID",
+   "cols": [
+    "associate",
+    "RelationType",
+    "related_associate",
+    "RelationTypeDate"
+   ],
+   "rows": [
+    [
+     "Keith",
+     "RECRUITED_BY",
+     "Cliff",
+     "2015-01-01"
+    ],
+    [
+     "Bob",
+     "BROKER_FOR",
+     "Luis",
+     "2020-01-01"
+    ]
+   ]
+  },
+  {
+   "id": "K1",
+   "slide": "Slide 8 - Contract",
+   "rel": "Contract (1..n, 1..n) ContractPremium",
+   "text": "Year 1: John sells Keith, a bachelor, a policy. Year 2: Luis takes over John's area; Keith marries and Luis adds his wife. Year 3: Adi takes over; Keith has twins and Adi adds the children. One contract has multiple benefits and each benefit has multiple premiums.",
+   "support": "Contract 1..n ContractBenefit (weak, BenefitSeq) 1..n ContractPremium (weak). Each benefit records the SitCode that sold it, and Premium_MgmtContract credits each premium to its own writer, so John keeps credit for the base benefit.",
+   "verdict": "Amended (A5)",
+   "sql": "SELECT cb.BenefitSeq, cb.AddedDate, cb.PlanName, s.AssocFirstName AS sold_by, cp.PremiumCode, cp.ModalPremium, COALESCE(cp.EndDate,'active') AS premium_end, (SELECT GROUP_CONCAT(c.CustFirstName) FROM BenefitForBenefitingParty b JOIN Customer c USING (CustomerID) WHERE b.ContractNumber=cb.ContractNumber AND b.BenefitSeq=cb.BenefitSeq) AS covers FROM ContractBenefit cb JOIN ContractPremium cp USING (ContractNumber, BenefitSeq) JOIN WritingNumber w ON w.CompanyCode=cb.WritingCompanyCode AND w.WritingNumber=cb.WritingNumber JOIN Associate s ON s.AssociateID=w.AssociateID WHERE cb.ContractNumber='K-1001' ORDER BY cb.BenefitSeq, cp.PremiumCode",
+   "cols": [
+    "BenefitSeq",
+    "AddedDate",
+    "PlanName",
+    "sold_by",
+    "PremiumCode",
+    "ModalPremium",
+    "premium_end",
+    "covers"
+   ],
+   "rows": [
+    [
+     1,
+     "2024-03-15",
+     "ACC-BASE",
+     "John",
+     "P01",
+     32.5,
+     "2025-03-14",
+     "Keith"
+    ],
+    [
+     1,
+     "2024-03-15",
+     "ACC-BASE",
+     "John",
+     "P02",
+     34.1,
+     "active",
+     "Keith"
+    ],
+    [
+     2,
+     "2025-05-20",
+     "SPOUSE-RIDER",
+     "Luis",
+     "P01",
+     18,
+     "active",
+     "Anna"
+    ],
+    [
+     3,
+     "2026-03-01",
+     "CHILD-RIDER",
+     "Adi",
+     "P01",
+     9,
+     "active",
+     "Ben,Bella"
+    ],
+    [
+     3,
+     "2026-03-01",
+     "CHILD-RIDER",
+     "Adi",
+     "P02",
+     9,
+     "active",
+     "Ben,Bella"
+    ]
+   ]
+  },
+  {
+   "id": "U1",
+   "slide": "Slide 9 - Customer",
+   "rel": "Customer (n..n) Customer",
+   "text": "Daddy Warbucks gets a health policy for his son and family. He sets up his trust fund to fund the policy. He also gets the dread disease rider, for his son only.",
+   "support": "CustomerRelation (recursive M:N): parent of son, grantor of trust, son's spouse and child. The trust is itself a Customer of PartyType TRUST.",
+   "verdict": "Amended (A1, A2)",
+   "sql": "SELECT COALESCE(a.CustFirstName||' '||a.CustLastName, a.PartyName) AS party, r.RelationToCustomer, COALESCE(b.CustFirstName||' '||b.CustLastName, b.PartyName) AS related_party, b.PartyType FROM CustomerRelation r JOIN Customer a ON a.CustomerID=r.CustomerID JOIN Customer b ON b.CustomerID=r.RelatedCustomerID WHERE a.CustLastName='Warbucks' ORDER BY a.CustomerID",
+   "cols": [
+    "party",
+    "RelationToCustomer",
+    "related_party",
+    "PartyType"
+   ],
+   "rows": [
+    [
+     "Oliver Warbucks",
+     "PARENT_OF",
+     "James Warbucks",
+     "PERSON"
+    ],
+    [
+     "Oliver Warbucks",
+     "GRANTOR_OF",
+     "Warbucks Family Trust",
+     "TRUST"
+    ],
+    [
+     "James Warbucks",
+     "SPOUSE",
+     "Grace Warbucks",
+     "PERSON"
+    ],
+    [
+     "James Warbucks",
+     "PARENT_OF",
+     "Lily Warbucks",
+     "PERSON"
+    ]
+   ]
+  },
+  {
+   "id": "U2",
+   "slide": "Slide 9 - Customer",
+   "rel": "Customer (n..n) Contract",
+   "text": "Daddy Warbucks is the owner of the health policy; his trust is the payer. Daddy also has a life policy for himself.",
+   "support": "ContractingPartyInRole resolves Customer M:N Contract with role OWNER / PAYER / INSURED.",
+   "verdict": "Amended (A2 - a trust has no DOB, so the name+DOB key could not hold it)",
+   "sql": "SELECT cp.ContractNumber, c.PlanName, cp.ContractingRole, COALESCE(u.CustFirstName||' '||u.CustLastName, u.PartyName) AS party, u.PartyType FROM ContractingPartyInRole cp JOIN Contract c USING (ContractNumber) JOIN Customer u USING (CustomerID) WHERE cp.ContractNumber IN ('H-2001','L-2002') ORDER BY cp.ContractNumber, cp.ContractingRole",
+   "cols": [
+    "ContractNumber",
+    "PlanName",
+    "ContractingRole",
+    "party",
+    "PartyType"
+   ],
+   "rows": [
+    [
+     "H-2001",
+     "HOSP-BASE",
+     "OWNER",
+     "Oliver Warbucks",
+     "PERSON"
+    ],
+    [
+     "H-2001",
+     "HOSP-BASE",
+     "PAYER",
+     "Warbucks Family Trust",
+     "TRUST"
+    ],
+    [
+     "L-2002",
+     "TERM20",
+     "INSURED",
+     "Oliver Warbucks",
+     "PERSON"
+    ],
+    [
+     "L-2002",
+     "TERM20",
+     "OWNER",
+     "Oliver Warbucks",
+     "PERSON"
+    ],
+    [
+     "L-2002",
+     "TERM20",
+     "PAYER",
+     "Oliver Warbucks",
+     "PERSON"
+    ]
+   ]
+  },
+  {
+   "id": "U3",
+   "slide": "Slide 9 - Customer",
+   "rel": "Customer (n..n) ContractBenefit",
+   "text": "The son and family are the beneficiaries (covered parties) of Daddy's health policy; the dread disease rider covers the son only. The son also carries accident insurance for himself and his family.",
+   "support": "BenefitForBenefitingParty resolves Customer M:N ContractBenefit, so coverage is defined per benefit (base vs. rider), independently of who owns or pays.",
+   "verdict": "Supported",
+   "sql": "SELECT b.ContractNumber, cb.PlanName AS benefit, GROUP_CONCAT(c.CustFirstName, ', ') AS covered_parties, (SELECT COALESCE(o.CustFirstName, o.PartyName) FROM ContractingPartyInRole x JOIN Customer o USING (CustomerID) WHERE x.ContractNumber=b.ContractNumber AND x.ContractingRole='OWNER') AS owner FROM BenefitForBenefitingParty b JOIN ContractBenefit cb USING (ContractNumber, BenefitSeq) JOIN Customer c USING (CustomerID) WHERE b.PartyRole='COVERED' AND b.ContractNumber IN ('H-2001','A-2003') GROUP BY b.ContractNumber, b.BenefitSeq",
+   "cols": [
+    "ContractNumber",
+    "benefit",
+    "covered_parties",
+    "owner"
+   ],
+   "rows": [
+    [
+     "A-2003",
+     "ACC-BASE",
+     "James, Grace, Lily",
+     "James"
+    ],
+    [
+     "H-2001",
+     "HOSP-BASE",
+     "James, Grace, Lily",
+     "Oliver"
+    ],
+    [
+     "H-2001",
+     "DREAD-DISEASE",
+     "James",
+     "Oliver"
+    ]
+   ]
+  },
+  {
+   "id": "U4",
+   "slide": "Slide 9 - Customer",
+   "rel": "Customer (n..n) Account",
+   "text": "Dana's Dry Cleaning has many employees, including Keith. Keith can work at Dana's Dry Cleaning and moonlight at Scott's Garage.",
+   "support": "Account_Member resolves Customer M:N Account (same structure as case A5).",
+   "verdict": "Supported",
+   "sql": "SELECT c.CustFirstName||' '||c.CustLastName AS customer, a.AccountName, m.EmploymentType, m.StartDate FROM Account_Member m JOIN Customer c USING (CustomerID) JOIN Account a USING (AccountID) WHERE m.CustomerID=2",
+   "cols": [
+    "customer",
+    "AccountName",
+    "EmploymentType",
+    "StartDate"
+   ],
+   "rows": [
+    [
+     "Keith Miller",
+     "Dana's Dry Cleaning",
+     "PRIMARY",
+     "2022-03-01"
+    ],
+    [
+     "Keith Miller",
+     "Scott's Garage",
+     "SECONDARY",
+     "2025-04-01"
+    ]
+   ]
+  },
+  {
+   "id": "U5",
+   "slide": "Slide 9 - Customer",
+   "rel": "Customer (n..n) Associate",
+   "text": "Walt, a long-standing associate, dies and bequeaths his commissions to his wife and son. Dave, another associate and family friend, also dies and bequeaths his commissions to Walt's son.",
+   "support": "NEW associative entity CommissionBeneficiary (Associate M:N Customer, SharePct). The blueprint had no relationship between Customer and Associate.",
+   "verdict": "Amended (A4)",
+   "sql": "SELECT s.AssocFirstName||' '||s.AssocLastName AS associate, s.AssocStatus, c.CustFirstName||' '||c.CustLastName AS heir, cb.SharePct, cb.StartDate FROM CommissionBeneficiary cb JOIN Associate s USING (AssociateID) JOIN Customer c USING (CustomerID) ORDER BY s.AssociateID, c.CustomerID",
+   "cols": [
+    "associate",
+    "AssocStatus",
+    "heir",
+    "SharePct",
+    "StartDate"
+   ],
+   "rows": [
+    [
+     "Walt Carter",
+     "DECEASED",
+     "Helen Carter",
+     50,
+     "2025-03-02"
+    ],
+    [
+     "Walt Carter",
+     "DECEASED",
+     "Tom Carter",
+     50,
+     "2025-03-02"
+    ],
+    [
+     "Dave Moore",
+     "DECEASED",
+     "Tom Carter",
+     100,
+     "2026-01-20"
+    ]
+   ]
+  }
+ ],
+ "neg": [
+  {
+   "id": "N1",
+   "rule": "Two Columbus-based XYZ Corp.'s at the same address (case A7)",
+   "sql": "INSERT INTO Account VALUES (99,'COL','XYZ Corp.',NULL,'123 Main St.',NULL,'Albany','NY','12345',NULL,NULL,NULL,'ACTIVE',NULL,NULL,NULL,NULL,NULL)",
+   "outcome": "Rejected: UNIQUE constraint failed: Account.CompanyCode, Account.AccountName, Account.LocationAddress1, Account.LocationCity, Account.LocationState, Account.LocationZip",
+   "ok": true
+  },
+  {
+   "id": "N2",
+   "rule": "A person customer must have a name and DOB; only trusts/orgs may omit them (A2)",
+   "sql": "INSERT INTO Customer VALUES (99,'PERSON','Doe','Jane',NULL,NULL,NULL,NULL,'F',NULL,NULL,NULL,NULL,NULL)",
+   "outcome": "Rejected: CHECK constraint failed: (PartyType='PERSON' AND CustLastName IS NOT NULL AND CustDOB IS NOT NULL) OR (PartyType<>'PERSON' AND PartyName IS NOT NULL)",
+   "ok": true
+  },
+  {
+   "id": "N3",
+   "rule": "Billing routing only for valid lines of business (A3)",
+   "sql": "INSERT INTO Account_BillingAccount VALUES (1,1,'AUTO','ALL','2026-01-01',NULL)",
+   "outcome": "Rejected: CHECK constraint failed: LineOfBusiness IN ('FSA','LIFE','AH')",
+   "ok": true
+  },
+  {
+   "id": "N4",
+   "rule": "A SitCode's upline must be an existing SitCode (S2)",
+   "sql": "INSERT INTO ManagerContract VALUES ('COL','W-GA-1005','B','AS','COL','W-XX-9999','0',5,'2026-01-01',NULL)",
+   "outcome": "Rejected: FOREIGN KEY constraint failed",
+   "ok": true
+  },
+  {
+   "id": "N5",
+   "rule": "The same legacy record cannot be aliased twice (A6)",
+   "sql": "INSERT INTO AccountAlias VALUES ('GM_NY','N-08841',12,'X',NULL,NULL,NULL,NULL,'NAME_ADDR','PENDING')",
+   "outcome": "Rejected: UNIQUE constraint failed: AccountAlias.AliasSource, AccountAlias.AliasID",
+   "ok": true
+  },
+  {
+   "id": "N6",
+   "rule": "Only OWNER / PAYER / INSURED are contracting roles (U2)",
+   "sql": "INSERT INTO ContractingPartyInRole VALUES ('H-2001',7,'BROKER','2026-01-01',NULL)",
+   "outcome": "Rejected: CHECK constraint failed: ContractingRole IN ('OWNER','PAYER','INSURED')",
+   "ok": true
+  },
+  {
+   "id": "N7",
+   "rule": "A premium can only belong to an existing benefit (K1)",
+   "sql": "INSERT INTO ContractPremium VALUES ('K-1001',9,'P01',5,'MONTHLY','2026-01-01',NULL)",
+   "outcome": "Rejected: FOREIGN KEY constraint failed",
+   "ok": true
+  }
+ ],
+ "rules": [
+  {
+   "rule": "Commission beneficiary shares total 100% per associate",
+   "sql": "SELECT AssociateID FROM CommissionBeneficiary GROUP BY AssociateID, StartDate HAVING SUM(SharePct)<>100",
+   "violations": 0
+  },
+  {
+   "rule": "Production-credit splits total 100% per premium",
+   "sql": "SELECT ContractNumber FROM ProductionCredit GROUP BY ContractNumber, BenefitSeq, PremiumCode HAVING SUM(ProductionCreditSplitPercentage)<>100",
+   "violations": 0
+  },
+  {
+   "rule": "Commission splits total 100% per premium",
+   "sql": "SELECT ContractNumber FROM Premium_MgmtContract GROUP BY ContractNumber, BenefitSeq, PremiumCode HAVING SUM(CommissionSplitPct)<>100",
+   "violations": 0
+  },
+  {
+   "rule": "Every contract has exactly one OWNER",
+   "sql": "SELECT ContractNumber FROM Contract WHERE ContractNumber NOT IN (SELECT ContractNumber FROM ContractingPartyInRole WHERE ContractingRole='OWNER' GROUP BY ContractNumber HAVING COUNT(*)=1)",
+   "violations": 0
+  },
+  {
+   "rule": "No benefit is added before its contract was issued",
+   "sql": "SELECT cb.ContractNumber FROM ContractBenefit cb JOIN Contract c USING (ContractNumber) WHERE cb.AddedDate < c.IssueDate",
+   "violations": 0
+  },
+  {
+   "rule": "Every premium is commissioned and credited for production",
+   "sql": "SELECT ContractNumber FROM ContractPremium cp WHERE NOT EXISTS (SELECT 1 FROM Premium_MgmtContract pm WHERE pm.ContractNumber=cp.ContractNumber AND pm.BenefitSeq=cp.BenefitSeq AND pm.PremiumCode=cp.PremiumCode) OR NOT EXISTS (SELECT 1 FROM ProductionCredit pc WHERE pc.ContractNumber=cp.ContractNumber AND pc.BenefitSeq=cp.BenefitSeq AND pc.PremiumCode=cp.PremiumCode)",
+   "violations": 0
+  },
+  {
+   "rule": "A SitCode chain never loops back on itself",
+   "sql": "WITH RECURSIVE ch(cc,wn,sc,root,n) AS (SELECT ParentCompanyCode,ParentWritingNumber,ParentSitCode,CompanyCode||WritingNumber||SitCode,1 FROM ManagerContract WHERE ParentSitCode IS NOT NULL UNION ALL SELECT m.ParentCompanyCode,m.ParentWritingNumber,m.ParentSitCode,ch.root,ch.n+1 FROM ch JOIN ManagerContract m ON m.CompanyCode=ch.cc AND m.WritingNumber=ch.wn AND m.SitCode=ch.sc WHERE m.ParentSitCode IS NOT NULL AND ch.n<20) SELECT root FROM ch WHERE cc||wn||sc=root",
+   "violations": 0
+  }
+ ],
+ "fk_violations": 0,
+ "table_counts": {
+  "Company": 2,
+  "Account": 14,
+  "AccountRelation": 4,
+  "AccountAlias": 4,
+  "BillingAccount": 4,
+  "Account_BillingAccount": 12,
+  "AccountAdmin": 3,
+  "Acct_AcctAdmin": 5,
+  "Account_Member": 7,
+  "Customer": 13,
+  "CustomerRelation": 8,
+  "CommissionBeneficiary": 3,
+  "Associate": 14,
+  "AssocRelation": 2,
+  "WritingNumber": 15,
+  "ManagerContract": 15,
+  "SalesHierarchy": 9,
+  "Account_Associate": 6,
+  "ProductionCredit": 11,
+  "ProductPlan": 6,
+  "Contract": 6,
+  "ContractBenefit": 9,
+  "ContractPremium": 11,
+  "ContractingPartyInRole": 17,
+  "BenefitForBenefitingParty": 15,
+  "Premium_MgmtContract": 11
+ }
+}

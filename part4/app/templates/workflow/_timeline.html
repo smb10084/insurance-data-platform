@@ -1,0 +1,2 @@
+<ul class="timeline">{% for e in events %}<li><div><b>{{ e.label }}</b>{% if e.from_state and e.from_state != e.to_state %} <span class="muted small">{{ e.from_state }} &rarr; {{ e.to_state }}</span>{% endif %}</div>
+<div class="t">{{ e.at|date:"M j, Y H:i" }} &middot; {{ e.actor }}</div></li>{% endfor %}</ul>

@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01274, age 63. Reason for visit: insurance medical examination.
+No personal history of cancer. Severe obesity, BMI 44. No history of coronary disease. ECG consistent with normal sinus rhythm. FEV1/FVC ratio 0.56 confirming fixed airflow obstruction.
+Plan: follow up in 12 months.

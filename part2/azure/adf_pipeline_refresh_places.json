@@ -1,0 +1,36 @@
+{
+  "name": "pl_refresh_public_health_data",
+  "properties": {
+    "description": "Annual refresh: copy CDC PLACES county data (API, filtered) to bronze/cdc_places/ingest_date=<run date>/ in ADLS Gen2, then trigger the silver/gold notebooks and the risk-model rescoring. New rate factors are inserted as PROPOSED and wait for actuarial approval.",
+    "parameters": {
+      "states": { "type": "string", "defaultValue": "'GA','AL','FL','NJ','NY'" }
+    },
+    "activities": [
+      {
+        "name": "Copy_PLACES_to_bronze",
+        "type": "Copy",
+        "inputs": [ { "referenceName": "ds_http_cdc_places_csv", "type": "DatasetReference",
+                      "parameters": { "relativeUrl": { "value": "@concat('resource/i46a-9kgh.csv?$limit=50000&$where=stateabbr in(', pipeline().parameters.states, ')')", "type": "Expression" } } } ],
+        "outputs": [ { "referenceName": "ds_adls_bronze_csv", "type": "DatasetReference",
+                       "parameters": { "folder": { "value": "@concat('cdc_places/ingest_date=', formatDateTime(utcnow(), 'yyyy-MM-dd'))", "type": "Expression" },
+                                       "file": "PLACES_County.csv" } } ],
+        "typeProperties": { "source": { "type": "DelimitedTextSource", "storeSettings": { "type": "HttpReadSettings", "requestMethod": "GET" } },
+                            "sink": { "type": "DelimitedTextSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } } }
+      },
+      {
+        "name": "Bronze_to_silver_to_gold",
+        "type": "DatabricksNotebook",
+        "dependsOn": [ { "activity": "Copy_PLACES_to_bronze", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": { "notebookPath": "/pipelines/lake_build", "baseParameters": { "ingest_date": "@formatDateTime(utcnow(), 'yyyy-MM-dd')" } },
+        "linkedServiceName": { "referenceName": "ls_databricks", "type": "LinkedServiceReference" }
+      },
+      {
+        "name": "Rescore_and_propose_rates",
+        "type": "AzureMLExecutePipeline",
+        "dependsOn": [ { "activity": "Bronze_to_silver_to_gold", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": { "mlPipelineEndpointId": "<risk-model-pipeline-endpoint>", "experimentName": "county_chronic_risk_index" },
+        "linkedServiceName": { "referenceName": "ls_azureml", "type": "LinkedServiceReference" }
+      }
+    ]
+  }
+}

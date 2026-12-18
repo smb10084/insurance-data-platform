@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01234, age 48. Reason for visit: insurance medical examination.
+FEV1/FVC ratio 0.57 confirming fixed airflow obstruction. Blood pressure 118/76. Mother had breast cancer at 61. Insulin dependent since 2024.
+Plan: follow up in 12 months.

@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01049, age 27. Reason for visit: insurance medical examination.
+BMI 23, normal weight. Family history of high cholesterol. Fasting glucose normal, not diabetic. Takes a daily multivitamin. FEV1/FVC ratio 0.68 confirming fixed airflow obstruction.
+Plan: follow up in 12 months.

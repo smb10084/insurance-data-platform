@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant T as Scheduler (Data Factory, nightly)
+    participant P as riskengine.pipeline
+    participant L as Data lake (ADLS)
+    participant D as MySQL
+    participant A as Actuary
+    T->>P: POST /ops/run-pipeline/ (trigger SCHEDULE)
+    P->>L: list bronze files, SHA-256
+    P->>D: SELECT DataAsset URIs (catalog)
+    P->>D: INSERT DataAsset (bronze), DataQualityResult x 7
+    P->>L: write silver CSV + Parquet
+    P->>D: bulk INSERT CountyMeasure (1,123 rows, 3 statements), AssetLineage
+    P->>D: SELECT CountyMeasure (values_list) to gold snapshot, CALL sp_refresh_county_features
+    P->>D: bulk INSERT DriftResult (PSI per input)
+    P->>P: re-train ridge x 6, LOSO, fairness, gates
+    P->>L: save joblib models, predictions, proposals
+    P->>D: INSERT ModelVersion (CANDIDATE), bulk INSERT ModelFeature, ModelFairnessResult, CountyRiskScore, RateAdjustment (PROPOSED), CountyFactorDriver
+    P->>D: INSERT WorkflowInstance (RATE_REVISION), WorkflowTask (ACTUARY)
+    A->>D: approve: UPDATE RateAdjustment (set-based), ModelVersion, CALL sp_refresh_current_rate

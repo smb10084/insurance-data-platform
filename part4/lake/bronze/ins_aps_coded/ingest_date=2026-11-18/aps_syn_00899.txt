@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00899, age 30. Reason for visit: insurance medical examination.
+Class II obesity, counselled on weight loss. Fasting glucose normal, not diabetic. Exercises three times weekly. Reports occasional low back pain. No personal history of cancer.
+Plan: follow up in 12 months.

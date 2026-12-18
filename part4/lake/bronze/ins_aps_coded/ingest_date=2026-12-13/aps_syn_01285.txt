@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01285, age 42. Reason for visit: insurance medical examination.
+Breast carcinoma treated with lumpectomy in 2018. Angina on exertion, managed with nitroglycerin. Cholesterol within normal limits. Blood pressure 118/76.
+Plan: follow up in 12 months.

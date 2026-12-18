@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00115, age 64. Reason for visit: insurance medical examination.
+Spirometry shows FEV1 72% predicted. Father had a myocardial infarction at 51. Non-smoker.
+Plan: follow up in 12 months.

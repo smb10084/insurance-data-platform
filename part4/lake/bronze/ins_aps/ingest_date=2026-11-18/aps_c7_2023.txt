@@ -1,0 +1,7 @@
+SYNTHETIC SAMPLE - NOT REAL PATIENT DATA
+Attending Physician Statement
+Patient: James Warbucks (covered under H-2001)
+History: 50-year-old male, former smoker (quit 2015). Type 2 diabetes diagnosed 2019, on metformin. Hypertension controlled.
+Family history: father with coronary artery disease.
+No evidence of malignancy. Denies shortness of breath; COPD ruled out by spirometry.
+Assessment: diabetes mellitus type 2, cardiovascular risk elevated; dread disease rider underwritten at standard plus.

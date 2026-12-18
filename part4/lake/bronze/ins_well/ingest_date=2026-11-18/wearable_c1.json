@@ -1,0 +1,180 @@
+{
+ "_note": "SYNTHETIC SAMPLE - NOT REAL DEVICE DATA",
+ "device_id": "WB-1001",
+ "customer_ref": 1,
+ "unit": {
+  "steps": "count",
+  "sleep_hours": "h",
+  "resting_hr": "bpm"
+ },
+ "daily": [
+  {
+   "date": "2026-09-07",
+   "steps": 7305,
+   "sleep_hours": 7.3,
+   "resting_hr": 69
+  },
+  {
+   "date": "2026-09-08",
+   "steps": 8074,
+   "sleep_hours": 7.3,
+   "resting_hr": 66
+  },
+  {
+   "date": "2026-09-09",
+   "steps": 9618,
+   "sleep_hours": 7.6,
+   "resting_hr": 66
+  },
+  {
+   "date": "2026-09-10",
+   "steps": 6684,
+   "sleep_hours": 7.6,
+   "resting_hr": 67
+  },
+  {
+   "date": "2026-09-11",
+   "steps": 9817,
+   "sleep_hours": 7.1,
+   "resting_hr": 71
+  },
+  {
+   "date": "2026-09-12",
+   "steps": 7597,
+   "sleep_hours": 8.1,
+   "resting_hr": 66
+  },
+  {
+   "date": "2026-09-13",
+   "steps": 7377,
+   "sleep_hours": 6.4,
+   "resting_hr": 65
+  },
+  {
+   "date": "2026-09-14",
+   "steps": 10092,
+   "sleep_hours": 7.6,
+   "resting_hr": 68
+  },
+  {
+   "date": "2026-09-15",
+   "steps": 4773,
+   "sleep_hours": 7.5,
+   "resting_hr": 67
+  },
+  {
+   "date": "2026-09-16",
+   "steps": 7330,
+   "sleep_hours": 6.7,
+   "resting_hr": 65
+  },
+  {
+   "date": "2026-09-17",
+   "steps": 10514,
+   "sleep_hours": 6.5,
+   "resting_hr": 64
+  },
+  {
+   "date": "2026-09-18",
+   "steps": 10006,
+   "sleep_hours": 6.8,
+   "resting_hr": 64
+  },
+  {
+   "date": "2026-09-19",
+   "steps": 8236,
+   "sleep_hours": 6.4,
+   "resting_hr": 66
+  },
+  {
+   "date": "2026-09-20",
+   "steps": 6406,
+   "sleep_hours": 7.6,
+   "resting_hr": 66
+  },
+  {
+   "date": "2026-09-21",
+   "steps": 11296,
+   "sleep_hours": 7.3,
+   "resting_hr": 70
+  },
+  {
+   "date": "2026-09-22",
+   "steps": 6275,
+   "sleep_hours": 7.0,
+   "resting_hr": 66
+  },
+  {
+   "date": "2026-09-23",
+   "steps": 10544,
+   "sleep_hours": 6.1,
+   "resting_hr": 68
+  },
+  {
+   "date": "2026-09-24",
+   "steps": 8927,
+   "sleep_hours": 8.0,
+   "resting_hr": 68
+  },
+  {
+   "date": "2026-09-25",
+   "steps": 8172,
+   "sleep_hours": 6.8,
+   "resting_hr": 62
+  },
+  {
+   "date": "2026-09-26",
+   "steps": 8373,
+   "sleep_hours": 7.0,
+   "resting_hr": 72
+  },
+  {
+   "date": "2026-09-27",
+   "steps": 7244,
+   "sleep_hours": 7.3,
+   "resting_hr": 61
+  },
+  {
+   "date": "2026-09-28",
+   "steps": 7546,
+   "sleep_hours": 7.3,
+   "resting_hr": 68
+  },
+  {
+   "date": "2026-09-29",
+   "steps": 10127,
+   "sleep_hours": 7.1,
+   "resting_hr": 62
+  },
+  {
+   "date": "2026-09-30",
+   "steps": 8740,
+   "sleep_hours": 7.4,
+   "resting_hr": 67
+  },
+  {
+   "date": "2026-10-01",
+   "steps": 7119,
+   "sleep_hours": 7.8,
+   "resting_hr": 66
+  },
+  {
+   "date": "2026-10-02",
+   "steps": 9079,
+   "sleep_hours": 7.9,
+   "resting_hr": 67
+  },
+  {
+   "date": "2026-10-03",
+   "steps": 8501,
+   "sleep_hours": 8.4,
+   "resting_hr": 66
+  },
+  {
+   "date": "2026-10-04",
+   "steps": 7685,
+   "sleep_hours": 7.2,
+   "resting_hr": 70
+  }
+ ]
+}

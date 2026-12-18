@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1>{{ inst.process }} {{ inst.business_key }}</h1><p class="sub">State {{ inst.state }} &middot; started {{ inst.started_at }} by {{ inst.started_by }}</p>
+<div class="grid g2"><div class="card"><h2>Events</h2>{% include "workflow/_timeline.html" %}</div><div class="card"><h2>Tasks</h2><table>{% for t in tasks %}<tr><td>{{ t.activity }}</td><td>{{ t.role }}</td><td>{{ t.status }}</td><td>{{ t.outcome }}</td></tr>{% endfor %}</table></div></div>{% endblock %}

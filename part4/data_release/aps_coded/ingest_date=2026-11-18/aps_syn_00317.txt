@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-00317, age 60. Reason for visit: insurance medical examination.
+Reports occasional low back pain. Family history of high cholesterol. No obesity. Remains on tamoxifen after breast surgery.
+Plan: follow up in 12 months.

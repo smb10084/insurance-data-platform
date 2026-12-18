@@ -1,0 +1,4 @@
+SYNTHETIC ATTENDING PHYSICIAN STATEMENT - generated for NYU CSCI-GA.2433 coursework, not a real person.
+Applicant: synthetic S-01225, age 55. Reason for visit: insurance medical examination.
+Non-smoker. ECG consistent with normal sinus rhythm. Lungs clear to auscultation. On evolocumab (Repatha) for familial hypercholesterolemia. Insulin dependent since 2012. Denies chest pain or palpitations. Biopsy negative for malignancy.
+Plan: follow up in 12 months.
